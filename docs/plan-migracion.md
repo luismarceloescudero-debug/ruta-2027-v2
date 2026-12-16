@@ -39,12 +39,19 @@ diseño nuevo, cambios en el Worker.
 
 ## Cómo se ejecuta (tarea programada `ruta2027v2-fases`)
 
-Una sola tarea que corre **cada 2 horas desde el 16/12/2026 16:00**. Cada corrida es una sesión nueva que:
+Una sola tarea que hace de **alarma cada 30 minutos desde el 16/12/2026 18:00** (reprogramada a pedido del dueño:
+«reprogramar a las 18:00 hs; con alarmas cada 30 minutos para despertar o arrancar las sesiones de nuevo»).
+Cada corrida es una sesión nueva que:
 
-1. Sale enseguida si es antes del 16/12/2026 16:00, si el límite de 5 h va ≥ 70 % o si hay candado
-   (`C:\Users\Usuario\.claude\ruta2027v2-fases.lock` con menos de 3 h). Semanal ≥ 60 % → anota y sale.
-2. Elige **la primera fase de la tabla sin PR mergeado** (por nombre de rama, ver abajo). Si tiene PR abierto,
-   sigue esa rama; si no, crea worktree desde `origin/main` (la 3a, desde `origin/claude/ruta-2027-audit-migration-b9d983`).
+1. Sale enseguida si es antes del 16/12/2026 18:00, si el límite de 5 h va ≥ 70 % o si hay una corrida viva.
+   Una corrida está viva si el candado `C:\Users\Usuario\.claude\ruta2027v2-fases.lock` se tocó hace menos de
+   60 minutos: la corrida que trabaja lo toca a cada paso (como mínimo cada 20 minutos), como un latido. Si el
+   candado tiene 60 minutos o más, la corrida anterior se murió: se borra y se retoma su trabajo.
+   Semanal ≥ 60 % → anota y sale.
+2. Elige **la primera fase de la tabla sin PR mergeado** (por nombre de rama, ver abajo). Retoma antes de empezar
+   de cero: primero el worktree local que haya dejado una corrida muerta, después la rama de GitHub (con o sin PR);
+   si no hay nada, crea worktree desde `origin/main` (la 3a, desde `origin/claude/ruta-2027-audit-migration-b9d983`).
+   Pushea después de cada commit, para que la retome la alarma siguiente si se corta.
 3. Hace la fase entera: spec (`spec-primero`) → tests que fallan → código → PR → `gh pr checks --watch` →
    merge `--rebase` solo con todo verde (incluido el check de Vercel) → borra worktree y rama → continuidad al día.
 4. Si queda tiempo y límite, sigue con la próxima fase en la misma corrida; si no, la toma la corrida siguiente.
