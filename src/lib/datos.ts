@@ -45,7 +45,12 @@ function coleccionWorker() {
   return { db, cerrar };
 }
 
-export function abrirDatos(storage: Storage, alVer: (docs: Doc[]) => void, alError?: (e: ErrorApi) => void) {
+// alVer(docs, definitivo): definitivo = vino del Worker (o de este navegador), no de una copia vieja.
+export function abrirDatos(
+  storage: Storage,
+  alVer: (docs: Doc[], definitivo: boolean) => void,
+  alError?: (e: ErrorApi) => void
+) {
   const conClave = () => {
     try {
       return !!storage.getItem(CLAVE_K);
@@ -60,9 +65,12 @@ export function abrirDatos(storage: Storage, alVer: (docs: Doc[]) => void, alErr
   });
   const w = coleccionWorker();
   const nube = almacen.modo() === 'worker' && almacen.abrir(w.db, 'sync');
-  almacen.cargar((docs: Doc[]) => alVer(docs), (e: ErrorApi) => alError?.(e));
+  almacen.cargar(
+    (docs: Doc[], def: boolean) => alVer(docs, def),
+    (e: ErrorApi) => alError?.(e)
+  );
   // En local el almacén devuelve la lista nueva; en la nube los datos llegan por cargar.
-  const ver = (r: Doc[] | undefined) => r && alVer(r);
+  const ver = (r: Doc[] | undefined) => r && alVer(r, true);
   return {
     modo: nube ? ('nube' as const) : ('local' as const),
     guardar: async (item: Doc) => ver(await almacen.guardar(item)),

@@ -137,4 +137,38 @@ describe('Cuentas', () => {
     expect(localStorage.getItem('ruta2027_clave')).toBeNull();
     expect(navegador.recargar).toHaveBeenCalled();
   });
+  it('si falla la subida, vuelve atrás: borra el código y avisa el tope', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ code: 'tope_escrituras' }), { status: 429 }))
+    );
+    abrir([lugar('p_1', 'a'), { id: 't_1', kind: 'trip', nombre: 'Finde' }]);
+    fireEvent.click(screen.getByRole('button', { name: 'Crear código' }));
+    await screen.findByText('Llegaste al tope de guardados de hoy. Probá mañana.');
+    expect(localStorage.getItem('ruta2027_clave')).toBeNull();
+    expect(navegador.recargar).not.toHaveBeenCalled();
+  });
+
+  it('usar un código sube lugares y viajes de este dispositivo', async () => {
+    abrir([lugar('p_1', 'a'), { id: 't_1', kind: 'trip', nombre: 'Finde' }]);
+    fireEvent.change(screen.getByLabelText('¿Ya tenés uno?'), {
+      target: { value: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Usar código' }));
+    await waitFor(() => expect(navegador.recargar).toHaveBeenCalled());
+    expect([...w.base.get('ABCDEFGHIJKLMNOPQRSTUVWXYZ')!.keys()].sort()).toEqual(['p_1', 't_1']);
+  });
+
+  it('en la nube sin red avisa el corte, no el modo local', async () => {
+    localStorage.setItem('ruta2027_clave', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new TypeError('sin red');
+      })
+    );
+    abrirSinDatos();
+    await screen.findByText(/Se cortó la conexión con tus datos/);
+    expect(screen.queryByText(/Modo local/)).toBeNull();
+  });
 });

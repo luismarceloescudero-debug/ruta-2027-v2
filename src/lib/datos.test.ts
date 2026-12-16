@@ -28,7 +28,9 @@ describe('apiFetch contra el Worker (simulado)', () => {
   });
 
   it('un id que no coincide con el documento da invalido', async () => {
-    await expect(apiFetch('PUT', '/api/datos/otro', lugar, CLAVE)).rejects.toEqual({ code: 'invalido' });
+    await expect(apiFetch('PUT', '/api/datos/otro', lugar, CLAVE)).rejects.toEqual({
+      code: 'invalido',
+    });
   });
 
   it('manda el código solo en el header, con x-r27 y JSON', async () => {
@@ -38,6 +40,18 @@ describe('apiFetch contra el Worker (simulado)', () => {
     expect(p.headers['x-r27']).toBe('1');
     expect(p.headers['content-type']).toBe('application/json');
     expect(p.ruta).not.toContain(CLAVE);
+  });
+
+  it('sin red, el error es network (como la v1)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new TypeError('Failed to fetch');
+      })
+    );
+    await expect(apiFetch('GET', '/api/datos', undefined, CLAVE)).rejects.toEqual({
+      code: 'network',
+    });
   });
 
   it('usa el código guardado en ruta2027_clave si no se pasa uno', async () => {
