@@ -17,6 +17,9 @@
   con esfuerzo alto; en cada fase Opus delega lo mecánico a subagentes haiku/sonnet con el esfuerzo que haga falta
   y anota en esta continuidad qué usó. El modo de permisos queda como lo guardó el dueño (Auto): Claude no lo
   cambia a bypass (regla de seguridad); si el dueño lo quiere, lo cambia él en la tarea (Editar).
+- **16/12/2026 (PC):** «la idea es no agotar los límites; y que no se corten las sesiones» (límite de 5 h al 88 %).
+  Hecho: esfuerzo medio; una corrida arranca solo con el límite de 5 h < 50 %; PARADA SEGURA en cada latido:
+  con 5 h >= 75 % o semanal >= 60 % commitea, pushea, anota dónde quedó y termina; sigue con otra fase solo < 40 %.
   Estado de cada fase: se anota abajo al cerrarla.
 
 ## 16/12/2026 — auditoría
