@@ -33,3 +33,24 @@
 - PR #1 (rama `claude/ruta-2027-audit-migration-b9d983`) **abierto, sin mergear**: la CI y el deploy de Vercel
   (la app de Vercel ya está conectada al repo) fallan porque la v2 no compila. Es la base de la fase 3.
 - Próximo paso: fase 3 «que compile con el núcleo de verdad» (ver auditoría), hecha en un worktree con la CI como juez.
+
+## Estado de las fases
+
+| Fase | Estado | Modelo y esfuerzo |
+|---|---|---|
+| 3a `fase-3a-base` | En PR (rama `fase-3a-base`); se mergea con la CI y Vercel en verde | Corrida programada en Opus, esfuerzo medio, sin subagentes (fase chica de configuración) |
+
+### 16/12/2026 — fase 3a (corrida programada de las 20:07)
+
+- Borrado todo lo de Next.js y las páginas de plantilla; `src/app/(app)`, componentes, stores, hooks y `noyau`
+  movidos con `git mv` a `src/_por-migrar/` (fuera de tsc, ESLint y Vitest). También los e2e de Playwright
+  (vuelven en la fase 5) y los `Button/Card/Header` con Tailwind.
+- **Decisión: sin Tailwind por ahora.** El `index.css` viejo usaba clases que no existían (`bg-paper`,
+  `font-display`) y el diseño es el CSS de la v1, que se copió tal cual (tokens, fuentes, barra/riel). Si una fase
+  lo necesita, lo suma con su porqué. Tampoco `lucide-react` ni `clsx`: hoy nadie los usa (los íconos son los SVG de la v1).
+- **Decisión: versiones nuevas** (vite 8, vitest 5, @vitejs/plugin-react 6, react-router-dom 7, jsdom 27, eslint 9):
+  con las del plan (vite 5, vitest 2, router 6) `npm audit` daba 3 críticas y 1 alta. Ahora: 0 vulnerabilidades.
+  React sigue en 18.
+- `vercel.json`: `framework: vite`, `dist`, reenvío de `/api`, `/datos`, `/ocr` al Worker y fallback SPA al final.
+- CI: un job lint + test + build en Node 20, sin deploys propios.
+- Falta en esta fase: merge del PR, cerrar el PR #1 y borrar su rama remota.

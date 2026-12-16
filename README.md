@@ -1,27 +1,35 @@
-# Ruta 2027 v2 (experimento de migración a React)
+# Ruta 2027 v2 (migración a React)
 
-> Estado al 16/12/2026: **no compila**. Es un esqueleto generado con Nemotron 3 Ultra.
-> La app que funciona sigue siendo `ruta-2027` (un solo `index.html`, con tests y Worker).
+> Estado al 16/12/2026: **fase 3a hecha — la base compila** (Vite + React 18 + TypeScript + React Router).
+> Las cinco secciones existen como rutas, pero todavía dicen «En migración: fase N».
+> La app que funciona sigue siendo `ruta-2027` (https://ruta-2027.mescudero.workers.dev).
 
 ## Qué es
 
-Un intento de pasar Ruta 2027 a React 18 + TypeScript + Vite + Tailwind + React Router.
-Hoy conviven dos arquitecturas a medio hacer (Next.js en `src/app/` y Vite en `src/main.tsx`)
-y el núcleo de cuentas (`src/lib/noyau/index.ts`) tiene las funciones vacías.
+El paso de Ruta 2027 (un solo `index.html`) a React, con el mismo diseño, los mismos números y el mismo backend:
+el Worker de la v1, sin cambiarlo. Plan por fases: [docs/plan-migracion.md](docs/plan-migracion.md).
+Estado entre sesiones: [docs/continuidad.md](docs/continuidad.md). Specs: [docs/specs/](docs/specs/).
 
-Detalle, evidencia y cómo seguir: [docs/auditoria-2026-12-16.md](docs/auditoria-2026-12-16.md).
-Estado entre sesiones: [docs/continuidad.md](docs/continuidad.md).
+- `src/` — la app (rutas en `App.tsx`, barra de navegación en `components/Layout.tsx`, CSS de la v1 en `index.css`).
+- `src/_por-migrar/` — código de Nemotron que todavía no compila; materia prima de las fases 3b a 7.
+  Está fuera de TypeScript, ESLint y Vitest.
+- `vercel.json` — Vercel publica `dist/` y reenvía `/api/*`, `/datos/*` y `/ocr/*` al Worker de la v1.
+  En `npm run dev` hace lo mismo el proxy de `vite.config.ts`.
 
-## Scripts (los que existen en `package.json`)
+## Scripts
 
 ```bash
-npm install
-npm run dev      # Vite en localhost:3000
-npm run build    # tsc + vite build (hoy falla)
-npm run lint     # ESLint (hoy falla)
+npm ci
+npm run dev      # Vite en localhost:3000 (con reenvío al Worker)
+npm test         # Vitest
+npm run lint     # ESLint 9
+npm run build    # tsc -b + vite build -> dist/
 ```
+
+Requiere Node 20 o más nuevo.
 
 ## Reglas
 
-- `node_modules/`, `.next/`, `dist/` y `.env` no se commitean (lo frena `.husky/pre-commit`).
+- `node_modules/`, `.next/`, `dist/` y `.env` no se commitean (lo frena `.husky/pre-commit`, por `core.hooksPath=.husky`).
 - Sin claves en el cliente ni en el repo: van como secretos del Worker, igual que en `ruta-2027`.
+- Diseño = el de la v1: no se inventa diseño nuevo.
