@@ -6,7 +6,8 @@
   migración, falta la 3». Auditoría hecha: `docs/auditoria-2026-12-16.md`.
 - **16/12/2026 (PC):** «además de la fase 3, qué otras mejoras … ejecutá en sesiones separadas de manera secuencial;
   programá todo para las 16:00 de hoy … para tener la app totalmente funcional». Plan: `docs/plan-migracion.md`
-  (fases 3a a 9). Programado: tarea `ruta2027v2-f3a-base` a las 16:00; las demás encadenadas (cada una arranca la siguiente).
+  (fases 3a a 9). Programado: tarea `ruta2027v2-fases`, cada 2 h desde las 16:00; cada corrida hace la primera
+  fase sin mergear (candado para que no se pisen). Corre con la app abierta y la PC prendida.
   Estado de cada fase: se anota abajo al cerrarla.
 
 ## 16/12/2026 — auditoría

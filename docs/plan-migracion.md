@@ -21,29 +21,95 @@ https://ruta-2027.mescudero.workers.dev), con los mismos números, los mismos da
 - **Seguridad de la v1 se mantiene:** todo link por un `safeUrl()` único; nada de `dangerouslySetInnerHTML` con datos;
   claves solo como secretos del Worker.
 
-## Fases (una sesión cada una, en orden; cada una termina con su PR mergeado)
+## Fases (en orden; cada una termina con su PR mergeado)
 
-| Fase | Tarea programada | Qué entrega | Terminado cuando |
+| Fase | Rama | Qué entrega | Terminado cuando |
 |---|---|---|---|
-| 3a | `ruta2027v2-f3a-base` | Solo Vite; borra Next y páginas de plantilla; dependencias reales; `vercel.json` con `framework: vite` y reenvío al Worker; CI sin deploys propios (Vercel ya publica) | `npm ci && npm run lint && npm test && npm run build` verde en la CI **y** el check de Vercel verde. Cierra el PR #1 (lo reemplaza) |
-| 3b | `ruta2027v2-f3b-nucleo` | `src/lib/nucleo/` con `nucleo.js` y `almacen.js` de la v1 + tipos; tests oráculo en Vitest; borra `src/lib/noyau/` vacío | Todos los tests portados pasan; ninguna función del núcleo devuelve un valor de relleno |
-| 4 | `ruta2027v2-f4-datos` | Sincronización con el Worker (`/api/datos` con la clave de la v1), pantalla **Cuentas**, importar/exportar JSON, `localStorage` con las mismas claves `ruta2027_*` | Tests con la API del Worker simulada (mismo formato que `worker/datos.js`): guardar, leer, borrar, sin clave = 401. Chequeo en vivo **solo de lectura** por el reenvío (`/api/estado` responde, `/api/datos` sin clave da 401). Nunca escribir en la base real desde una sesión sin el dueño |
-| 5 | `ruta2027v2-f5-lugares` | Pantallas **Lugares** y **Tips**: lista virtual, filtros, ficha, extraer lugares de un reel con IA (`/api/ia`), contacto (mail/WhatsApp) | Mismos flujos que la v1 (Playwright); capturas en el PR |
-| 6 | `ruta2027v2-f6-planear` | Pantalla **Planear**: fechas, calendario de findes, presupuesto, recomendaciones «Para tus fechas», veredicto y semáforo | Para 3 planes de ejemplo, el ranking y los totales coinciden con la v1 |
-| 7 | `ruta2027v2-f7-viajes` | Pantalla **Viajes**: ruta ida/vuelta y pasos a Chile, mapa Leaflet, alojamientos, gastos reales, exportar GPX e ICS | Un viaje de ejemplo da los mismos km, noches y costo que la v1; GPX e ICS válidos |
-| 8 | `ruta2027v2-f8-pwa-seguridad` | Service worker «red primero» para `index.html` y caché para archivos con hash; manifest e íconos; CSP y cabeceras en `vercel.json`; revisión con `security-auditor` | Instalable en el celular, funciona sin red, CSP sin `unsafe-inline` en scripts, sin hallazgos altos |
-| 9 | `ruta2027v2-f9-paridad-cierre` | E2E de paridad v1↔v2, `verificar.json` propio contra la URL de Vercel, auditoría de rendimiento y accesibilidad, informe final; `main` local igual a GitHub | Todo verde; `docs/continuidad.md` con la lista de lo que la v2 hace igual / distinto que la v1 |
+| 3a | `fase-3a-base` | Solo Vite; borra Next y páginas de plantilla; dependencias reales; `vercel.json` con `framework: vite` y reenvío al Worker; CI sin deploys propios (Vercel ya publica) | `npm ci && npm run lint && npm test && npm run build` verde en la CI **y** el check de Vercel verde. Cierra el PR #1 (lo reemplaza) |
+| 3b | `fase-3b-nucleo` | `src/lib/nucleo/` con `nucleo.js` y `almacen.js` de la v1 + tipos; tests oráculo en Vitest; borra `src/lib/noyau/` vacío | Todos los tests portados pasan; ninguna función del núcleo devuelve un valor de relleno |
+| 4 | `fase-4-datos` | Sincronización con el Worker (`/api/datos` con la clave de la v1), pantalla **Cuentas**, importar/exportar JSON, `localStorage` con las mismas claves `ruta2027_*` | Tests con la API del Worker simulada (mismo formato que `worker/datos.js`): guardar, leer, borrar, sin clave = 401. Chequeo en vivo **solo de lectura** por el reenvío (`/api/estado` responde, `/api/datos` sin clave da 401). Nunca escribir en la base real desde una sesión sin el dueño |
+| 5 | `fase-5-lugares` | Pantallas **Lugares** y **Tips**: lista virtual, filtros, ficha, extraer lugares de un reel con IA (`/api/ia`), contacto (mail/WhatsApp) | Mismos flujos que la v1 (Playwright); capturas en el PR |
+| 6 | `fase-6-planear` | Pantalla **Planear**: fechas, calendario de findes, presupuesto, recomendaciones «Para tus fechas», veredicto y semáforo | Para 3 planes de ejemplo, el ranking y los totales coinciden con la v1 |
+| 7 | `fase-7-viajes` | Pantalla **Viajes**: ruta ida/vuelta y pasos a Chile, mapa Leaflet, alojamientos, gastos reales, exportar GPX e ICS | Un viaje de ejemplo da los mismos km, noches y costo que la v1; GPX e ICS válidos |
+| 8 | `fase-8-pwa-seguridad` | Service worker «red primero» para `index.html` y caché para archivos con hash; manifest e íconos; CSP y cabeceras en `vercel.json`; revisión con `security-auditor` | Instalable en el celular, funciona sin red, CSP sin `unsafe-inline` en scripts, sin hallazgos altos |
+| 9 | `fase-9-paridad-cierre` | E2E de paridad v1↔v2, `verificar.json` propio contra la URL de Vercel, auditoría de rendimiento y accesibilidad, informe final; `main` local igual a GitHub | Todo verde; `docs/continuidad.md` con la lista de lo que la v2 hace igual / distinto que la v1 |
 
 Fuera de alcance (lo decide el dueño después): cambiar el dominio de la v1 a la v2, la app Android/Expo (`movil/`),
 diseño nuevo, cambios en el Worker.
 
-## Reglas de cada sesión (van también en el prompt de cada tarea)
+## Cómo se ejecuta (tarea programada `ruta2027v2-fases`)
 
-1. **Límite de uso** (`get_usage`): 5 h ≥ 70 % → reprogramar la misma tarea para 10 min después del reinicio y terminar.
-   Semanal ≥ 60 % → no seguir la cadena, anotarlo en `docs/continuidad.md` y avisar.
-2. **Worktree propio** desde `origin/main` (la 3a desde la rama del PR #1). Nunca trabajar en la carpeta original.
-3. Spec corto en `docs/specs/fase-N.md` antes del código (skill `spec-primero`), tests que fallan primero.
-4. Cierre global: commits chicos, docs + continuidad en el mismo PR, `gh pr checks N --watch` sin tubería,
-   `gh pr merge N --rebase` solo con **todo** verde, borrar worktree y ramas, tabla de evidencia.
-5. **Cadena:** al mergear, arrancar la tarea de la fase siguiente con `run_scheduled_task`. Si la fase no se pudo
-   terminar, no se arranca la siguiente: queda anotado qué falta y por qué.
+Una sola tarea que corre **cada 2 horas desde el 16/12/2026 16:00**. Cada corrida es una sesión nueva que:
+
+1. Sale enseguida si es antes del 16/12/2026 16:00, si el límite de 5 h va ≥ 70 % o si hay candado
+   (`C:\Users\Usuario\.claude\ruta2027v2-fases.lock` con menos de 3 h). Semanal ≥ 60 % → anota y sale.
+2. Elige **la primera fase de la tabla sin PR mergeado** (por nombre de rama, ver abajo). Si tiene PR abierto,
+   sigue esa rama; si no, crea worktree desde `origin/main` (la 3a, desde `origin/claude/ruta-2027-audit-migration-b9d983`).
+3. Hace la fase entera: spec (`spec-primero`) → tests que fallan → código → PR → `gh pr checks --watch` →
+   merge `--rebase` solo con todo verde (incluido el check de Vercel) → borra worktree y rama → continuidad al día.
+4. Si queda tiempo y límite, sigue con la próxima fase en la misma corrida; si no, la toma la corrida siguiente.
+5. Cuando las 8 fases están mergeadas, pausa la tarea.
+
+Ramas: `fase-3a-base`, `fase-3b-nucleo`, `fase-4-datos`, `fase-5-lugares`, `fase-6-planear`, `fase-7-viajes`,
+`fase-8-pwa-seguridad`, `fase-9-paridad-cierre`.
+
+## Detalle por fase
+
+### 3a — base que compila
+- Borrar lo de Next.js: `next.config.mjs`, `next-env.d.ts`, `src/app/layout.tsx`, `src/app/(app)/layout.tsx`, los `page.tsx`;
+  duplicados `postcss.config.mjs`, `tailwind.config.ts`, `.eslintrc.json`. Borrar `src/pages/Home|About|Contact.tsx`.
+- Lo que tiene lógica y no compila (`src/app/(app)/*Client.tsx`, `src/components/places|plan|trips|shell|common|providers`,
+  `src/lib/store|export|almacen|noyau`, `src/hooks`) **no se borra**: `git mv` a `src/_por-migrar/` (excluida de tsc,
+  ESLint y Vitest). Es la materia prima de las fases 3b a 7.
+- `App.tsx` con rutas `/planear`, `/lugares`, `/viajes`, `/tips`, `/cuentas` (páginas mínimas «En migración: fase N»),
+  Layout con navegación inferior y 404.
+- `package.json` solo con lo que se usa (react, react-dom, react-router-dom, lucide-react, clsx; dev: vite,
+  @vitejs/plugin-react, typescript, vitest, jsdom, @testing-library/react, eslint 9 + typescript-eslint +
+  eslint-plugin-react-hooks, tailwind 3, postcss, autoprefixer, prettier). Scripts: dev, build, preview, lint, test, format.
+  Sin `prepare: husky install` (el hook va por `core.hooksPath=.husky`).
+- `vite.config.ts`: alias `@`, sin `manualChunks` inventados, `server.proxy` de `/api`, `/datos`, `/ocr` al Worker.
+- `vercel.json`: `framework: vite`, `outputDirectory: dist`, rewrites de `/api/:path*`, `/datos/:path*`, `/ocr/:path*`
+  al Worker y fallback SPA.
+- CI: un job lint + test + build (Node 20). Sin deploys propios (Vercel publica solo) y sin e2e hasta la fase 5.
+- Al mergear: cerrar el PR #1 («reemplazado por #N») y borrar su rama remota.
+
+### 3b — núcleo real
+- `src/lib/nucleo/nucleo.js` = `ruta-2027/src/nucleo.js` pasado a ES module (el `module.exports` final → `export {…}`),
+  con cabecera que diga de qué commit de la v1 viene; `nucleo.d.ts` con tipos (usar `src/types/domain.ts`).
+- Igual con `ruta-2027/src/almacen.js` → `src/lib/almacen/almacen.js`.
+- Portar a Vitest los tests de `ruta-2027/tests/js/` que prueban funciones del núcleo y del almacén (oráculo).
+- Borrar `src/_por-migrar/lib/noyau/`.
+
+### 4 — datos y sincronización
+- Leer (sin tocar) `ruta-2027/worker/datos.js`, `sesion.js` y la parte de `index.html` que sincroniza: mismo contrato.
+- `src/lib/api.ts` (fetch relativo a `/api/...`), stores (zustand si hace falta) sobre el almacén de 3b,
+  mismas claves `ruta2027_*` en `localStorage`. Pantalla **Cuentas** (desde `_por-migrar/.../CuentasClient.tsx`),
+  importar/exportar JSON.
+- Pruebas con la API simulada; chequeo en vivo solo de lectura. Nunca escribir en la base real.
+
+### 5 — Lugares y Tips
+- Desde `_por-migrar/`: LugaresClient, PlaceRow, PlaceFilters, PlaceSheet, ExtractSheet, VirtualList, TipsClient,
+  comparados con el comportamiento de la v1. Extraer con IA vía `/api/ia` (simulado en tests). `safeUrl()` único.
+- Playwright: job e2e en la CI contra `vite preview`.
+
+### 6 — Planear
+- PlanForm, Calendar, RankList, RecGrid sobre el núcleo real. Tests: 3 planes de ejemplo dan el mismo ranking y
+  los mismos totales que las funciones de la v1.
+
+### 7 — Viajes
+- TripSheet, TripMap (Leaflet de `public/vendor/`), TripExpenses, tripExport; ruteo por `/api/...` como la v1;
+  GPX e ICS con las funciones del núcleo. Un viaje de ejemplo con mismos km, noches y costo que la v1.
+
+### 8 — PWA y seguridad
+- `sw.js` red primero para `index.html`, caché para archivos con hash; manifest e íconos (de `ruta-2027/icons/`).
+- Cabeceras en `vercel.json`: CSP sin `unsafe-inline` en scripts, `nosniff`, `referrer-policy`.
+- Revisión con el agente `security-auditor`; capturas celular y compu (skill `capturas`).
+
+### 9 — paridad y cierre
+- E2E de paridad de los flujos principales; `verificar.json` + script de chequeo contra la URL de producción de Vercel
+  (como `ruta-2027/tools/verificar_vivo.py`); agente `web-performance-auditor`; `docs/informe-final.md` con lo que
+  la v2 hace igual / distinto que la v1.
+- Carpeta original al día: rama `respaldo/main-local-nemotron` en el `main` local viejo; los cambios sin commitear a un
+  stash con etiqueta única (anotar su SHA en la continuidad); recién ahí `main` local = `origin/main`. Si algo de esto
+  se bloquea, anotarlo para el dueño y no forzarlo.
+- Worktrees viejos a la Papelera + `git worktree prune`; ramas mergeadas fuera.
