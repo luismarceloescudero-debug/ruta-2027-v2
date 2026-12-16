@@ -1,32 +1,20 @@
 import js from '@eslint/js';
-import tseslint from 'typescript-eslint';
-import reactPlugin from 'eslint-plugin-react';
+import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
-import reactRefresh from 'eslint-plugin-react-refresh';
+import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', '.vite'] },
+  // src/_por-migrar: materia prima de las fases 3b a 7 (no compila todavía, docs/plan-migracion.md).
+  { ignores: ['dist', 'node_modules', 'coverage', 'src/_por-migrar', 'public'] },
   {
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
-      ...tseslint.configs.stylistic,
-      reactPlugin.configs.recommended,
-      reactPlugin.configs['jsx-runtime'],
-      reactHooks.configs.recommended,
-    ],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: { browser: true, es2020: true },
-      parserOptions: { ecmaFeatures: { jsx: true }, project: './tsconfig.json' },
-    },
-    settings: { react: { version: '18.2' } },
-    plugins: { 'react-refresh': reactRefresh },
+    languageOptions: { ecmaVersion: 2020, globals: globals.browser },
+    plugins: { 'react-hooks': reactHooks },
     rules: {
-      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
-      'react/prop-types': 'off',
+      ...reactHooks.configs.recommended.rules,
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
-  }
+  },
+  { files: ['*.{js,ts}'], languageOptions: { globals: globals.node } }
 );

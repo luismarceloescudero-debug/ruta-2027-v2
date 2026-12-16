@@ -1,10 +1,20 @@
-﻿import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import path from 'path'
+﻿/// <reference types="vitest/config" />
+import { fileURLToPath, URL } from 'node:url';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+// Backend = el Worker de la v1, sin cambiarlo (docs/plan-migracion.md). En Vercel lo reenvía vercel.json.
+const WORKER = 'https://ruta-2027.mescudero.workers.dev';
+const reenvio = { target: WORKER, changeOrigin: true, secure: true };
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@': path.resolve(__dirname, './src') } },
-  server: { port: 3000, open: true },
-  build: { target: 'es2020', minify: 'esbuild', cssCodeSplit: true, rollupOptions: { output: { manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom', 'zustand', '@tanstack/react-query', '@tanstack/react-table', 'ky', 'zod', 'react-hook-form', '@hookform/resolvers', 'lucide-react', 'date-fns', 'framer-motion'] } } } }
-})
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  server: { port: 3000, proxy: { '/api': reenvio, '/datos': reenvio, '/ocr': reenvio } },
+  build: { target: 'es2020' },
+  test: {
+    environment: 'jsdom',
+    include: ['src/**/*.test.{ts,tsx}'],
+    exclude: ['src/_por-migrar/**', 'node_modules/**'],
+  },
+});

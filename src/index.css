@@ -1,27 +1,82 @@
-﻿@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@layer base {
-  :root { color-scheme: light; }
-  .dark { color-scheme: dark; }
-
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); font-size: clamp(1rem, 0.875rem + 0.45vw, 1.25rem); }
-  body { @apply bg-paper text-ink font-sans antialiased m-0 min-h-screen; box-sizing: border-box; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
-  *,*::before,*::after { box-sizing: inherit; }
-  h1,h2,h3,.wide { @apply font-display; }
-  button,input,select,textarea { @apply font-inherit text-inherit; }
-  :focus-visible { @apply outline-3 outline-offset-2 outline-ruta; }
+/* Copiado de ruta-2027/index.html (commit c960582): fuentes, tokens claro/oscuro, base, main,
+ * tarjeta, botón, vacío, navegación inferior/riel y paleta «Cristal». No inventar diseño: fase 3a. */
+/* Fuentes locales (self-hosted): Archivo variable (wdth 62..125, wght 400..800) y Atkinson Hyperlegible 400/700. */
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(/fonts/archivo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/atkinson-hyperlegible-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/atkinson-hyperlegible-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{
+  --paper:#E9F0F5; --card:#FFFFFF; --card2:#F3F7FA; --ink:#172033; --muted:#55627A; --line:#D3DEE7;
+  --lake:#0E7C86; --lake-soft:#D6EEF0; --ruta:#F2B705; --asfalto:#24304A; --roca:#B23A27; --violet:#5A4FA0; --violet-soft:#E7E4F6; --green:#2E7D4F; --green-soft:#DCEFE3;
+  --alo:#0E7C86; --gas:#B86E00; --nat:#2E7D4F; --exp:#5A4FA0; --tip:#55627A;
+  --sky1:#7FB8DE; --sky2:#DCEBF5; --mt1:#9AA9D6; --mt2:#6F7FB8; --mt3:#3C4A7A; --snow:#FFFFFF; --hero-ink:#132036; --hero-sub:#2B3B57;
+  --shadow:0 1px 2px rgba(23,32,51,.06),0 6px 18px rgba(23,32,51,.07); --on-lake:#FFFFFF;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-
-@layer components {
-  /* Scrollbar fina */
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { @apply bg-transparent; }
-  ::-webkit-scrollbar-thumb { @apply bg-line rounded-full border-2 border-paper; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-muted; }
-
-  /* Skeleton shimmer */
-  .sk { @apply h-2.5 rounded bg-gradient-to-r from-card2 via-line to-card2 bg-[length:300%_100%] animate-shim; }
-  .sk.w80 { width: 80%; } .sk.w60 { width: 60%; } .sk.w70 { width: 70%; }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --paper:#142038; --card:#1D2D4D; --card2:#24385E; --ink:#EEF2FA; --muted:#A9B7D4; --line:#33476F;
+  --lake:#4FD1C5; --lake-soft:#1E4A5A; --ruta:#F6C445; --asfalto:#0F1A30; --roca:#FF8A73; --violet:#ABA0F2; --violet-soft:#33305F; --green:#7BCF9C; --green-soft:#1F4638;
+  --alo:#4FD1C5; --gas:#F2B25C; --nat:#7BCF9C; --exp:#ABA0F2; --tip:#A9B7D4;
+  --sky1:#1B2A55; --sky2:#5B4A8F; --mt1:#6E6AB8; --mt2:#3B3F7A; --mt3:#232A52; --snow:#D8DDF5; --hero-ink:#FFFFFF; --hero-sub:#D5DCF2;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.25); --on-lake:#0F1A30;
+  color-scheme:dark;
+  }
 }
+:root[data-theme="dark"]{
+  --paper:#142038; --card:#1D2D4D; --card2:#24385E; --ink:#EEF2FA; --muted:#A9B7D4; --line:#33476F;
+  --lake:#4FD1C5; --lake-soft:#1E4A5A; --ruta:#F6C445; --asfalto:#0F1A30; --roca:#FF8A73; --violet:#ABA0F2; --violet-soft:#33305F; --green:#7BCF9C; --green-soft:#1F4638;
+  --alo:#4FD1C5; --gas:#F2B25C; --nat:#7BCF9C; --exp:#ABA0F2; --tip:#A9B7D4;
+  --sky1:#1B2A55; --sky2:#5B4A8F; --mt1:#6E6AB8; --mt2:#3B3F7A; --mt3:#232A52; --snow:#D8DDF5; --hero-ink:#FFFFFF; --hero-sub:#D5DCF2;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.25); --on-lake:#0F1A30;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:clamp(16px,14px + .45vw,20px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.wide{font-family:Archivo,"Arial Narrow",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ruta);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 140px}
+.empty{text-align:center;padding:40px 10px;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-size:1.125rem;margin-bottom:6px;font-family:Archivo,sans-serif;font-stretch:110%}
+.btn{border-radius:10px;padding:11px 16px;min-height:44px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.hint{font-size:0.875rem;color:var(--muted);margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+
+/* Navegación inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.tabs a{flex:1;text-decoration:none;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:8px 4px 10px;font-size:0.7812rem;color:var(--muted);cursor:pointer}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;padding:2px 14px;box-sizing:content-box;border-radius:999px}
+nav.tabs a[aria-current="page"]{color:var(--ink);font-weight:700}
+nav.tabs a[aria-current="page"] svg{background:var(--ruta);color:#172033}
+:root{--rail:0px}
+body{padding-left:var(--rail)}
+@media (min-width:768px){
+  :root{--rail:92px}
+  nav.tabs{top:0;right:auto;bottom:0;width:var(--rail);flex-direction:column;justify-content:flex-start;align-items:stretch;gap:6px;padding:20px 8px calc(20px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px));border-top:0;border-right:1px solid var(--line)}
+  nav.tabs a{flex:none;max-width:none;width:100%;border-radius:14px;padding:8px 2px 8px}
+  nav.tabs a:hover{background:var(--card2)}
+  main{max-width:1320px;padding:28px 32px 56px}
+}
+@media (min-width:1200px){
+  :root{--rail:236px}
+  nav.tabs{padding:24px 14px}
+  nav.tabs a{flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 14px;font-size:1rem}
+  nav.tabs svg{padding:0}
+  nav.tabs a[aria-current="page"]{background:var(--ruta);color:#172033}
+  nav.tabs a[aria-current="page"] svg{background:none}
+}
+/* Rediseño */
+body{background:var(--paper)}
+.card{border:0;box-shadow:var(--shadow);border-radius:18px;padding:18px}
+/* Dirección C «Cristal»: bloques y badges sólidos, texto de color (nunca blanco) con contraste AA */
+:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  --paper:#0B1426; --card:#16233F; --card2:#1D2E50; --ink:#FFE9B0; --muted:#9CC4F0; --line:#3A5486;
+  --lake:#2DD4BF; --lake-soft:#134E5A; --ruta:#FFC857; --asfalto:#0B1426; --roca:#FF8F7A; --violet:#B8A9FF; --violet-soft:#3A3470; --green:#6EE7A0; --green-soft:#1A4A38;
+  --alo:#2DD4BF; --gas:#FFC857; --nat:#6EE7A0; --exp:#B8A9FF; --tip:#9CC4F0;
+  --sky1:#10224A; --sky2:#27407A; --hero-ink:#FFE9B0; --hero-sub:#BFD8F5; --on-lake:#0B1426; color-scheme:dark;
+}
+html,body{overflow-x:clip}

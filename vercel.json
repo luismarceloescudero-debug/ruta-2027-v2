@@ -1,32 +1,23 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "devCommand": "npm run dev",
-  "installCommand": "npm install",
-  "framework": "nextjs",
-  "regions": ["gru1"],
-  "functions": { "src/app/api/**/*.ts": { "maxDuration": 30 } },
+  "outputDirectory": "dist",
   "headers": [
-    {
-      "source": "/vendor/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
     {
       "source": "/fonts/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/icons/(.*)",
+      "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    },
-    {
-      "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     }
   ],
   "rewrites": [
-    { "source": "/api/ia", "destination": "/api/ia" },
-    { "source": "/api/web", "destination": "/api/web" },
-    { "source": "/api/ruta", "destination": "/api/ruta" },
-    { "source": "/api/ocr", "destination": "/api/ocr" }
+    { "source": "/api/:path*", "destination": "https://ruta-2027.mescudero.workers.dev/api/:path*" },
+    { "source": "/datos/:path*", "destination": "https://ruta-2027.mescudero.workers.dev/datos/:path*" },
+    { "source": "/ocr/:path*", "destination": "https://ruta-2027.mescudero.workers.dev/ocr/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

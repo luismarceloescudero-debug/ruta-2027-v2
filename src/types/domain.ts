@@ -1,4 +1,4 @@
-﻿export type Region =
+export type Region =
   | 'Patagonia' | 'Cuyo' | 'Noroeste' | 'Centro' | 'Litoral'
   | 'Costa Atlántica' | 'Buenos Aires' | 'Chile' | 'Brasil'
   | 'Otro país' | 'A confirmar';
