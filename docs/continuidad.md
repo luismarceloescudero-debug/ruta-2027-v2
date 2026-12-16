@@ -38,7 +38,7 @@
 
 | Fase | Estado | Modelo y esfuerzo |
 |---|---|---|
-| 3a `fase-3a-base` | En PR (rama `fase-3a-base`); se mergea con la CI y Vercel en verde | Corrida programada en Opus, esfuerzo medio, sin subagentes (fase chica de configuración) |
+| 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio, sin subagentes (fase chica de configuración) |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -55,4 +55,5 @@
 - CI: un job lint + test + build en Node 20, sin deploys propios.
 - Revisión (code-reviewer en Sonnet, esfuerzo medio): sin hallazgos altos. Arreglado: se sacó la cabecera `immutable` de `/assets` (un asset viejo caía en el fallback y se cacheaba el HTML un año). **Para la fase 8:** `public/sw.js` es el de la v1 con caché fija y no se registra todavía; al registrarlo, red primero para `index.html`. Husky sin `prepare` a propósito (hook por `core.hooksPath`).
 - Capturas celular y compu de `/planear` y del 404: mismo look que la v1 (riel/barra, tema Cristal).
-- Falta en esta fase: merge del PR, cerrar el PR #1 y borrar su rama remota.
+- Al mergear el #2 se cierra el PR #1 («reemplazado por #2») y se borra su rama remota.
+- Próximo paso: fase 3b `fase-3b-nucleo` (núcleo real de la v1 + tests oráculo).
