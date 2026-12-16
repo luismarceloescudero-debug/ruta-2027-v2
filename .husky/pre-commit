@@ -1,0 +1,11 @@
+#!/bin/sh
+# Guardia (16/12/2026): no se commitean dependencias, builds ni secretos.
+# Paso el 15/12/2026: el primer commit llevo 14.962 archivos de node_modules y .next.
+# Antes llamaba a `npx lint-staged`, que no esta en package.json: npx lo bajaba de internet.
+# Volver a sumar lint/format aca cuando el build compile (docs/auditoria-2026-12-16.md, fase 3).
+mal=$(git diff --cached --name-only --diff-filter=A | grep -E '^(node_modules|\.next|dist|build)/|(^|/)\.env(\.local)?$' | head -5)
+if [ -n "$mal" ]; then
+  echo "pre-commit: no se commitean dependencias, builds ni .env. Archivos:"
+  echo "$mal"
+  exit 1
+fi
