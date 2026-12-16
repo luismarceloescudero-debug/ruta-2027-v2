@@ -35,3 +35,4 @@ coverage
 # Next.js (restos del primer intento)
 .next
 
+.vitest
