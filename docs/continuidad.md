@@ -53,4 +53,6 @@
   React sigue en 18.
 - `vercel.json`: `framework: vite`, `dist`, reenvío de `/api`, `/datos`, `/ocr` al Worker y fallback SPA al final.
 - CI: un job lint + test + build en Node 20, sin deploys propios.
+- Revisión (code-reviewer en Sonnet, esfuerzo medio): sin hallazgos altos. Arreglado: se sacó la cabecera `immutable` de `/assets` (un asset viejo caía en el fallback y se cacheaba el HTML un año). **Para la fase 8:** `public/sw.js` es el de la v1 con caché fija y no se registra todavía; al registrarlo, red primero para `index.html`. Husky sin `prepare` a propósito (hook por `core.hooksPath`).
+- Capturas celular y compu de `/planear` y del 404: mismo look que la v1 (riel/barra, tema Cristal).
 - Falta en esta fase: merge del PR, cerrar el PR #1 y borrar su rama remota.
