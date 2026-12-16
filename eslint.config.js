@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   // src/_por-migrar: materia prima de las fases 3b a 7 (no compila todavía, docs/plan-migracion.md).
-  { ignores: ['dist', 'node_modules', 'coverage', 'src/_por-migrar', 'public', 'src/lib/**/*.d.ts', 'src/lib/nucleo/nucleo.js', 'src/lib/almacen/almacen.js'] },
+  { ignores: ['dist', 'node_modules', 'coverage', 'src/_por-migrar', 'public', 'src/lib/nucleo/nucleo.d.ts', 'src/lib/almacen/almacen.d.ts', 'src/lib/nucleo/nucleo.js', 'src/lib/almacen/almacen.js'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
