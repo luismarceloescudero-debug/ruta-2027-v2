@@ -11,7 +11,12 @@
 - **16/12/2026 (PC):** «reprogramar a las 18:00 hs; con alarmas cada 30 minutos para despertar o arrancar las
   sesiones de nuevo». Hecho: la tarea ahora corre cada 30 min desde el 16/12 18:00. Si hay una corrida viva
   (candado tocado hace menos de 60 min) sale; si no, retoma la fase a medias (worktree local o rama de GitHub)
-  o arranca la siguiente. La corrida de las 14:07 salió sin hacer nada (era antes de la hora).
+  o arranca la siguiente. Las corridas de las 14:07 y 15:37 salieron sin hacer nada (era antes de la hora).
+  Después el dueño cambió la frecuencia desde la app a **cada 2 h** («está ok»): se respeta.
+- **16/12/2026 (PC):** «que opus elija el modelo, esfuerzo, y bypass, auto, etc». Hecho: la tarea corre en Opus
+  con esfuerzo alto; en cada fase Opus delega lo mecánico a subagentes haiku/sonnet con el esfuerzo que haga falta
+  y anota en esta continuidad qué usó. El modo de permisos queda como lo guardó el dueño (Auto): Claude no lo
+  cambia a bypass (regla de seguridad); si el dueño lo quiere, lo cambia él en la tarea (Editar).
   Estado de cada fase: se anota abajo al cerrarla.
 
 ## 16/12/2026 — auditoría

@@ -39,9 +39,10 @@ diseño nuevo, cambios en el Worker.
 
 ## Cómo se ejecuta (tarea programada `ruta2027v2-fases`)
 
-Una sola tarea que hace de **alarma cada 30 minutos desde el 16/12/2026 18:00** (reprogramada a pedido del dueño:
-«reprogramar a las 18:00 hs; con alarmas cada 30 minutos para despertar o arrancar las sesiones de nuevo»).
-Cada corrida es una sesión nueva que:
+Una sola tarea que hace de **alarma desde el 16/12/2026 18:00** (reprogramada a pedido del dueño: «reprogramar a las
+18:00 hs; con alarmas … para despertar o arrancar las sesiones de nuevo»). La frecuencia la fija el dueño en la app
+(hoy, cada 2 h). Corre en **Opus con esfuerzo alto**; Opus delega lo mecánico a subagentes haiku/sonnet y elige su
+esfuerzo. El modo de permisos es el que guardó el dueño (Auto). Cada corrida es una sesión nueva que:
 
 1. Sale enseguida si es antes del 16/12/2026 18:00, si el límite de 5 h va ≥ 70 % o si hay una corrida viva.
    Una corrida está viva si el candado `C:\Users\Usuario\.claude\ruta2027v2-fases.lock` se tocó hace menos de
