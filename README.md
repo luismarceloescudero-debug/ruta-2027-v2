@@ -1,7 +1,8 @@
 # Ruta 2027 v2 (migración a React)
 
 > Estado al 16/12/2026: **fase 3a hecha — la base compila** (Vite + React 18 + TypeScript + React Router).
-> Las cinco secciones existen como rutas, pero todavía dicen «En migración: fase N».
+> **Cuentas** ya funciona (fase 4: datos locales o sincronizados con el código, copia de seguridad).
+> Las otras secciones todavía dicen «En migración: fase N».
 > La app que funciona sigue siendo `ruta-2027` (https://ruta-2027.mescudero.workers.dev).
 
 ## Qué es
