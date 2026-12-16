@@ -13,4 +13,6 @@
   En GitHub se empezó un historial limpio: `main` con un commit inicial mínimo y la rama de la auditoría encima.
 - La carpeta original (`ruta-2027-v2`, rama `main` local) quedó como estaba: con tus cambios de la fase 1 sin commitear
   y el borrado de `node_modules` del índice ya preparado. Esos mismos cambios están copiados en la rama de la auditoría.
+- PR #1 (rama `claude/ruta-2027-audit-migration-b9d983`) **abierto, sin mergear**: la CI y el deploy de Vercel
+  (la app de Vercel ya está conectada al repo) fallan porque la v2 no compila. Es la base de la fase 3.
 - Próximo paso: fase 3 «que compile con el núcleo de verdad» (ver auditoría), hecha en un worktree con la CI como juez.
