@@ -84,4 +84,4 @@
   «Ver lugares» lleva a `/lugares?cuenta=…` (lo usa la fase 5).
 - **Fuera de alcance, para la lista de la fase 9:** entrar con GitHub (`/auth/*`, la cookie y el callback de OAuth son
   del dominio del Worker), auditoría de búsquedas y «Buscar actualización».
-- Tests con un Worker falso (`src/test/workerFalso.ts`) con el contrato de `worker/datos.js`: nunca se escribe en la base real.
+- Tests con un Worker falso (`src/test/workerFalso.ts`) con el contrato de `worker/datos.js`: nunca se escribe en la base real.- Revisión (code-reviewer en Sonnet): sin altos. Arreglado: el aviso se borra cuando llegan los datos del Worker y aparece el de los 10 s (como `init()` de la v1); el código se lee una vez por pantalla (no muestra «Sincronizado» mientras conecta); `fetch` caído = `network`/`timeout`; copiar el ID sin error suelto. Tests nuevos: vuelta atrás si falla la subida, subida de lugares y viajes, sin red.

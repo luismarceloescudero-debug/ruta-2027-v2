@@ -14,7 +14,10 @@ type Datos = {
 };
 
 const Ctx = createContext<Datos | null>(null);
-const LOCAL = 'Modo local: tus lugares se guardan solo en este navegador. Para tenerlos en todos tus dispositivos, creá un código en Cuentas.';
+const LOCAL =
+  'Modo local: tus lugares se guardan solo en este navegador. Para tenerlos en todos tus dispositivos, creá un código en Cuentas.';
+const LENTO =
+  'Todavía no se pueden traer tus lugares. Si recién abriste la app, esperá unos segundos.';
 const CORTE = 'Se cortó la conexión con tus datos. Recargá la página para volver a sincronizar.';
 
 export function DatosProvider({ children }: { children: ReactNode }) {
@@ -23,10 +26,31 @@ export function DatosProvider({ children }: { children: ReactNode }) {
   const [d, setD] = useState<ReturnType<typeof abrirDatos> | null>(null);
 
   useEffect(() => {
-    const x = abrirDatos(localStorage, setDocs, () => setAviso(CORTE));
+    // Como init() de la v1: en la nube, aviso a los 10 s si no llegan los datos; se borra cuando llegan del Worker.
+    let nube = false;
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const x = abrirDatos(
+      localStorage,
+      (docs, definitivo) => {
+        setDocs(docs);
+        if (nube && definitivo) {
+          clearTimeout(espera);
+          setAviso('');
+        }
+      },
+      () => {
+        clearTimeout(espera);
+        setAviso(CORTE);
+      }
+    );
+    nube = x.modo === 'nube';
     setD(x);
-    if (x.modo === 'local') setAviso(LOCAL);
-    return x.cerrar;
+    if (nube) espera = setTimeout(() => setAviso(LENTO), 10000);
+    else setAviso(LOCAL);
+    return () => {
+      clearTimeout(espera);
+      x.cerrar();
+    };
   }, []);
 
   const valor = useMemo<Datos>(() => {
@@ -51,13 +75,18 @@ export function DatosProvider({ children }: { children: ReactNode }) {
     return {
       places: docs.filter(x => x.kind === 'place'),
       // Mismo orden que applyDocs de la v1: por fecha de salida, los sin fecha al final.
-      trips: docs.filter(x => x.kind === 'trip').sort((a, b) => String(a.desde || '9').localeCompare(String(b.desde || '9'))),
+      trips: docs
+        .filter(x => x.kind === 'trip')
+        .sort((a, b) => String(a.desde || '9').localeCompare(String(b.desde || '9'))),
       modo: d ? d.modo : 'cargando',
       aviso,
       setAviso,
       guardar,
       borrar,
-      avisoDeError: e => (d ? d.avisoDeError(e) : 'No se pudo guardar el cambio. Revisá tu conexión y probá de nuevo.'),
+      avisoDeError: e =>
+        d
+          ? d.avisoDeError(e)
+          : 'No se pudo guardar el cambio. Revisá tu conexión y probá de nuevo.',
     };
   }, [docs, d, aviso]);
 

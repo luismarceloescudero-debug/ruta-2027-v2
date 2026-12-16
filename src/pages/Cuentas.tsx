@@ -1,7 +1,15 @@
 // Pantalla Cuentas: misma conducta y textos que viewCuentas/respaldoHTML/syncHTML de ruta-2027/index.html (c960582).
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { apiFetch, CLAVE_K, claveGuardada, claveValida, normalizarClave, nuevaClave, type ErrorApi } from '@/lib/api';
+import {
+  apiFetch,
+  CLAVE_K,
+  claveGuardada,
+  claveValida,
+  normalizarClave,
+  nuevaClave,
+  type ErrorApi,
+} from '@/lib/api';
 import { useDatos } from '@/lib/DatosContext';
 import { descargar, recargar } from '@/lib/navegador';
 import { armarRespaldo, respaldoIgnorados, respaldoValidar, type Doc } from '@/lib/respaldo';
@@ -38,10 +46,11 @@ function Dispositivos({ estado }: { estado: (t: string) => void }) {
   const { places, trips } = useDatos();
   const [entrada, setEntrada] = useState('');
   const [ia, setIa] = useState<{ ia?: boolean; id?: string } | null>(null);
-  const c = claveGuardada();
+  const [c] = useState(claveGuardada); // después de activar o dejar el código siempre se recarga
 
   useEffect(() => {
-    if (c) apiFetch<{ ia?: boolean; id?: string }>('GET', '/api/estado').then(setIa, () => setIa(null));
+    if (c)
+      apiFetch<{ ia?: boolean; id?: string }>('GET', '/api/estado').then(setIa, () => setIa(null));
   }, [c]);
 
   async function activar(valor: string) {
@@ -54,7 +63,8 @@ function Dispositivos({ estado }: { estado: (t: string) => void }) {
     }
     estado('Conectando…');
     try {
-      for (const d of [...places, ...trips]) await apiFetch('PUT', '/api/datos/' + encodeURIComponent(d.id), d, k);
+      for (const d of [...places, ...trips])
+        await apiFetch('PUT', '/api/datos/' + encodeURIComponent(d.id), d, k);
     } catch (e) {
       try {
         localStorage.removeItem(CLAVE_K);
@@ -74,8 +84,9 @@ function Dispositivos({ estado }: { estado: (t: string) => void }) {
     return (
       <>
         <p className="sub">
-          Sincronizado con el código <b>{c.replace(/(.{4})/g, '$1 ').trim()}</b>. Usalo en otro celular o compu para ver
-          lo mismo. Guardalo como una contraseña: es la única llave de tus datos.
+          Sincronizado con el código <b>{c.replace(/(.{4})/g, '$1 ').trim()}</b>. Usalo en otro
+          celular o compu para ver lo mismo. Guardalo como una contraseña: es la única llave de tus
+          datos.
         </p>
         {ia && (
           <p className="sub" aria-live="polite">
@@ -83,9 +94,13 @@ function Dispositivos({ estado }: { estado: (t: string) => void }) {
               'La IA está activa para tu código.'
             ) : ia.id ? (
               <>
-                La IA está apagada para tu código. Para activarla, pasale este ID al dueño de la app:{' '}
-                <code className="idlargo">{ia.id}</code>{' '}
-                <button type="button" className="clearf" onClick={() => navigator.clipboard?.writeText(ia.id!)}>
+                La IA está apagada para tu código. Para activarla, pasale este ID al dueño de la
+                app: <code className="idlargo">{ia.id}</code>{' '}
+                <button
+                  type="button"
+                  className="clearf"
+                  onClick={() => navigator.clipboard?.writeText(ia.id!).catch(() => {})}
+                >
                   Copiar ID
                 </button>
               </>
@@ -113,8 +128,8 @@ function Dispositivos({ estado }: { estado: (t: string) => void }) {
   return (
     <>
       <p className="sub">
-        Creá un código para tener tus lugares en el celular y en la compu: quien lo tenga ve tus datos, guardalo como una
-        contraseña.
+        Creá un código para tener tus lugares en el celular y en la compu: quien lo tenga ve tus
+        datos, guardalo como una contraseña.
       </p>
       <div className="actions">
         <button className="btn" onClick={() => activar(nuevaClave())}>
@@ -174,7 +189,9 @@ function Respaldo() {
     }
     const ign = respaldoIgnorados(o, docs);
     setSt(
-      (fallo ? `Se importaron ${ok} de ${docs.length}. ${avisoDeError(fallo)}` : `Importado${ok === 1 ? '' : 's'}: ${ok}.`) +
+      (fallo
+        ? `Se importaron ${ok} de ${docs.length}. ${avisoDeError(fallo)}`
+        : `Importado${ok === 1 ? '' : 's'}: ${ok}.`) +
         (ign ? ` ${ign} ignorado${ign === 1 ? '' : 's'} (formato inválido).` : '')
     );
   }
@@ -183,7 +200,8 @@ function Respaldo() {
     <section className="card">
       <h2>Copia de seguridad</h2>
       <p className="sub">
-        Bajá tus lugares y viajes en un archivo, o recuperalos desde uno. Importar suma y actualiza; no borra nada.
+        Bajá tus lugares y viajes en un archivo, o recuperalos desde uno. Importar suma y actualiza;
+        no borra nada.
       </p>
       <div className="actions">
         <button className="btn" onClick={exportar}>
@@ -223,7 +241,8 @@ export function Cuentas() {
       {!lista.length && (
         <div className="empty">
           <strong>Sin cuentas todavía</strong>
-          Cuando importes tus guardados de Instagram, acá vas a ver qué perfiles de viajes guardás más.
+          Cuando importes tus guardados de Instagram, acá vas a ver qué perfiles de viajes guardás
+          más.
         </div>
       )}
       <Respaldo />
@@ -240,7 +259,11 @@ export function Cuentas() {
               .slice(0, 3)
               .join(', ');
             return (
-              <div key={c} className="row" style={{ ['--c' as string]: 'var(--lake)', cursor: 'default' }}>
+              <div
+                key={c}
+                className="row"
+                style={{ ['--c' as string]: 'var(--lake)', cursor: 'default' }}
+              >
                 <span className="bar" aria-hidden="true" />
                 <span>
                   <a
@@ -265,7 +288,12 @@ export function Cuentas() {
                   <Link
                     className="btn"
                     to={`/lugares?cuenta=${encodeURIComponent(c)}`}
-                    style={{ padding: '8px 12px', fontSize: '0.8438rem', marginTop: 4, display: 'inline-block' }}
+                    style={{
+                      padding: '8px 12px',
+                      fontSize: '0.8438rem',
+                      marginTop: 4,
+                      display: 'inline-block',
+                    }}
                   >
                     Ver lugares
                   </Link>

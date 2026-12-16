@@ -10,7 +10,10 @@ export const claveGuardada = (): string => {
     return '';
   }
 };
-export const normalizarClave = (c: unknown) => String(c || '').toUpperCase().replace(/[^A-Z2-7]/g, '');
+export const normalizarClave = (c: unknown) =>
+  String(c || '')
+    .toUpperCase()
+    .replace(/[^A-Z2-7]/g, '');
 export const claveValida = (c: string) => /^[A-Z2-7]{26}$/.test(c);
 export const nuevaClave = () => {
   const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -23,7 +26,12 @@ function limite(ruta: string) {
   return typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined;
 }
 
-export async function apiFetch<T = unknown>(m: string, ruta: string, body?: unknown, clave?: string): Promise<T> {
+export async function apiFetch<T = unknown>(
+  m: string,
+  ruta: string,
+  body?: unknown,
+  clave?: string
+): Promise<T> {
   const k = clave || claveGuardada();
   const r = await fetch(ruta, {
     method: m,
@@ -35,6 +43,10 @@ export async function apiFetch<T = unknown>(m: string, ruta: string, body?: unkn
       ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
+  }).catch((e: { name?: string }) => {
+    throw {
+      code: e && (e.name === 'TimeoutError' || e.name === 'AbortError') ? 'timeout' : 'network',
+    } satisfies ErrorApi;
   });
   let j: (T & { code?: string }) | null = null;
   try {
