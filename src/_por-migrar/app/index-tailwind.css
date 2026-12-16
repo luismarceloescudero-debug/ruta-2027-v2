@@ -1,0 +1,27 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  .dark { color-scheme: dark; }
+
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); font-size: clamp(1rem, 0.875rem + 0.45vw, 1.25rem); }
+  body { @apply bg-paper text-ink font-sans antialiased m-0 min-h-screen; box-sizing: border-box; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  *,*::before,*::after { box-sizing: inherit; }
+  h1,h2,h3,.wide { @apply font-display; }
+  button,input,select,textarea { @apply font-inherit text-inherit; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-ruta; }
+}
+
+@layer components {
+  /* Scrollbar fina */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-line rounded-full border-2 border-paper; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-muted; }
+
+  /* Skeleton shimmer */
+  .sk { @apply h-2.5 rounded bg-gradient-to-r from-card2 via-line to-card2 bg-[length:300%_100%] animate-shim; }
+  .sk.w80 { width: 80%; } .sk.w60 { width: 60%; } .sk.w70 { width: 70%; }
+}
