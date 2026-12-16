@@ -81,3 +81,33 @@ body{background:var(--paper)}
   --sky1:#10224A; --sky2:#27407A; --hero-ink:#FFE9B0; --hero-sub:#BFD8F5; --on-lake:#0B1426; color-scheme:dark;
 }
 html,body{overflow-x:clip}
+/* Cuentas (fase 4): copiado de ruta-2027/index.html */
+.notice{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:0.875rem;color:var(--muted);margin-bottom:14px}
+.notice:empty{display:none}
+.region{margin:22px 0 6px;display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:4px}
+.region h2{margin:0;font-size:1.1875rem;font-stretch:112%;font-weight:750}
+.region span{color:var(--muted);font-size:0.875rem}
+.row{display:grid;grid-template-columns:5px 1fr auto;gap:12px;align-items:start;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;cursor:pointer}
+.row:hover .name{text-decoration:underline;text-decoration-color:var(--ruta);text-decoration-thickness:2px}
+.bar{align-self:stretch;border-radius:3px;background:var(--c,var(--tip))}
+.name{font-weight:700;font-size:1rem;line-height:1.3}
+.meta{color:var(--muted);font-size:0.875rem;margin-top:2px}
+.right{text-align:right;font-size:0.8125rem;color:var(--muted);white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:0.7812rem;border:1px solid var(--line);color:var(--ink);margin-bottom:4px}
+label{display:block;font-size:0.875rem;color:var(--muted);margin:10px 0 4px}
+.field{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.field{min-width:0;max-width:100%}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.btn.primary{background:var(--lake);border-color:var(--lake);color:var(--on-lake)}
+.status{font-size:0.875rem;color:var(--muted);margin-top:10px;min-height:1.5em}
+.card h2{margin:0 0 4px;font-size:1.25rem;font-stretch:112%}
+.card .sub{margin:0 0 10px;color:var(--muted);font-size:0.875rem}
+.clearf{background:none;border:0;color:var(--lake);font-weight:700;padding:6px 0;cursor:pointer;font-size:0.875rem}
+.card h2{font-size:1.3125rem}
+.field{background:var(--card2);border-color:var(--line)}
+.row{padding:13px 2px}
+.region{border-bottom:3px solid var(--ruta)}
+.notice{background:var(--card);border:0;border-left:4px solid var(--ruta)}
+.pill{background:var(--violet-soft);border-color:transparent;font-weight:800}
+.card,.card p,.card li,.hint,.card h2,.card h3{overflow-wrap:anywhere;min-width:0}
+.idlargo{display:block;margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--paper);color:var(--ink);font:0.8125rem/1.4 ui-monospace,Consolas,monospace;word-break:break-all;user-select:all}
