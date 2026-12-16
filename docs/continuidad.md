@@ -38,7 +38,8 @@
 
 | Fase | Estado | Modelo y esfuerzo |
 |---|---|---|
-| 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio, sin subagentes (fase chica de configuración) |
+| 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio; revisión con code-reviewer en Sonnet, esfuerzo medio |
+| 3b `fase-3b-nucleo` | En PR (rama `fase-3b-nucleo`) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -57,3 +58,15 @@
 - Capturas celular y compu de `/planear` y del 404: mismo look que la v1 (riel/barra, tema Cristal).
 - Al mergear el #2 se cierra el PR #1 («reemplazado por #2») y se borra su rama remota.
 - Próximo paso: fase 3b `fase-3b-nucleo` (núcleo real de la v1 + tests oráculo).
+### 16/12/2026 — fase 3b (misma corrida, 20:20)
+
+- `src/lib/nucleo/nucleo.js` y `src/lib/almacen/almacen.js` = los de la v1 (commit `27524f88`) con solo cabecera
+  y `export {…}`. Test `copia-fiel` lo asegura con la huella SHA-256 de la v1: si alguien edita el núcleo en la v2,
+  falla. Para traer un cambio de la v1: copiar de nuevo, actualizar la huella y `npm run tipos:nucleo`.
+- **Decisión: tipos generados, no escritos a mano.** `nucleo.d.ts`/`almacen.d.ts` salen de `tsc --allowJs --declaration`
+  (muchos `any`, pero sin firmas inventadas). Las fases 4 a 7 pueden envolverlos con los tipos de `src/types/domain.ts`.
+- Tests oráculo portados en `src/lib/nucleo/v1/`. Los casos que revisan el armado de la v1 (`index.html`,
+  `tools/armar.js`, `publicar.yml`) quedaron afuera con un comentario. Los tests de funciones de pantalla
+  (no del núcleo) se portan con su fase (4 a 7).
+- `estaciones-patagonia.json` (OpenStreetMap, ODbL) copiado como fixture de test. Nueva dependencia dev: `fast-check`.
+- Borrado `src/_por-migrar/lib/noyau/`.
