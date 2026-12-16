@@ -41,7 +41,8 @@ diseño nuevo, cambios en el Worker.
 
 Una sola tarea que hace de **alarma desde el 16/12/2026 18:00** (reprogramada a pedido del dueño: «reprogramar a las
 18:00 hs; con alarmas … para despertar o arrancar las sesiones de nuevo»). La frecuencia la fija el dueño en la app
-(hoy, cada 2 h). Corre en **Opus con esfuerzo alto**; Opus delega lo mecánico a subagentes haiku/sonnet y elige su
+(hoy, cada 2 h). Corre en **Opus con esfuerzo medio**; arranca solo con el límite de 5 h < 50 % y hace una parada segura
+(commit, push, nota y salir) si llega a 75 %; Opus delega lo mecánico a subagentes haiku/sonnet y elige su
 esfuerzo. El modo de permisos es el que guardó el dueño (Auto). Cada corrida es una sesión nueva que:
 
 1. Sale enseguida si es antes del 16/12/2026 18:00, si el límite de 5 h va ≥ 70 % o si hay una corrida viva.
