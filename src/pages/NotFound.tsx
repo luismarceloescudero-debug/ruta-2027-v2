@@ -6,9 +6,11 @@ export function NotFound() {
       <h1>Página no encontrada</h1>
       <div className="empty">
         <strong>Esta dirección no existe.</strong>
-        <Link className="btn" to="/planear">
-          Volver a Planear
-        </Link>
+        <div className="acc">
+          <Link className="btn" to="/planear">
+            Volver a Planear
+          </Link>
+        </div>
       </div>
     </section>
   );
