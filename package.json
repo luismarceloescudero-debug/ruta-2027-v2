@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
+    "tipos:nucleo": "tsc src/lib/nucleo/nucleo.js src/lib/almacen/almacen.js --allowJs --declaration --emitDeclarationOnly --skipLibCheck --target es2022 --module esnext --moduleResolution bundler",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\""
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.15.0",
     "eslint-plugin-react-hooks": "^5.0.0",
+    "fast-check": "^4.3.0",
     "globals": "^15.12.0",
     "jsdom": "^27.0.0",
     "prettier": "^3.3.3",
