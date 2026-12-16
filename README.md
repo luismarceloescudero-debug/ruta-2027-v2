@@ -11,6 +11,8 @@ el Worker de la v1, sin cambiarlo. Plan por fases: [docs/plan-migracion.md](docs
 Estado entre sesiones: [docs/continuidad.md](docs/continuidad.md). Specs: [docs/specs/](docs/specs/).
 
 - `src/` — la app (rutas en `App.tsx`, barra de navegación en `components/Layout.tsx`, CSS de la v1 en `index.css`).
+- `src/lib/nucleo/` y `src/lib/almacen/` — el núcleo de cuentas y el almacén de la v1, copiados tal cual (tests oráculo en `src/lib/nucleo/v1/`).
+  Tipos: `npm run tipos:nucleo`.
 - `src/_por-migrar/` — código de Nemotron que todavía no compila; materia prima de las fases 3b a 7.
   Está fuera de TypeScript, ESLint y Vitest.
 - `vercel.json` — Vercel publica `dist/` y reenvía `/api/*`, `/datos/*` y `/ocr/*` al Worker de la v1.
