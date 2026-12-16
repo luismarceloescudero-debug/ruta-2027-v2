@@ -40,6 +40,7 @@
 |---|---|---|
 | 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio; revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 3b `fase-3b-nucleo` | Hecha en PR #3 (CI y Vercel en verde, merge --rebase) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
+| 4 `fase-4-datos` | En PR (rama `fase-4-datos`) | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -73,3 +74,14 @@
   la huella de `copia-fiel` coincide con la v1. Ajuste aplicado: ESLint ignora solo los dos `.d.ts` generados.
   Pendiente menor: si se regeneran los tipos, nada avisa si el `.d.ts` quedó viejo (se ve en `tsc -b` si cambia una firma).
 - Próximo paso: fase 4 `fase-4-datos` (sincronización con el Worker, pantalla Cuentas, importar/exportar).
+### 16/12/2026 — fase 4 (misma corrida, 20:40)
+
+- Datos con el **almacén real de la v1**: sin código, `localStorage` `ruta2027`; con código (`ruta2027_clave`),
+  el Worker `/api/datos` hace de colección (lee al abrir, después de cada cambio y cada 30 s, como `fueraDeClaude`).
+- `src/lib/seguridad.ts` es el único `safeUrl()`. `apiFetch` igual que la v1 (header `Clave`, `x-r27`, 200 sin JSON = `network`).
+- Pantalla **Cuentas**: aviso de modo local, copia de seguridad (mismo JSON y nombre de archivo que la v1),
+  «Tus dispositivos» (crear, usar, dejar el código; estado de la IA con el ID) y «Cuentas que más guardás».
+  «Ver lugares» lleva a `/lugares?cuenta=…` (lo usa la fase 5).
+- **Fuera de alcance, para la lista de la fase 9:** entrar con GitHub (`/auth/*`, la cookie y el callback de OAuth son
+  del dominio del Worker), auditoría de búsquedas y «Buscar actualización».
+- Tests con un Worker falso (`src/test/workerFalso.ts`) con el contrato de `worker/datos.js`: nunca se escribe en la base real.
