@@ -39,7 +39,7 @@
 | Fase | Estado | Modelo y esfuerzo |
 |---|---|---|
 | 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio; revisión con code-reviewer en Sonnet, esfuerzo medio |
-| 3b `fase-3b-nucleo` | En PR (rama `fase-3b-nucleo`) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
+| 3b `fase-3b-nucleo` | Hecha en PR #3 (CI y Vercel en verde, merge --rebase) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -69,4 +69,7 @@
   `tools/armar.js`, `publicar.yml`) quedaron afuera con un comentario. Los tests de funciones de pantalla
   (no del núcleo) se portan con su fase (4 a 7).
 - `estaciones-patagonia.json` (OpenStreetMap, ODbL) copiado como fixture de test. Nueva dependencia dev: `fast-check`.
-- Borrado `src/_por-migrar/lib/noyau/`.
+- Borrado `src/_por-migrar/lib/noyau/`.- Revisión (code-reviewer en Sonnet): comparó los 12 tests con la v1 assert por assert, sin cambios salvo imports;
+  la huella de `copia-fiel` coincide con la v1. Ajuste aplicado: ESLint ignora solo los dos `.d.ts` generados.
+  Pendiente menor: si se regeneran los tipos, nada avisa si el `.d.ts` quedó viejo (se ve en `tsc -b` si cambia una firma).
+- Próximo paso: fase 4 `fase-4-datos` (sincronización con el Worker, pantalla Cuentas, importar/exportar).
