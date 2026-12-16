@@ -40,7 +40,7 @@
 |---|---|---|
 | 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio; revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 3b `fase-3b-nucleo` | Hecha en PR #3 (CI y Vercel en verde, merge --rebase) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
-| 4 `fase-4-datos` | En PR (rama `fase-4-datos`) | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
+| 4 `fase-4-datos` | Hecha en PR #4 (CI y Vercel en verde); chequeo en vivo bloqueado, ver abajo | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -85,3 +85,14 @@
 - **Fuera de alcance, para la lista de la fase 9:** entrar con GitHub (`/auth/*`, la cookie y el callback de OAuth son
   del dominio del Worker), auditoría de búsquedas y «Buscar actualización».
 - Tests con un Worker falso (`src/test/workerFalso.ts`) con el contrato de `worker/datos.js`: nunca se escribe en la base real.- Revisión (code-reviewer en Sonnet): sin altos. Arreglado: el aviso se borra cuando llegan los datos del Worker y aparece el de los 10 s (como `init()` de la v1); el código se lee una vez por pantalla (no muestra «Sincronizado» mientras conecta); `fetch` caído = `network`/`timeout`; copiar el ID sin error suelto. Tests nuevos: vuelta atrás si falla la subida, subida de lugares y viajes, sin red.
+- **PARA EL DUEÑO — el Worker de la v1 no responde (16/12/2026 21:00).** `https://ruta-2027.mescudero.workers.dev/` da
+  `404 error code: 1042` desde esta PC, y por el reenvío de Vercel (`https://ruta-2027-v2.vercel.app/api/estado`) llega la
+  página «Page not found» de Cloudflare Workers. O sea: el reenvío de la v2 funciona, pero en `workers.dev` no hay un
+  Worker atendiendo. Puede ser la red de esta PC (la continuidad de la v1 ya dice «mi red bloquea el dominio»), pero lo de
+  Vercel sugiere que la ruta `workers.dev` del Worker está apagada o que la v1 se mudó de dominio. Qué hacer: abrir
+  https://ruta-2027.mescudero.workers.dev en el celular con datos móviles; si no abre, en Cloudflare › Workers ›
+  ruta-2027 › Settings › Domains & Routes, activar `workers.dev`. Si la v1 vive en otro dominio, hay que cambiar el
+  destino en `vercel.json` y `vite.config.ts` (una línea cada uno).
+  Por esto el criterio 4 de la spec (chequeo en vivo de solo lectura) quedó **sin verificar**; el contrato está probado con el Worker simulado.
+  Además: las vistas previas de Vercel piden login de Vercel (Deployment Protection); la producción `ruta-2027-v2.vercel.app` es pública.
+- Próximo paso: fase 5 `fase-5-lugares`.
