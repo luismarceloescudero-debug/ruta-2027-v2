@@ -3,7 +3,11 @@
 ## Pedidos abiertos
 
 - **16/12/2026 (PC):** «verifica la app hecha con nemotron 3 ultra … hazle una auditoria … y decime como continuar la
-  migración, falta la 3». Auditoría hecha: `docs/auditoria-2026-12-16.md`. Fase 3: **pendiente**, propuesta ahí mismo.
+  migración, falta la 3». Auditoría hecha: `docs/auditoria-2026-12-16.md`.
+- **16/12/2026 (PC):** «además de la fase 3, qué otras mejoras … ejecutá en sesiones separadas de manera secuencial;
+  programá todo para las 16:00 de hoy … para tener la app totalmente funcional». Plan: `docs/plan-migracion.md`
+  (fases 3a a 9). Programado: tarea `ruta2027v2-f3a-base` a las 16:00; las demás encadenadas (cada una arranca la siguiente).
+  Estado de cada fase: se anota abajo al cerrarla.
 
 ## 16/12/2026 — auditoría
 
