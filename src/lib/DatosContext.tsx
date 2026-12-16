@@ -1,0 +1,71 @@
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { abrirDatos } from './datos';
+import type { Doc } from './respaldo';
+
+type Datos = {
+  places: Doc[];
+  trips: Doc[];
+  modo: 'nube' | 'local' | 'cargando';
+  aviso: string;
+  setAviso: (t: string) => void;
+  guardar: (d: Doc) => Promise<void>;
+  borrar: (d: Doc) => Promise<void>;
+  avisoDeError: (e: unknown) => string;
+};
+
+const Ctx = createContext<Datos | null>(null);
+const LOCAL = 'Modo local: tus lugares se guardan solo en este navegador. Para tenerlos en todos tus dispositivos, creá un código en Cuentas.';
+const CORTE = 'Se cortó la conexión con tus datos. Recargá la página para volver a sincronizar.';
+
+export function DatosProvider({ children }: { children: ReactNode }) {
+  const [docs, setDocs] = useState<Doc[]>([]);
+  const [aviso, setAviso] = useState('');
+  const [d, setD] = useState<ReturnType<typeof abrirDatos> | null>(null);
+
+  useEffect(() => {
+    const x = abrirDatos(localStorage, setDocs, () => setAviso(CORTE));
+    setD(x);
+    if (x.modo === 'local') setAviso(LOCAL);
+    return x.cerrar;
+  }, []);
+
+  const valor = useMemo<Datos>(() => {
+    const guardar = async (doc: Doc) => {
+      if (!d) throw { code: 'cargando' };
+      try {
+        await d.guardar(doc);
+      } catch (e) {
+        setAviso(d.avisoDeError(e));
+        throw e;
+      }
+    };
+    const borrar = async (doc: Doc) => {
+      if (!d) throw { code: 'cargando' };
+      try {
+        await d.borrar(doc);
+      } catch (e) {
+        setAviso(d.avisoDeError(e));
+        throw e;
+      }
+    };
+    return {
+      places: docs.filter(x => x.kind === 'place'),
+      // Mismo orden que applyDocs de la v1: por fecha de salida, los sin fecha al final.
+      trips: docs.filter(x => x.kind === 'trip').sort((a, b) => String(a.desde || '9').localeCompare(String(b.desde || '9'))),
+      modo: d ? d.modo : 'cargando',
+      aviso,
+      setAviso,
+      guardar,
+      borrar,
+      avisoDeError: e => (d ? d.avisoDeError(e) : 'No se pudo guardar el cambio. Revisá tu conexión y probá de nuevo.'),
+    };
+  }, [docs, d, aviso]);
+
+  return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
+}
+
+export function useDatos() {
+  const v = useContext(Ctx);
+  if (!v) throw new Error('useDatos fuera de DatosProvider');
+  return v;
+}
