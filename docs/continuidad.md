@@ -6,8 +6,12 @@
   migración, falta la 3». Auditoría hecha: `docs/auditoria-2026-12-16.md`.
 - **16/12/2026 (PC):** «además de la fase 3, qué otras mejoras … ejecutá en sesiones separadas de manera secuencial;
   programá todo para las 16:00 de hoy … para tener la app totalmente funcional». Plan: `docs/plan-migracion.md`
-  (fases 3a a 9). Programado: tarea `ruta2027v2-fases`, cada 2 h desde las 16:00; cada corrida hace la primera
-  fase sin mergear (candado para que no se pisen). Corre con la app abierta y la PC prendida.
+  (fases 3a a 9). Programado: tarea `ruta2027v2-fases`; cada corrida hace la primera fase sin mergear (candado
+  para que no se pisen). Corre con la app abierta y la PC prendida.
+- **16/12/2026 (PC):** «reprogramar a las 18:00 hs; con alarmas cada 30 minutos para despertar o arrancar las
+  sesiones de nuevo». Hecho: la tarea ahora corre cada 30 min desde el 16/12 18:00. Si hay una corrida viva
+  (candado tocado hace menos de 60 min) sale; si no, retoma la fase a medias (worktree local o rama de GitHub)
+  o arranca la siguiente. La corrida de las 14:07 salió sin hacer nada (era antes de la hora).
   Estado de cada fase: se anota abajo al cerrarla.
 
 ## 16/12/2026 — auditoría
