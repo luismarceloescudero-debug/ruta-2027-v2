@@ -46,8 +46,11 @@ function Preguntar({ abrir }: { abrir: (p: Doc) => void }) {
     try {
       const r = (await iaJson(promptPregunta(q, places))) as { respuesta?: string; ids?: unknown } | null;
       setRes({
-        respuesta: (r && r.respuesta) || 'No encontré nada sobre eso en tus guardados.',
-        ids: (r && Array.isArray(r.ids) ? r.ids : []).filter((id: string) => places.some(p => p.id === id)).slice(0, 25),
+        // lo que manda la IA no se usa sin mirar: texto como texto e ids que existen, sin repetir
+        respuesta: (r && typeof r.respuesta === 'string' && r.respuesta) || 'No encontré nada sobre eso en tus guardados.',
+        ids: [...new Set(r && Array.isArray(r.ids) ? (r.ids as unknown[]) : [])]
+          .filter((id): id is string => typeof id === 'string' && places.some(p => p.id === id))
+          .slice(0, 25),
       });
     } catch (e) {
       setErr(msgIA((e as ErrorApi)?.code, 'consultar', 'No pude responder. Probá con otra pregunta.', topeDiario()));

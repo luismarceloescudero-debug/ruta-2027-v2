@@ -1,4 +1,4 @@
-import { useState, type MouseEvent } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { useDatos } from '@/lib/DatosContext';
 import { consultaAnotar, consultasLeer, fichaDatos, hoyISO, planGuardado, type Item } from '@/lib/lugares';
 import type { Doc } from '@/lib/respaldo';
@@ -13,8 +13,10 @@ const coords = (p: Doc) => {
 // openFicha de la v1: acciones reales; WhatsApp, mail y Gmail anotan la consulta (clic, ctrl+clic, teclado y botón del medio).
 export function Ficha({ p, onCerrar, onEditar }: { p: Doc; onCerrar: () => void; onEditar: () => void }) {
   const { avisoDeError } = useDatos();
-  const [f] = useState(() =>
-    fichaDatos(p, planGuardado(localStorage), { cs: consultasLeer(localStorage), hoy: hoyISO(), ll: coords(p) })
+  // Como la v1, las consultas se leen al abrir (o si el lugar cambió); tocar WhatsApp no saca el botón en el momento.
+  const f = useMemo(
+    () => fichaDatos(p, planGuardado(localStorage), { cs: consultasLeer(localStorage), hoy: hoyISO(), ll: coords(p) }),
+    [p]
   );
   const [aviso, setAviso] = useState('');
   const [copiado, setCopiado] = useState('');

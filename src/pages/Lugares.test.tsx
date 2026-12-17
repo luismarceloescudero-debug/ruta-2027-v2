@@ -260,5 +260,11 @@ describe('IA por /api/ia (simulada)', () => {
     expect(screen.getAllByRole('button', { name: /Lago Verde/ })).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar respuesta' }));
     expect(screen.queryByText('Tenés un lago.')).toBeNull();
+    // una respuesta rara de la IA (objeto, ids repetidos) no rompe la pantalla
+    respuestaIA = ok({ respuesta: { x: 1 }, ids: ['p1', 'p1', 7] });
+    fireEvent.change(screen.getByLabelText('Preguntale a tus guardados'), { target: { value: 'lagos' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Preguntar' }));
+    await screen.findByText('No encontré nada sobre eso en tus guardados.');
+    expect(screen.getAllByRole('button', { name: /Lago Verde/ })).toHaveLength(2);
   });
 });
