@@ -53,6 +53,17 @@ async function ocrCargarLib() {
   });
 }
 // Una sola columna (modo 4) lee bien comprobantes; si no aparece ningún importe, segunda pasada en «texto disperso» (11).
+// El worker en uso: si vence el tope de espera se corta (no sigue gastando batería en el celular)
+let ocrW: { terminate: () => Promise<unknown> } | null = null;
+export async function ocrCortar() {
+  const w = ocrW;
+  ocrW = null;
+  try {
+    await w?.terminate();
+  } catch {
+    /* ya terminado */
+  }
+}
 export async function ocrLeer(f: Blob) {
   if (!/^https?:$/.test(location.protocol)) throw new Error('sin_ocr');
   await ocrCargarLib();
@@ -66,6 +77,7 @@ export async function ocrLeer(f: Blob) {
     workerBlobURL: false,
     gzip: true,
   });
+  ocrW = w;
   const pasada = async (m: string) => {
     await w.setParameters({ tessedit_pageseg_mode: m });
     const r = await w.recognize(img);
@@ -76,6 +88,7 @@ export async function ocrLeer(f: Blob) {
     if (!ticketDeTexto(t, Date.now())) t += '\n' + (await pasada('11'));
     return t;
   } finally {
+    if (ocrW === w) ocrW = null;
     try {
       await w.terminate();
     } catch {
@@ -87,6 +100,7 @@ export async function ocrLeer(f: Blob) {
 export type Lectura = { ticket: Gasto; via: 'ocr' | 'ia' } | { error: string };
 export type DepsTicket = {
   ocr: (f: File) => Promise<string>;
+  cortar?: () => Promise<void>;
   ia: ((prompt: string, img: Blob) => Promise<unknown>) | null;
   ahora?: () => number;
 };
@@ -101,7 +115,7 @@ export async function leerTicket(f: File | null | undefined, d: DepsTicket): Pro
     const t = ticketDeTexto(await conTope(d.ocr(f), OCR_ESPERA_MS), ahora());
     if (t) return { ticket: t, via: 'ocr' };
   } catch {
-    /* sin OCR: se prueba con la IA */
+    await d.cortar?.(); // sin OCR o tope vencido: se corta el worker y se prueba con la IA
   }
   if (!d.ia) return { error: 'No pude leer un importe en la imagen. Cargá el gasto a mano.' };
   try {

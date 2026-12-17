@@ -1,6 +1,6 @@
 // gastosHTML y bindGastos de ruta-2027/index.html (c960582): lista, total, consumo real, formulario, leer un ticket
 // (OCR en el celular o IA) y el resumen para el set dorado. La foto no se guarda.
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useDatos } from '@/lib/DatosContext';
 import { iaJson } from '@/lib/ia';
 import { money } from '@/lib/planear/plan';
@@ -15,7 +15,7 @@ import {
   gastoValidar,
   sinGasto,
 } from '@/lib/viajes/gastos';
-import { leerTicket, ocrLeer } from '@/lib/viajes/ticket';
+import { leerTicket, ocrCortar, ocrLeer } from '@/lib/viajes/ticket';
 import { fmtDate } from '@/lib/viajes/viajes';
 import { prmDe } from '@/lib/nucleo/nucleo.js';
 
@@ -33,11 +33,17 @@ export function Gastos({ t, plan, ia }: { t: O; plan: unknown; ia: boolean }) {
   const R = gastosResumen(t, plan),
     l: O[] = Array.isArray(t.gastos) ? t.gastos : [],
     r = prmDe(plan);
+  // El viaje más nuevo: el que llega de los datos o el último que se mandó a guardar (km y gasto a la vez no se pisan)
+  const ult = useRef({ t, enviado: null as O | null });
+  if (ult.current.t !== t) ult.current = { t, enviado: null };
+  const cur = () => ult.current.enviado || ult.current.t;
   const g1 = async (nt: O) => {
+    ult.current.enviado = nt;
     try {
       await guardar(nt as Doc);
       return true;
     } catch (e) {
+      ult.current.enviado = null; // no se guardó: lo próximo parte de lo que hay
       setSt(avisoDeError(e));
       return false;
     }
@@ -55,16 +61,17 @@ export function Gastos({ t, plan, ia }: { t: O; plan: unknown; ia: boolean }) {
       Date.now()
     );
     if (!g) return setSt('Poné un monto mayor que 0.');
-    if (await g1(conGasto(t, g))) {
+    if (await g1(conGasto(cur(), g))) {
       setF(VACIO);
       setSt('');
     }
   };
   const cambiarKm = async () => {
     const k = num(km),
-      nt = { ...t };
+      nt = { ...cur() };
     if (k > 0 && k < 50000) nt.kmReal = k;
     else delete nt.kmReal;
+    if (nt.kmReal === cur().kmReal) return; // sin cambios no se escribe
     await g1(nt);
   };
   const foto = async (file: File | undefined) => {
@@ -72,6 +79,7 @@ export function Gastos({ t, plan, ia }: { t: O; plan: unknown; ia: boolean }) {
     setSt('Leyendo el ticket… (la primera vez baja unos 6 MB)');
     const res = await leerTicket(file, {
       ocr: ocrLeer,
+      cortar: ocrCortar,
       ia: ia ? (p, img) => iaJson(p, { images: [img as File], reintentos: 1 }) : null,
     });
     if ('error' in res) return setSt(res.error);
@@ -132,7 +140,7 @@ export function Gastos({ t, plan, ia }: { t: O; plan: unknown; ia: boolean }) {
                     type="button"
                     className="clearf"
                     aria-label="Borrar este gasto"
-                    onClick={() => void g1(sinGasto(t, g.id))}
+                    onClick={() => void g1(sinGasto(cur(), g.id))}
                   >
                     Borrar
                   </button>

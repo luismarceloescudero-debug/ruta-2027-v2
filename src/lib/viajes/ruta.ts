@@ -32,7 +32,7 @@ export type Mapa = {
   nombres: string[];
   osrm: Record<string, Osrm>;
   lfG?: Record<string, Osrm>;
-  lfPed?: Record<string, 1>;
+  lfPed?: Record<string, Promise<void>>;
 };
 export type Sel = {
   ida: string;

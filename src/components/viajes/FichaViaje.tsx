@@ -71,6 +71,10 @@ export function FichaViaje({
     texto: '',
   });
   const opts = opcionesLugares(places, c.lugares);
+  const conLista = (x: CamposViaje): CamposViaje => ({
+    ...x,
+    lugares: opts.filter(p => x.lugares.includes(p.id)).map(p => p.id),
+  });
   const g1 = async (nt: O) => {
     try {
       await guardar(nt as Doc);
@@ -82,7 +86,7 @@ export function FichaViaje({
   };
   const save = async () => {
     setGuardando(true);
-    const nt = leerViaje(t, c);
+    const nt = leerViaje(t, conLista(c));
     if (await g1(nt)) {
       if (isNew) onAbrir(nt);
       else onCerrar();
@@ -105,11 +109,10 @@ export function FichaViaje({
   const anotarPrecio = async () => {
     const nt = conPrecio(t, precio, hoyISO());
     if (!nt) return;
-    if (await g1(nt)) setPrecio('');
-    else setSt('No se pudo anotar el precio.');
+    if (await g1(nt)) setPrecio(''); // si falla, queda el aviso de g1
   };
   const armarItinerario = async () => {
-    const nt = leerViaje(t, c);
+    const nt = leerViaje(t, conLista(c));
     const prompt = promptItinerario(nt, places);
     if (!prompt) return setSt('Elegí al menos un lugar para armar el itinerario.');
     setItin({ cargando: true, texto: '' });
@@ -338,13 +341,17 @@ export function FichaViaje({
               <button
                 className="btn ghost"
                 style={{ width: '100%' }}
-                onClick={() =>
-                  descargar(
-                    nombreArchivoGpx(t.nombre) + '.gpx',
-                    gpxViaje(t),
-                    'application/gpx+xml;charset=utf-8'
-                  )
-                }
+                onClick={() => {
+                  try {
+                    descargar(
+                      nombreArchivoGpx(t.nombre) + '.gpx',
+                      gpxViaje(t),
+                      'application/gpx+xml;charset=utf-8'
+                    );
+                  } catch {
+                    setSt('No se pudo armar el archivo GPX en este navegador.');
+                  }
+                }}
               >
                 Descargar GPX
               </button>
