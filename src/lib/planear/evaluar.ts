@@ -128,7 +128,7 @@ export function evaluar<T extends P>(plan: Plan, places: T[], geo: GeoMap, ref: 
     const aloj = G.ps.filter(p => p.tipo === 'alojamiento');
     const dOrig = hav(orig, G.c);
     if (!aloj.length && dOrig < 60) return;
-    const locs: Record<string, number> = {};
+    const locs: Record<string, number> = Object.create(null); // una localidad «constructor» no rompe el conteo
     G.ps.forEach(p => {
       const k = [p.localidad, p.provincia].filter(Boolean).join(', ');
       locs[k] = (locs[k] || 0) + 1;
