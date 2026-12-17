@@ -5,7 +5,7 @@ import v1 from './fixtures/opciones-v1.json';
 import type { Doc } from '../respaldo';
 import { baseList, type Plan } from './evaluar';
 import {
-  baseLoc, cleanOp, destTexto, entraOp, exportarOpciones, levelPrompt, motivoRehacer, opAViaje, opcionesAfectadas, type Op,
+  baseLoc, cleanOp, coordsAloj, destTexto, fechasAloj, entraOp, exportarOpciones, levelPrompt, motivoRehacer, opAViaje, opcionesAfectadas, type Op,
 } from './opciones';
 
 const places = v1.places as unknown as Doc[];
@@ -64,5 +64,22 @@ describe('rehacer, descartar y guardar como viaje', () => {
     expect(t.precios).toEqual([{ f: '2027-01-02', total: o.total, cur: 'ARS', nota: 'estimado al guardar' }]);
     expect(String(t.itinerario)).toContain('Total: ARS');
     expect(opAViaje({ ...P, nivel: 0 } as Plan, 'x', 1, 'h')).toBeNull();
+  });
+});
+
+describe('alojamientos: fechas y coordenadas', () => {
+  it('ordena paso de ida, base y paso de vuelta aunque la IA los liste mezclados', () => {
+    const A = [{ rol: 'Base', noches: 2 }, { rol: 'Noche de paso vuelta', noches: 1 }, { rol: 'Noche de paso ida', noches: 1 }];
+    expect(fechasAloj(A, '2027-04-01')).toEqual([
+      { ci: '2027-04-02', co: '2027-04-04' }, { ci: '2027-04-04', co: '2027-04-05' }, { ci: '2027-04-01', co: '2027-04-02' },
+    ]);
+    expect(fechasAloj(A, '')).toEqual([{ ci: '', co: '' }, { ci: '', co: '' }, { ci: '', co: '' }]);
+  });
+  it('usa las coordenadas de la IA, si no las de la localidad ubicada', () => {
+    expect(coordsAloj({ lat: -33, lng: -69 }, places, geo)).toEqual([-33, -69]);
+    expect(coordsAloj({ lat: 0, lng: 0, localidad: 'Noche de paso, X' }, places, geo)).toBeNull();
+    const [k, v] = Object.entries(geo).find(([, x]) => x && x[3] === 'loc')!;
+    const [loc, prov] = k.split('|');
+    expect(coordsAloj({ localidad: `${loc}, ${prov}` }, places, { [k]: v })).toEqual([+v[0]!, +v[1]!]);
   });
 });

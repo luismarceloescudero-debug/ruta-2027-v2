@@ -1,10 +1,10 @@
 // Las 3 opciones con la IA: NIVELES, levelPrompt, destTexto, rankPrompt, cleanOp, entraOp, baseLoc/baseProv, la
 // validación de runLevel, descartar, exportarOpciones y saveProp de ruta-2027/index.html (c960582). Puras.
-import { aMoneda, idxBase, nights, norm, okPt, prmDe, sanearDetalle, totFilas } from '../nucleo/nucleo.js';
+import { aMoneda, esPasoAl, idxBase, nights, norm, okPt, parse, prmDe, sanearDetalle, totFilas } from '../nucleo/nucleo.js';
 import { catalog } from '../lugares';
 import type { Doc } from '../respaldo';
 import { safeUrl } from '../seguridad';
-import { baseList, excluido, type Evaluacion, type GeoMap, type Plan } from './evaluar';
+import { baseList, excluido, geoGet, type Evaluacion, type GeoMap, type Plan } from './evaluar';
 import { money } from './plan';
 
 type P = Record<string, unknown>;
@@ -230,3 +230,47 @@ export function opAViaje(plan: Plan, id: string, ahora: number, hoy: string): Do
     itinerario: `${r.notaRuta ? r.notaRuta + '\n\n' : ''}${r.resumen || ''}\n\n${r.itinerario || ''}\n\nCostos estimados (${r.nivel || ''})\n${costos}\nTotal: ${money(r.total, cur)}${r.ahorro ? '\n\nPara ahorrar: ' + r.ahorro : ''}`,
   } as Doc;
 }
+
+// alojHTML: coordenadas de un alojamiento (las de la IA, las del lugar guardado o las de su localidad ya ubicada)
+export function coordsAloj(a: Aloj & { lat?: unknown; lng?: unknown }, places: Doc[], geo: GeoMap): [number, number] | null {
+  const ok = (v: unknown[] | null | undefined): [number, number] | null =>
+    v && isFinite(+(v[0] as number)) && isFinite(+(v[1] as number)) && v[0] !== null && !(+(v[0] as number) === 0 && +(v[1] as number) === 0) &&
+    Math.abs(+(v[0] as number)) <= 90 && Math.abs(+(v[1] as number)) <= 180 ? [+(v[0] as number), +(v[1] as number)] : null;
+  if (a.lat != null && a.lng != null) {
+    const v = ok([a.lat, a.lng]);
+    if (v) return v;
+  }
+  const p = a.id ? places.find(x => x.id === a.id) : null;
+  const g = p ? geoGet(p, geo) : null;
+  if (g && g[3] === 'loc' && ok(g)) return ok(g);
+  const t = String(a.localidad || '').split(',').map(x => x.trim()).filter(Boolean);
+  if (t.length < 2 || /^noche de paso/i.test(t[0])) return null;
+  const pre = norm(t[0]) + '|' + norm(t[1]) + '|';
+  for (const [k, v] of Object.entries(geo || {})) if (k.startsWith(pre) && v && v[3] === 'loc' && ok(v)) return ok(v);
+  return null;
+}
+
+// Fechas de cada alojamiento en el orden del viaje (paso de ida, base, paso de vuelta), no en el que los listó la IA
+export function fechasAloj(A: Aloj[], desde: string) {
+  const b0 = A.findIndex(a => !esPasoAl(a));
+  const t = (a: Aloj) => (a.rol || '') + ' ' + (a.nombre || '');
+  const orden = A.map((a, i) => ({ a, i, k: !esPasoAl(a) ? 1 : /vuelta/i.test(t(a)) ? 2 : /\bida\b/i.test(t(a)) || b0 < 0 || i < b0 ? 0 : 2 })).sort(
+    (x, y) => x.k - y.k || x.i - y.i
+  );
+  const out = A.map(() => ({ ci: '', co: '' }));
+  if (!desde) return out;
+  let off = 0;
+  orden.forEach(({ a, i }) => {
+    const n = Math.max(0, Math.round(+(a.noches as number) || 0));
+    if (n) {
+      const d = parse(desde);
+      d.setDate(d.getDate() + off);
+      const ci = isoD(d);
+      d.setDate(d.getDate() + n);
+      out[i] = { ci, co: isoD(d) };
+    }
+    off += n;
+  });
+  return out;
+}
+const isoD = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
