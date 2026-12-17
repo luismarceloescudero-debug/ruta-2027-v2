@@ -251,7 +251,7 @@ export function Rec({ P, set, places, geo, abrir, onFoco }: {
     set({ peajes: m } as Partial<PlanCompleto>);
     setAbiertos(a => ({ ...a, [k]: true }));
   };
-  const Rx = R as typeof R & { minimo: { ars: number; nombre: string; precio: D['precio'] } | null; sugerido: { ars: number; nombre: string } | null };
+  const Rx = R as unknown as { nada?: boolean; minimo: { ars: number; nombre: string; precio: D['precio'] } | null; sugerido: { ars: number; nombre: string } | null };
   return cab(
     <>
       <p className="sub">Lo que ya guardaste y entra en tus fechas y tu plata.</p>
@@ -362,7 +362,7 @@ export function Rec({ P, set, places, geo, abrir, onFoco }: {
           })}
         </div>
       ) : (
-        <p className="hint">{R.porQue || 'Por ahora no hay propuestas.'}</p>
+        <p className="hint">{(R as { porQue?: string }).porQue || 'Por ahora no hay propuestas.'}</p>
       )}
       {R.reservados.length ? (
         <div className="rc-res">
