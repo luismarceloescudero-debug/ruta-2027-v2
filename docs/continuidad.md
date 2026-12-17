@@ -140,3 +140,16 @@
      code-reviewer (Sonnet), PR, checks en verde (CI, e2e, Vercel) y merge `--rebase`.
 - Google Calendar (`gcalHTML`) no se porta: en la v1 solo existe dentro de Claude (MCP); fuera de Claude no se muestra.
 
+
+### 17/12/2026 — fase 6 completa en la rama (corrida 04:07, Opus esfuerzo medio, sin subagentes)
+
+- **6d** «Para tus fechas»: `src/lib/planear/precios.ts` (+tests) y `src/components/planear/Rec.tsx`. Aparece solo con
+  presupuestos armados (como la v1). Precios en vivo por `/api/web`; la IA solo lee y se valida que el monto esté escrito.
+- **6e** 3 opciones: `src/lib/planear/opciones.ts` con oráculo `fixtures/opciones-v1.json` (generado corriendo la v1 con
+  `tests/js/cargar.js`; el script quedó en el scratchpad de la corrida, no en el repo) y `src/components/planear/Opciones.tsx`.
+  CSS de las opciones copiado de la v1 al final de `src/index.css`. `busquedaAloj` devuelve también `filtros` (como la v1).
+- Playwright `e2e/planear.spec.ts` (celular y compu, Worker e IA simulados). 223 tests de Vitest en verde.
+- Pendiente para fase 7 (anotado en `docs/specs/fase-6.md`, «Diferencias»): mapa/ruta OSRM, servicios en ruta, reels, reseñas y
+  galería dentro de cada opción. Para fase 9: lugares destacados por zona y `/api/ref` (inflación).
+- Modelos: todo lo hizo la corrida principal (Opus, esfuerzo medio); no hizo falta delegar lectura porque el código de la v1
+  se leyó por rangos de líneas.
