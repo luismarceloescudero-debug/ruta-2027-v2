@@ -3,7 +3,9 @@
 > Estado al 16/12/2026: **fase 3a hecha — la base compila** (Vite + React 18 + TypeScript + React Router).
 > **Cuentas** ya funciona (fase 4: datos locales o sincronizados con el código, copia de seguridad).
 > **Lugares** y **Tips** también (fase 5: lista, filtros, ficha con acciones, editar, agregar a mano o con la IA).
-> Planear y Viajes todavía dicen «En migración: fase N».
+> **Planear** (fase 6: findes, presupuesto, ranking, «Para tus fechas» y las 3 opciones con la IA) y **Viajes** (fase 7:
+> lista y ficha, ruta con mapa y pasos a Chile, GPX, calendario .ics, seguimiento de precio, gastos reales con lectura de tickets)
+> también. Falta la fase 8 (PWA y seguridad) y la 9 (paridad y cierre).
 > La app que funciona sigue siendo `ruta-2027` (https://ruta-2027.mescudero.workers.dev).
 
 ## Qué es

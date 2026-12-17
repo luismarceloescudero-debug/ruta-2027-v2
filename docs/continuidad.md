@@ -42,7 +42,8 @@
 | 3b `fase-3b-nucleo` | Hecha en PR #3 (CI y Vercel en verde, merge --rebase) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
 | 4 `fase-4-datos` | Hecha en PR #4 (CI y Vercel en verde); chequeo en vivo bloqueado, ver abajo | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 5 `fase-5-lugares` | Hecha en PR #5 (CI, e2e y Vercel en verde, merge --rebase) | Opus esfuerzo medio (lectura de la v1, spec, núcleo de pantalla, componentes y tests); CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
-| 6 `fase-6-planear` | **A medias** (rama pusheada, sin PR): hechas 6a, 6b, 6c y el cálculo de 6d; falta ver abajo | Opus esfuerzo medio (cálculo, oráculos, pantalla); CSS copiado por un subagente Sonnet esfuerzo bajo |
+| 6 `fase-6-planear` | Hecha en PR #6 (CI, e2e y Vercel en verde, merge --rebase) | Opus esfuerzo medio (cálculo, oráculos, pantalla); CSS copiado por un subagente Sonnet esfuerzo bajo |
+| 7 `fase-7-viajes` | En PR (ver abajo, 17/12/2026) | Opus esfuerzo medio (oráculo de ruta, lógica, pantalla, mapa, e2e); tests de ics/gastos/OCR portados por un subagente Sonnet esfuerzo medio; CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -153,3 +154,29 @@
   galería dentro de cada opción. Para fase 9: lugares destacados por zona y `/api/ref` (inflación).
 - Modelos: todo lo hizo la corrida principal (Opus, esfuerzo medio); no hizo falta delegar lectura porque el código de la v1
   se leyó por rangos de líneas.
+
+### 17/12/2026 — fase 7 (corrida programada de las 08:07, Opus esfuerzo medio)
+
+- **Criterio cumplido: mismos km, noches y costo que la v1.** `src/lib/viajes/fixtures/ruta-v1.json` = salida de
+  `elegirRuta` de la v1 (corrida con su `tests/js/cargar.js`, sin tocarla) para una opción ficticia Mendoza → Villa Traful:
+  por Chile (Pehuenche/Mamuil Malal), directa, Chile ida y vuelta y Chile sin OSRM. La v2 da el mismo objeto entero
+  (rutaInfo, costos, total, entra, alojamientos y nombres de las noches). El generador quedó en el scratchpad de la corrida,
+  no en el repo (como el de la fase 6).
+- `src/lib/viajes/`: `ruta.ts` (OSRM + respaldo `/api/ruta`, Nominatim con cola y `ruta2027_nombres2`, aplicar/restaurar la
+  ruta elegida), `ics.ts`, `gastos.ts` (validar, ticket por IA y por OCR con reglas, resumen, set dorado), `ticket.ts`
+  (Tesseract de `/ocr/`, solo al tocar «Leer un ticket»), `viajes.ts` (lista, ficha, precio, checklist, itinerario).
+  Tests de la v1 portados: `ics`, `gastos`, `ocr`, `rutaaplicada`, `ruta-ors`.
+- Pantalla **Viajes** (`src/pages/Viajes.tsx`, `src/components/viajes/`): lista, ficha (crear, editar, eliminar con doble
+  toque), reservas, dónde dormir (el mismo componente de Planear), ruta con mapa Leaflet de `/vendor/leaflet/` (si no carga,
+  mapa de Google incrustado), iniciar viaje, GPX, .ics, seguimiento de precio, gastos reales e itinerario con la IA.
+- En **Planear**, cada opción muestra ahora la ruta, el mapa con los botones para elegir ruta y pasos a Chile, y el botón
+  de servicios en ruta. `cargarPlan` aplica `coherenciaRuta` y `sanearDetalle` como la v1 al cargar.
+- Playwright `e2e/viajes.spec.ts` (celular y compu; Worker simulado, OSRM/Nominatim/mosaicos cortados). Capturas en
+  `docs/capturas/fase-7/`. `testTimeout` de Vitest a 20 s: con los 31 archivos a la vez, Planear pasaba los 5 s.
+- Borrados de `src/_por-migrar/` los archivos de viajes (reemplazados). Borrada `EnMigracion.tsx` (ya no la usa nadie).
+- **Diferencias con la v1** (detalle en `docs/specs/fase-7.md`): sin Google Calendar por MCP (queda .ics); búsquedas web
+  dentro de la ficha (precios publicados, reseñas, reels) para la fase 9; el itinerario se pide como JSON (fuera de Claude
+  la v1 no puede armarlo).
+- **Para la fase 8 (CSP):** el mapa necesita `img-src https://tile.openstreetmap.org`, `connect-src` a
+  `router.project-osrm.org` y `nominatim.openstreetmap.org`, `frame-src https://maps.google.com` (mapa de respaldo), y el
+  OCR carga `/ocr/tesseract.min.js` y un worker (`worker-src 'self' blob:`).
