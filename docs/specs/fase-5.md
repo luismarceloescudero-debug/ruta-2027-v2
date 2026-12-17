@@ -52,3 +52,4 @@ editar y eliminar, agregar a mano o con la IA (`/api/ia`, desde texto o capturas
 - **Fotos**: fuera de Claude la v1 dice «Las fotos todavía no están disponibles en la web»; la v2 igual.
 - **Lista virtual**: la v1 no virtualiza y la lista no es grande; no se agrega (`VirtualList` de `_por-migrar` queda sin usar).
 - **Cabecera con totales (`#stats`)**: no está en la v2 todavía (no es de esta pantalla); queda para la fase 9.
+- **«Preguntale a tus guardados»**: la respuesta se borra al cambiar de pestaña (en la v1 queda en `S.ask`).

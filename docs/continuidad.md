@@ -41,6 +41,7 @@
 | 3a `fase-3a-base` | Hecha en PR #2 (CI y Vercel en verde, merge --rebase) | Corrida programada en Opus, esfuerzo medio; revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 3b `fase-3b-nucleo` | Hecha en PR #3 (CI y Vercel en verde, merge --rebase) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
 | 4 `fase-4-datos` | Hecha en PR #4 (CI y Vercel en verde); chequeo en vivo bloqueado, ver abajo | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
+| 5 `fase-5-lugares` | PR abierto, ver abajo | Opus esfuerzo medio (lectura de la v1, spec, núcleo de pantalla, componentes y tests); CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -96,3 +97,19 @@
   Por esto el criterio 4 de la spec (chequeo en vivo de solo lectura) quedó **sin verificar**; el contrato está probado con el Worker simulado.
   Además: las vistas previas de Vercel piden login de Vercel (Deployment Protection); la producción `ruta-2027-v2.vercel.app` es pública.
 - Próximo paso: fase 5 `fase-5-lugares`.
+### 17/12/2026 — fase 5 (corrida programada de las 02:07)
+
+- `src/lib/lugares.ts`: las funciones de pantalla de la v1 (`filtered`, `rowHTML`, `fichaHTML`, `readPlace`,
+  `busquedaAloj`, `msgIA`, `EXTRACT_RULES`, `showCands`, `catalog`, consultas) sin DOM. La ficha devuelve **datos**
+  (links, avisos, copiar) y React la dibuja: nada de HTML con datos. Tests oráculo de `ficha.test.js` y `lugares.test.js`.
+- Pantallas **Lugares** y **Tips** (`src/pages/Lugares.tsx`), hoja `<dialog>` (`Hoja`), ficha, editar/eliminar (doble
+  toque), agregar a mano / desde texto / desde capturas con `/api/ia` (`src/lib/ia.ts`, con reintentos como la v1) y
+  «Preguntale a tus guardados». `/lugares?cuenta=` hace lo de «Ver lugares» de la v1 (va a Tips si la cuenta solo tiene tips).
+- `apiFetch` guarda el detalle del tope diario (`topeDiario()`, el `ULT_TOPE` de la v1) para el texto de `msgIA`.
+- Búsqueda y filtros compartidos entre Lugares y Tips (como `S.q`/`S.f`), en el `Layout`; botón «Agregar» en las dos.
+- **E2E con Playwright** (`e2e/`, `playwright.config.ts`): job `e2e` nuevo en la CI contra `vite preview`, en modo local
+  (`/api/**` interceptado: nunca el Worker real). Celular (Pixel 5) y compu (1366×768). Nueva dependencia dev: `@playwright/test`.
+- Capturas en `docs/capturas/fase-5/` (celular 390×844 y compu 1366×768, datos ficticios), sin errores de consola.
+- **Diferencias con la v1** (para la lista de la fase 9; detalle en `docs/specs/fase-5.md`): Booking/Airbnb van directo
+  (sin `/ir?u=`), coordenadas solo de `lat`/`lng` del lugar (la caché `S.geo` llega con Viajes), sin cabecera de totales
+  (`#stats`), sin lista virtual (la v1 tampoco la tiene), la consulta a la IA se limpia al cambiar de pestaña.
