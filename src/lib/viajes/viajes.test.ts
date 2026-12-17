@@ -39,7 +39,7 @@ describe('lista y ficha', () => {
     const t = viaje();
     expect(conCheck(t, 1, true).checklist[1].ok).toBe(true);
     expect(t.checklist[1].ok).toBe(false);
-    expect(conPendiente(t, 'Nafta').checklist.at(-1)).toEqual({ t: 'Nafta', ok: false });
+    expect(conPendiente(t, 'Nafta').checklist.slice(-1)[0]).toEqual({ t: 'Nafta', ok: false });
     expect(conPrecio(t, '$ 1.000.000', '2027-01-01')!.precios).toEqual([{ f: '2027-01-01', total: 1000000, cur: 'ARS', nota: 'cotizado' }]);
     expect(conPrecio(t, 'abc', '2027-01-01')).toBeNull();
   });

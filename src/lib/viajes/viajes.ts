@@ -47,7 +47,7 @@ export const leerViaje = (base: T, c: CamposViaje): Doc =>
   ({
     ...base, kind: 'trip', nombre: c.nombre.trim() || 'Viaje sin nombre', desde: c.desde, hasta: c.hasta, region: c.region,
     presupuesto: c.presupuesto.trim(), salida: c.salida.trim(), lugares: c.lugares,
-  }) as Doc;
+  }) as unknown as Doc;
 // Lugares para elegir: los ya elegidos primero, después por región y nombre (sin tips)
 export function opcionesLugares(places: Doc[], elegidos: string[]) {
   const s = new Set(elegidos);

@@ -348,3 +348,39 @@ ul.todo{margin:4px 0 8px;padding-left:20px}
   .result.enter{animation:rise .35s ease-out}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+
+/* Viajes (fase 7): copiado de ruta-2027/index.html c960582 */
+.trip{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ruta);border-radius:12px;padding:14px 16px;margin-bottom:12px;width:100%;text-align:left;cursor:pointer}
+.trip h3{margin:0 0 2px;font-size:1.1875rem;font-stretch:110%}
+.mapa{margin:10px 0 4px}
+.mchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.mchip{flex:none;min-height:44px;padding:8px 16px;border-radius:12px;border:3px solid var(--c);background:var(--card2);color:var(--ink);cursor:pointer;font-size:.95rem;font-weight:800}
+.mchip[aria-pressed="true"]{background:var(--c);color:#0B1426}
+.mapa-vp{position:relative;aspect-ratio:16/10;max-height:70vh;overflow:hidden;border-radius:14px;background:var(--card2);border:2px solid var(--line)}
+.mapa-vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapa-vp{isolation:isolate}
+.lf-mapa{position:absolute;inset:0;z-index:0;background:var(--card2)}
+.mapa-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:.875rem}
+.mapa-lg span{display:inline-flex;align-items:center;gap:6px}
+.mapa-lg i{display:inline-block;width:26px;height:0;border-top:4px solid var(--c)}
+.mapa-lg i.pt{width:12px;height:12px;border:0;border-radius:50%;background:var(--c)}
+.mapa-lg i.da{border-top-style:dashed}
+.mapa-acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.mapa-acc .btn{display:inline-flex;align-items:center;text-decoration:none}
+.ph{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px;font-size:0.9062rem}
+.ph li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.gl{list-style:none;margin:0;padding:0}.gl li{padding:.4rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.gl small{display:block;opacity:.85}
+.gtot{margin:.5rem 0}
+.trip{border:0;border-left:6px solid var(--violet);box-shadow:var(--shadow);border-radius:16px}
+.mapbtns{display:grid;gap:8px;margin-top:4px}
+@media(min-width:420px){.mapbtns{grid-template-columns:1fr 1fr}}
+.rtlink{display:inline-flex;align-items:center;min-height:44px}
+.attr{font-size:0.8125rem;color:var(--muted);margin:4px 0 0}
+.mchips{flex-wrap:wrap;overflow-x:visible}
+.mchips .mlbl{align-self:center;font-weight:800;color:var(--muted);margin-right:4px;min-width:3.6em}
+.mchips.pasos .mchip{min-height:40px;padding:6px 12px;font-size:.875rem}
+.mchips.pasos .mlbl{min-width:0;font-size:.875rem}
+.mchip:disabled{opacity:.35;cursor:not-allowed}
+@media (min-width:768px){
+  #view[data-tab="viajes"] .trip{margin-bottom:0}
+}
