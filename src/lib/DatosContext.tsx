@@ -5,6 +5,7 @@ import type { Doc } from './respaldo';
 type Datos = {
   places: Doc[];
   trips: Doc[];
+  geoDoc: Record<string, unknown[]> | null; // caché de ubicaciones sincronizada (documento kind «geo»), como applyDocs
   modo: 'nube' | 'local' | 'cargando';
   aviso: string;
   setAviso: (t: string) => void;
@@ -78,6 +79,10 @@ export function DatosProvider({ children }: { children: ReactNode }) {
       trips: docs
         .filter(x => x.kind === 'trip')
         .sort((a, b) => String(a.desde || '9').localeCompare(String(b.desde || '9'))),
+      geoDoc: (() => {
+        const g = docs.find(x => x.kind === 'geo') as { map?: unknown } | undefined;
+        return g && g.map && typeof g.map === 'object' ? (g.map as Record<string, unknown[]>) : null;
+      })(),
       modo: d ? d.modo : 'cargando',
       aviso,
       setAviso,

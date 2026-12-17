@@ -4,6 +4,7 @@ import { DatosProvider } from '@/lib/DatosContext';
 import { Cuentas } from '@/pages/Cuentas';
 import { EnMigracion } from '@/pages/EnMigracion';
 import { Lugares, Tips } from '@/pages/Lugares';
+import { Planear } from '@/pages/Planear';
 import { NotFound } from '@/pages/NotFound';
 
 export default function App() {
@@ -12,7 +13,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="/planear" replace />} />
-          <Route path="planear" element={<EnMigracion titulo="Planear" fase="6" />} />
+          <Route path="planear" element={<Planear />} />
           <Route path="lugares" element={<Lugares />} />
           <Route path="viajes" element={<EnMigracion titulo="Viajes" fase="7" />} />
           <Route path="tips" element={<Tips />} />
