@@ -43,7 +43,7 @@
 | 4 `fase-4-datos` | Hecha en PR #4 (CI y Vercel en verde); chequeo en vivo bloqueado, ver abajo | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 5 `fase-5-lugares` | Hecha en PR #5 (CI, e2e y Vercel en verde, merge --rebase) | Opus esfuerzo medio (lectura de la v1, spec, núcleo de pantalla, componentes y tests); CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 6 `fase-6-planear` | Hecha en PR #6 (CI, e2e y Vercel en verde, merge --rebase) | Opus esfuerzo medio (cálculo, oráculos, pantalla); CSS copiado por un subagente Sonnet esfuerzo bajo |
-| 7 `fase-7-viajes` | En PR (ver abajo, 17/12/2026) | Opus esfuerzo medio (oráculo de ruta, lógica, pantalla, mapa, e2e); tests de ics/gastos/OCR portados por un subagente Sonnet esfuerzo medio; CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
+| 7 `fase-7-viajes` | Hecha en PR #7 (CI, e2e y Vercel en verde, merge --rebase) | Opus esfuerzo medio (oráculo de ruta, lógica, pantalla, mapa, e2e); tests de ics/gastos/OCR portados por un subagente Sonnet esfuerzo medio; CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -184,3 +184,4 @@
   rehízo mientras tanto (antes quedaba sin la ruta real) y muestra «Calculando…» al cambiar de ruta; km del odómetro y un
   gasto a la vez ya no se pisan (y el km solo se guarda si cambió); el viaje guarda solo los lugares tildados de la lista,
   en su orden; GPX con aviso si falla; el OCR se corta al vencer los 90 s. Sin cambio: `modelTier` no existe fuera de Claude.
+- Próximo paso: fase 8 `fase-8-pwa-seguridad` (service worker, manifest, CSP y revisión con security-auditor).
