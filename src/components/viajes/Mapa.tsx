@@ -284,20 +284,23 @@ function Leaflet(props: {
   useEffect(() => {
     if (calculando) return;
     let vivo = true;
+    setFin(false); // ruta nueva: «Calculando…» hasta que vuelva OSRM
     (async () => {
-      Mp.lfPed = Mp.lfPed || {};
-      Mp.lfG = Mp.lfG || {};
+      const ped = (Mp.lfPed = Mp.lfPed || {});
+      const geoms = (Mp.lfG = Mp.lfG || {});
       let nuevo = false;
       for (const v of [vI, vV].filter(Boolean) as Variante[]) {
         const kk = v.key || v.id;
-        if (lfGeom(Mp, v) || Mp.lfPed[kk]) continue;
-        Mp.lfPed[kk] = 1;
-        try {
-          Mp.lfG[kk] = await rutas.rutaOSRM(v.coords);
-          nuevo = true;
-        } catch {
-          /* queda la línea de las paradas */
-        }
+        if (lfGeom(Mp, v)) continue;
+        // un solo pedido por ruta; si el mapa se rehízo mientras tanto, la instancia nueva espera el mismo pedido
+        ped[kk] =
+          ped[kk] ||
+          rutas.rutaOSRM(v.coords).then(
+            g => void (geoms[kk] = g),
+            () => {}
+          ); // si falla, queda la línea de las paradas
+        await ped[kk];
+        if (lfGeom(Mp, v)) nuevo = true;
       }
       if (vivo) {
         setFin(true);

@@ -168,6 +168,18 @@ describe('Viajes', () => {
     );
   });
 
+  it('km del odómetro y un gasto a la vez: no se pisan (revisión)', async () => {
+    abrir([...LUGARES, VIAJE]);
+    fireEvent.click(screen.getByRole('button', { name: /Traful por Chile/ }));
+    const hoja = within(screen.getByRole('dialog'));
+    fireEvent.change(hoja.getByLabelText('Kilómetros recorridos'), { target: { value: '700' } });
+    fireEvent.change(hoja.getByLabelText('Monto'), { target: { value: '15000' } });
+    fireEvent.blur(hoja.getByLabelText('Kilómetros recorridos'));
+    fireEvent.click(hoja.getByRole('button', { name: 'Agregar gasto' }));
+    await waitFor(() => expect(viaje().gastos).toHaveLength(1));
+    expect(viaje().kmReal).toBe(700);
+  });
+
   it('eliminar pide doble toque', async () => {
     abrir([...LUGARES, VIAJE]);
     fireEvent.click(screen.getByRole('button', { name: /Traful por Chile/ }));

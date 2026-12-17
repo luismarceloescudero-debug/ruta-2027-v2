@@ -180,3 +180,7 @@
 - **Para la fase 8 (CSP):** el mapa necesita `img-src https://tile.openstreetmap.org`, `connect-src` a
   `router.project-osrm.org` y `nominatim.openstreetmap.org`, `frame-src https://maps.google.com` (mapa de respaldo), y el
   OCR carga `/ocr/tesseract.min.js` y un worker (`worker-src 'self' blob:`).
+- Revisión (code-reviewer en Sonnet, esfuerzo medio): sin altos. Arreglado: el mapa espera el mismo pedido de OSRM si se
+  rehízo mientras tanto (antes quedaba sin la ruta real) y muestra «Calculando…» al cambiar de ruta; km del odómetro y un
+  gasto a la vez ya no se pisan (y el km solo se guarda si cambió); el viaje guarda solo los lugares tildados de la lista,
+  en su orden; GPX con aviso si falla; el OCR se corta al vencer los 90 s. Sin cambio: `modelTier` no existe fuera de Claude.

@@ -158,6 +158,17 @@ describe('GPX e ICS válidos del viaje de ejemplo', () => {
 });
 
 describe('leerTicket (gastos.test.js de la v1, con OCR e IA simulados)', () => {
+  it('si el OCR falla o vence, se corta el worker antes de probar la IA (revisión)', async () => {
+    let cortado = 0;
+    await leerTicket({ type: 'image/jpeg', size: 10 } as File, {
+      ocr: async () => {
+        throw new Error('tiempo');
+      },
+      cortar: async () => void cortado++,
+      ia: null,
+    });
+    expect(cortado).toBe(1);
+  });
   const f = { type: 'image/jpeg', size: 1000 } as File;
   const sinOcr = async () => {
     throw new Error('sin_ocr');
