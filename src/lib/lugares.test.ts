@@ -285,6 +285,9 @@ describe('candidatos de la IA (showCands)', () => {
       localidad: '', provincia: '', region: 'A confirmar', tipo: 'experiencia', precio: '', nota: '', link: '', confirmar: true,
     });
     expect(candidatoALugar({ nombre: 'Y', region: 'Cuyo', tipo: 'tip' }, 'p_2', 1)).toMatchObject({ region: 'Cuyo', tipo: 'tip' });
+    // un tipo que es clave heredada de Object no cuenta como válido
+    expect(candidatoALugar({ nombre: 'Z', tipo: 'constructor' }, 'p_3', 1).tipo).toBe('experiencia');
+    expect(candidatoALugar({ nombre: 'Z', tipo: '__proto__' }, 'p_4', 1).tipo).toBe('experiencia');
   });
 });
 

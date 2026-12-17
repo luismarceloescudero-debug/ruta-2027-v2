@@ -35,6 +35,9 @@ export const REGIONES = [
 export const ESTADOS: Record<string, string> = { quiero: 'Quiero ir', reservado: 'Reservado', visitado: 'Visitado' };
 
 type P = Record<string, unknown>;
+// Solo claves propias: un tipo «constructor» o «__proto__» (de la IA) no cuenta como válido.
+export const de = (o: Record<string, string>, k: unknown) =>
+  Object.prototype.hasOwnProperty.call(o, String(k)) ? o[String(k)] : '';
 const s = (v: unknown) => (v == null ? '' : String(v));
 
 export const newId = (p: string) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -184,7 +187,7 @@ export function fichaDatos(p: Doc, plan: Plan, o: { cs?: unknown[]; hoy?: string
       ];
     }
   }
-  return { titulo: s(p.nombre), sub: (TIPOS[s(p.tipo)] || 'Otro') + (donde ? ' · ' + donde : ''), ver, reservar, consultar };
+  return { titulo: s(p.nombre), sub: (de(TIPOS, p.tipo) || 'Otro') + (donde ? ' · ' + donde : ''), ver, reservar, consultar };
 }
 
 // Formulario del lugar (placeFields/readPlace de la v1)
@@ -290,14 +293,14 @@ export const candidatoALugar = (c: P, id: string, ahora: number): Doc => ({
   id, kind: 'place', createdAt: ahora, fuente: 'Claude', estado: 'quiero',
   nombre: s(c.nombre).slice(0, 120), localidad: s(c.localidad), provincia: s(c.provincia),
   region: REGIONES.includes(s(c.region)) ? s(c.region) : 'A confirmar',
-  tipo: TIPOS[s(c.tipo)] ? s(c.tipo) : 'experiencia',
+  tipo: de(TIPOS, c.tipo) ? s(c.tipo) : 'experiencia',
   precio: s(c.precio), nota: s(c.nota), link: safeUrl(c.link), confirmar: !!c.confirmar,
 });
 
 export function catalog(list: Doc[], extra: boolean) {
   return list
     .map(p =>
-      [p.id, p.nombre, p.localidad, p.provincia, p.region, TIPOS[s(p.tipo)] || '', p.precio,
+      [p.id, p.nombre, p.localidad, p.provincia, p.region, de(TIPOS, p.tipo), p.precio,
         ...(extra ? [p.coleccion, p.cuenta ? '@' + p.cuenta : '', s(p.nota).slice(0, 90)] : [])]
         .map(x => s(x).replace(/[|\n]/g, ' '))
         .join('|')

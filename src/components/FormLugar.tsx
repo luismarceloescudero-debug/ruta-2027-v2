@@ -143,7 +143,7 @@ export function EditarLugar({ p, onCerrar }: { p: Doc; onCerrar: () => void }) {
           {cuenta ? (
             <>
               , publicado por{' '}
-              <a href={safeUrl(`https://www.instagram.com/${cuenta}/`)} target="_blank" rel="noopener noreferrer">
+              <a href={safeUrl(`https://www.instagram.com/${encodeURIComponent(cuenta)}/`)} target="_blank" rel="noopener noreferrer">
                 @{cuenta}
               </a>
             </>

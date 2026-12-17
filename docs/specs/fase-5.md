@@ -53,3 +53,7 @@ editar y eliminar, agregar a mano o con la IA (`/api/ia`, desde texto o capturas
 - **Lista virtual**: la v1 no virtualiza y la lista no es grande; no se agrega (`VirtualList` de `_por-migrar` queda sin usar).
 - **Cabecera con totales (`#stats`)**: no está en la v2 todavía (no es de esta pantalla); queda para la fase 9.
 - **«Preguntale a tus guardados»**: la respuesta se borra al cambiar de pestaña (en la v1 queda en `S.ask`).
+- **Capturas**: el tope es 5 por vez (el mismo que da `limits()` del Worker en la v1) y no hay aviso de «esta vista no puede
+  enviar imágenes» porque fuera de Claude la v1 siempre puede.
+- **Endurecido respecto de la v1**: un tipo o estado que sea clave heredada de Object (`constructor`, `__proto__`) no cuenta
+  como válido, y la respuesta de la IA en «Preguntar» se usa solo si es texto (ids sin repetir).

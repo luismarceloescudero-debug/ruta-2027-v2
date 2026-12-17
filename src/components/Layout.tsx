@@ -51,6 +51,7 @@ export function Layout() {
   useEffect(() => {
     iaDisponible().then(setIa);
   }, []);
+  useEffect(() => abrir(null), [pathname]); // la hoja no sobrevive a un cambio de pantalla (botón atrás)
   const ui = useMemo<UI>(() => ({ q, setQ, f, setF, abrir, ia }), [q, f, ia]);
   const cerrar = () => abrir(null);
   // La ficha muestra el lugar como está ahora (si se editó o borró en otro dispositivo).

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { topeDiario, type ErrorApi } from '@/lib/api';
 import { useDatos } from '@/lib/DatosContext';
 import { iaJson, MAX_CAPTURAS } from '@/lib/ia';
@@ -9,6 +9,7 @@ import {
   newId,
   PROMPT_CAPTURAS,
   promptTexto,
+  de,
   TIPOS,
 } from '@/lib/lugares';
 import { CamposForm, guardarLugar } from './FormLugar';
@@ -23,11 +24,17 @@ export function Agregar({ ia, onCerrar }: { ia: boolean; onCerrar: () => void })
   const [modo, setModo0] = useState<Modo>(ia ? ultimoModo : 'mano');
   const setModo = (m: Modo) => {
     ultimoModo = m;
+    setTocado(true);
     setModo0(m);
     setSt('');
     setCands([]);
   };
   const [st, setSt] = useState('');
+  // si la hoja se abrió antes de saber si hay IA, al enterarse se ofrece la última forma elegida
+  const [tocado, setTocado] = useState(false);
+  useEffect(() => {
+    if (ia && !tocado) setModo0(ultimoModo);
+  }, [ia, tocado]);
   const [txt, setTxt] = useState('');
   const [c, setC] = useState(() => camposDe({}));
   const [ocupado, setOcupado] = useState(false);
@@ -171,7 +178,7 @@ export function Agregar({ ia, onCerrar }: { ia: boolean; onCerrar: () => void })
                   <span>
                     <b>{String(x.nombre)}</b>
                     <span className="meta" style={{ display: 'block' }}>
-                      {TIPOS[String(x.tipo)] || 'Otro'}
+                      {de(TIPOS, x.tipo) || 'Otro'}
                       {donde ? ', ' + donde : ''}
                       {x.region ? ', ' + String(x.region) : ''}
                     </span>
