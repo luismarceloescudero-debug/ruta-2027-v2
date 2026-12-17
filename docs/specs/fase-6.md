@@ -23,11 +23,11 @@ aproximado, ARS o USD), países y zonas; calendario 2027 con feriados y findes l
 ## Partes (cada una se commitea y pushea; una corrida puede cortar entre partes)
 
 - **6a — cálculo** (hecha): `evaluar`, zonas (`paisDe`, `enZonas`, `excluido`, `baseList`) en `src/lib/planear/evaluar.ts`.
-- **6b — plan guardado y formulario**: `PLAN_DEF` + migración vieja (`ruta2027_plan`, misma forma), formulario de salida,
+- **6b — plan guardado y formulario** (hecha): `PLAN_DEF` + migración vieja (`ruta2027_plan`, misma forma), formulario de salida,
   fechas, personas, transporte, presupuesto, países/zonas; calendario de findes (`calHTML`, `FERIADOS`, `FINDES`).
-- **6c — ranking en pantalla**: `rankHTML` (tarjetas, costos, % del presupuesto, alertas), parámetros (`PRM_TXT`,
+- **6c — ranking en pantalla** (hecha): `rankHTML` (tarjetas, costos, % del presupuesto, alertas), parámetros (`PRM_TXT`,
   «volver a los valores de partida»), ubicar lugares con la IA (`geoGo`, caché `ruta2027_geo`).
-- **6d — «Para tus fechas»**: `recomendar` con su oráculo (`tests/js/recomendar.test.js`).
+- **6d — «Para tus fechas»**: `recomendar` (hecho, oráculo `fixtures/recomendar-v1.json`); falta la pantalla y los precios en vivo.
 - **6e — 3 opciones con la IA**: `levelPrompt`, `runLevel`, `cleanOp`, `opsHTML` (sin mapa: el mapa Leaflet y las rutas
   OSRM llegan con Viajes, fase 7; anotarlo en diferencias).
 
