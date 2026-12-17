@@ -36,3 +36,6 @@ coverage
 .next
 
 .vitest
+
+test-results/
+playwright-report/
