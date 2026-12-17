@@ -27,9 +27,20 @@ aproximado, ARS o USD), países y zonas; calendario 2027 con feriados y findes l
   fechas, personas, transporte, presupuesto, países/zonas; calendario de findes (`calHTML`, `FERIADOS`, `FINDES`).
 - **6c — ranking en pantalla** (hecha): `rankHTML` (tarjetas, costos, % del presupuesto, alertas), parámetros (`PRM_TXT`,
   «volver a los valores de partida»), ubicar lugares con la IA (`geoGo`, caché `ruta2027_geo`).
-- **6d — «Para tus fechas»**: `recomendar` (hecho, oráculo `fixtures/recomendar-v1.json`); falta la pantalla y los precios en vivo.
-- **6e — 3 opciones con la IA**: `levelPrompt`, `runLevel`, `cleanOp`, `opsHTML` (sin mapa: el mapa Leaflet y las rutas
-  OSRM llegan con Viajes, fase 7; anotarlo en diferencias).
+- **6d — «Para tus fechas»** (hecha): `recomendar` (oráculo `fixtures/recomendar-v1.json`), pantalla `Rec.tsx` y precios en vivo
+  (`precios.ts`: reglas, IA que solo lee, tope de 12 por día en `ruta2027_rec`, peajes). Aparece solo con presupuestos armados.
+- **6e — 3 opciones con la IA** (hecha): `opciones.ts` (oráculo `fixtures/opciones-v1.json`: los 3 prompts, `cleanOp`,
+  `entraOp` y `exportarOpciones` iguales a la v1) y `Opciones.tsx` (tarjetas, costos, alojamientos, descartar, exportar,
+  guardar como viaje). Playwright `e2e/planear.spec.ts`.
+
+## Diferencias con la v1 (a propósito)
+
+- Dentro de cada opción no están todavía: mapa y ruta por caminos (`rutaHTML`, OSRM), servicios en ruta (`detalle`),
+  reels de la zona, reseñas por web y galería de fotos. Son de Viajes y llegan en la **fase 7** (misma pieza para las dos pantallas).
+- Booking y Airbnb van directo, sin `/ir?u=` (como en la ficha, fase 5).
+- `recomendar` y `evaluar` corren con `ref` nulo (sin ajuste por inflación de `/api/ref`) hasta que la v2 lea `/api/ref`.
+- Google Calendar (`gcalHTML`) no se porta: en la v1 solo existe dentro de Claude.
+- Lugares destacados por zona (`destacados`) quedan para la fase 9 (paridad); `destTexto` ya los respeta si están en el plan.
 
 ## Invariantes
 
