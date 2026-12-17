@@ -19,7 +19,7 @@ con sus pasos), que recalculan km, noches y costo como en la v1.
 2. **GPX válido**: `gpxViaje` es el del núcleo (ya probado en la fase 3b); la pantalla baja ese texto con el nombre de
    `nombreArchivoGpx`. Test: el archivo bajado parsea como XML con `<gpx>`, `<rte>`/`<wpt>`.
 3. **ICS válido**: `viajeIcs` da `BEGIN:VCALENDAR` … `END:VCALENDAR` con CRLF, `DTSTART`/`DTEND` de día completo
-   (hasta exclusivo), líneas plegadas a 75 octetos y texto escapado (tests de `ics.test.js` de la v1, portados).
+   (hasta exclusivo), líneas plegadas como la v1 (74 caracteres más el espacio de continuación) y texto escapado (tests de `ics.test.js` de la v1, portados).
 4. Tests portados de la v1 en verde: `ics`, `ruta-ors` (OSRM y respaldo `/api/ruta`), `rutaaplicada` (elegir ruta,
    nombres de Nominatim, restaurar lo de la IA, lista blanca), `gastos` (partes puras) y `ocr` (lectura de tickets
    por reglas).
@@ -59,5 +59,6 @@ con sus pasos), que recalculan km, noches y costo como en la v1.
 - Google Calendar por el conector (MCP) no se porta: solo existe dentro de Claude. Queda «Descargar .ics».
 - Búsquedas web dentro de la ficha (precios publicados, reseñas de alojamientos, reels de la zona) y el botón de
   servicios en ruta de las opciones quedan para la fase 9 (paridad): se muestran los servicios si el viaje ya los trae.
-- El itinerario con la IA llega entero (la v1 lo muestra mientras se escribe).
+- El itinerario con la IA llega entero (la v1 lo muestra mientras se escribe) y se pide como JSON `{"itinerario":…}`:
+  fuera de Claude la v1 llama a la IA como texto y el Worker solo responde JSON, así que ahí no arma itinerarios.
 - Booking y Airbnb van directo, sin `/ir?u=` (como en fases 5 y 6).
