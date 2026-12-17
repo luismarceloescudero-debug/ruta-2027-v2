@@ -42,6 +42,7 @@
 | 3b `fase-3b-nucleo` | Hecha en PR #3 (CI y Vercel en verde, merge --rebase) | Opus esfuerzo medio (spec, copia fiel, tipos); portado de tests con un subagente Sonnet esfuerzo medio; revisión con code-reviewer en Sonnet |
 | 4 `fase-4-datos` | Hecha en PR #4 (CI y Vercel en verde); chequeo en vivo bloqueado, ver abajo | Opus esfuerzo medio (lectura de la v1, spec, código y tests); revisión con code-reviewer en Sonnet, esfuerzo medio |
 | 5 `fase-5-lugares` | Hecha en PR #5 (CI, e2e y Vercel en verde, merge --rebase) | Opus esfuerzo medio (lectura de la v1, spec, núcleo de pantalla, componentes y tests); CSS copiado por un subagente Sonnet esfuerzo bajo; revisión con code-reviewer en Sonnet, esfuerzo medio |
+| 6 `fase-6-planear` | **A medias** (rama pusheada, sin PR): hechas 6a, 6b, 6c y el cálculo de 6d; falta ver abajo | Opus esfuerzo medio (cálculo, oráculos, pantalla); CSS copiado por un subagente Sonnet esfuerzo bajo |
 
 ### 16/12/2026 — fase 3a (corrida programada de las 20:07)
 
@@ -115,3 +116,27 @@
   (`#stats`), sin lista virtual (la v1 tampoco la tiene), la consulta a la IA se limpia al cambiar de pestaña.
 - Revisión (code-reviewer en Sonnet, esfuerzo medio): sin altos. Arreglado: respuesta de la IA en «Preguntar» solo si es texto e ids sin repetir; tipos/estados solo con claves propias (`constructor`/`__proto__` no valen); la hoja se cierra al cambiar de pantalla; Agregar ofrece captura/texto si la IA responde después de abrir; `@cuenta` codificada en el link. Anotadas en la spec las diferencias de capturas.
 - Próximo paso: fase 6 `fase-6-planear`.
+
+### 17/12/2026 — fase 6 a medias (misma corrida, 02:35 a 03:15)
+
+- Partes en `docs/specs/fase-6.md`. **Hechas:**
+  - **6a** `src/lib/planear/evaluar.ts`: `evaluar` y zonas. Oráculo: `fixtures/evaluar-v1.json` = salida de `evaluar()` de la v1
+    para 3 planes de ejemplo ficticios (generado corriendo la v1 con su `tests/js/cargar.js`, sin tocarla). **Criterio de la
+    fase cumplido: mismo ranking y mismos totales que la v1** (iguales campo por campo salvo `sem`/`confianza`, que dependen del día).
+  - **6b** `src/lib/planear/plan.ts` + `src/pages/Planear.tsx`: plan guardado (`ruta2027_plan`, misma migración), presupuesto,
+    personas, salida, transporte, países/zonas/subzonas, zonas descartadas, findes largos y calendario 2027 con feriados.
+  - **6c** `src/components/planear/Ranking.tsx`: tarjetas con avisos, origen y semáforo de cada costo, % del presupuesto,
+    valores de cálculo editables y «volver a los de partida», ubicar lugares con la IA (`ruta2027_geo` o documento `geo_cache`).
+  - **6d (cálculo)** `src/lib/planear/recomendar.ts`: `recomendar` con oráculo `fixtures/recomendar-v1.json` (3 planes, con
+    reservado, visitado, actividad con precio y precio «en vivo»): igual a la v1.
+- **Falta (próximo paso exacto):**
+  1. **6d pantalla** «Para tus fechas»: `recHTML`/`recVista`/`recBind` (v1 líneas ~1741–1784) + precios en vivo
+     (`recRefrescar`, `recBuscarUno` por `/api/web`, `recIAExtraer`, tope 12 por día en `ruta2027_rec`) y `vehiculoHTML`,
+     `filasHTML`, `peajeForm`, `origenHTML` (~1705–1740).
+  2. **6e** las 3 opciones con la IA: `levelPrompt`, `runLevel`, `genLevel`, `armar`, `cleanOp`, `opsHTML`, `soltar`,
+     `descartar`, «Armar las 3 opciones con esta base» (`data-foco`), exportar (`exportarOpciones`) y guardar como viaje
+     (`saveProp`). Mapa y rutas OSRM quedan para Viajes (fase 7): anotarlo en diferencias de la spec.
+  3. Playwright del flujo de Planear (finde → presupuesto → ranking) en `e2e/`, capturas 390×844 y 1366×768, revisión con
+     code-reviewer (Sonnet), PR, checks en verde (CI, e2e, Vercel) y merge `--rebase`.
+- Google Calendar (`gcalHTML`) no se porta: en la v1 solo existe dentro de Claude (MCP); fuera de Claude no se muestra.
+

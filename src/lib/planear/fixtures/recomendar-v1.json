@@ -1,0 +1,1377 @@
+{
+ "fuente": "ruta-2027/index.html recomendar() (c960582), generado con tests/js/cargar.js",
+ "hoy": 1797508800000,
+ "vivos": {
+  "cafayate|salta||argentina": {
+   "ars": 50000,
+   "persona": false,
+   "ts": 1797505200000,
+   "dom": "turismo.salta.gob.ar",
+   "url": "https://turismo.salta.gob.ar/x"
+  }
+ },
+ "places": [
+  {
+   "id": "a1",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Cabaña Uspallata",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "precio": "$80.000 la noche"
+  },
+  {
+   "id": "a2",
+   "kind": "place",
+   "tipo": "naturaleza",
+   "nombre": "Cerro de los Siete Colores",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a3",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Hotel Bariloche",
+   "localidad": "Bariloche",
+   "provincia": "Río Negro",
+   "region": "Patagonia",
+   "precio": "$150.000"
+  },
+  {
+   "id": "a4",
+   "kind": "place",
+   "tipo": "experiencia",
+   "nombre": "Bodega",
+   "localidad": "San Rafael",
+   "provincia": "Mendoza",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a5",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Hostel Santiago",
+   "localidad": "Santiago",
+   "provincia": "Región Metropolitana",
+   "region": "Chile",
+   "precio": "USD 60 por noche"
+  },
+  {
+   "id": "a6",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Cabaña Merlo",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo",
+   "precio": "$30.000 por persona"
+  },
+  {
+   "id": "a7",
+   "kind": "place",
+   "tipo": "gastronomia",
+   "nombre": "Parrilla",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a8",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Posada Cafayate",
+   "localidad": "Cafayate",
+   "provincia": "Salta",
+   "region": "Noroeste"
+  },
+  {
+   "id": "t1",
+   "kind": "place",
+   "tipo": "tip",
+   "nombre": "Truco",
+   "localidad": "",
+   "provincia": "",
+   "region": ""
+  },
+  {
+   "id": "r1",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Reservado",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "estado": "reservado"
+  },
+  {
+   "id": "v1",
+   "kind": "place",
+   "tipo": "naturaleza",
+   "nombre": "Visitado",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo",
+   "estado": "visitado"
+  },
+  {
+   "id": "x1",
+   "kind": "place",
+   "tipo": "experiencia",
+   "nombre": "Rafting",
+   "localidad": "San Rafael",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "precio": "$25.000 por persona",
+   "precioFecha": "2026-11-20"
+  }
+ ],
+ "casos": [
+  {
+   "nombre": "finde largo en auto, tope 1.500.000 ARS",
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 1500000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "geo": {
+    "uspallata|mendoza|cuyo": [
+     -32.59,
+     -69.35,
+     "Argentina",
+     "loc"
+    ],
+    "bariloche|rio negro|patagonia": [
+     -41.13,
+     -71.31,
+     "Argentina",
+     "loc"
+    ],
+    "san rafael|mendoza|cuyo": [
+     -34.62,
+     -68.33,
+     "Argentina",
+     "loc"
+    ],
+    "santiago|region metropolitana|chile": [
+     -33.45,
+     -70.67,
+     "Chile",
+     "loc"
+    ],
+    "merlo|san luis|cuyo": [
+     -32.34,
+     -65.01,
+     "Argentina",
+     "loc"
+    ],
+    "cafayate|salta|noroeste": [
+     -26.07,
+     -65.98,
+     "Argentina",
+     "loc"
+    ],
+    "o|mendoza": [
+     -32.89,
+     -68.83,
+     "Argentina"
+    ]
+   },
+   "esperado": {
+    "estado": "ok",
+    "destinos": [
+     {
+      "clave": "merlo|san luis||argentina",
+      "nombre": "Merlo, San Luis",
+      "loc": "Merlo",
+      "prov": "San Luis",
+      "pais": "Argentina",
+      "km": 453.6891465299432,
+      "coord": [
+       -32.34,
+       -65.01
+      ],
+      "nQuiero": 2,
+      "costo": 535160.43,
+      "rango": {
+       "min": 390628.344,
+       "prob": 535160.4299999999,
+       "max": 679692.516
+      },
+      "veredicto": "entra",
+      "trasl": 145160.43,
+      "com": 270000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 67.51648051419204,
+        "unidad": "litro",
+        "precio": 2150,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 14516043,
+        "sem": "rojo",
+        "min": 116128.344,
+        "max": 174192.51599999997
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 2,
+        "unidad": "noche (todo el grupo)",
+        "precio": 60000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 12000000,
+        "sem": "rojo",
+        "url": "",
+        "dom": "",
+        "ajustado": false,
+        "original": 60000,
+        "fechaOriginal": "",
+        "min": 72000,
+        "max": 168000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 6,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 27000000,
+        "sem": "rojo",
+        "min": 202500,
+        "max": 337500
+       }
+      ],
+      "litros": 67.51648051419204,
+      "tanques": 1.3503296102838407,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": true,
+      "peajeKey": "merlo, san luis",
+      "confianza": "rojo",
+      "parcial": false,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": true,
+      "precio": {
+       "ars": 60000,
+       "noche": 60000,
+       "ts": 0,
+       "tipo": "guardado",
+       "dom": "",
+       "url": "",
+       "ajustado": false,
+       "original": 60000,
+       "fechaOriginal": ""
+      },
+      "motivos": [
+       "a 454 km",
+       "2 lugares guardados",
+       "entra en tu presupuesto"
+      ],
+      "chips": [
+       "Fin de semana largo de Malvinas"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a6",
+        "nombre": "Cabaña Merlo",
+        "tipo": "alojamiento",
+        "localidad": "Merlo",
+        "precio": "$30.000 por persona"
+       },
+       {
+        "id": "a7",
+        "nombre": "Parrilla",
+        "tipo": "gastronomia",
+        "localidad": "Merlo",
+        "precio": ""
+       }
+      ]
+     },
+     {
+      "clave": "san rafael|mendoza||argentina",
+      "nombre": "San Rafael, Mendoza",
+      "loc": "San Rafael",
+      "prov": "Mendoza",
+      "pais": "Argentina",
+      "km": 247.302656046631,
+      "coord": [
+       -34.62,
+       -68.33
+      ],
+      "nQuiero": 2,
+      "costo": 403038.1,
+      "rango": {
+       "min": 308930.48,
+       "prob": 403038.1,
+       "max": 497145.72
+      },
+      "veredicto": null,
+      "trasl": 83038.1,
+      "com": 270000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 38.62237184652834,
+        "unidad": "litro",
+        "precio": 2150,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 8303810,
+        "sem": "rojo",
+        "min": 66430.48000000001,
+        "max": 99645.72
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 6,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 27000000,
+        "sem": "rojo",
+        "min": 202500,
+        "max": 337500
+       },
+       {
+        "grupo": "actividades",
+        "rubro": "actividades",
+        "cant": 1,
+        "unidad": "grupo",
+        "precio": 50000,
+        "origen": "guardado",
+        "fecha": "2026-11-20",
+        "centavos": 5000000,
+        "sem": "amarillo",
+        "min": 40000,
+        "max": 60000
+       }
+      ],
+      "litros": 38.62237184652834,
+      "tanques": 0.7724474369305667,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": true,
+      "peajeKey": "san rafael, mendoza",
+      "confianza": "rojo",
+      "parcial": true,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": null,
+      "precio": null,
+      "motivos": [
+       "a 247 km",
+       "2 lugares guardados",
+       "sin precio de alojamiento"
+      ],
+      "chips": [
+       "Fin de semana largo de Malvinas"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a4",
+        "nombre": "Bodega",
+        "tipo": "experiencia",
+        "localidad": "San Rafael",
+        "precio": ""
+       },
+       {
+        "id": "x1",
+        "nombre": "Rafting",
+        "tipo": "experiencia",
+        "localidad": "San Rafael",
+        "precio": "$25.000 por persona"
+       }
+      ]
+     },
+     {
+      "clave": "uspallata|mendoza||argentina",
+      "nombre": "Uspallata, Mendoza",
+      "loc": "Uspallata",
+      "prov": "Mendoza",
+      "pais": "Argentina",
+      "km": 73.72013258706596,
+      "coord": [
+       -32.59,
+       -69.35
+      ],
+      "nQuiero": 2,
+      "costo": 460789.76,
+      "rango": {
+       "min": 323131.808,
+       "prob": 460789.76,
+       "max": 598447.712
+      },
+      "veredicto": "entra",
+      "trasl": 30789.76,
+      "com": 270000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 14.320818562189233,
+        "unidad": "litro",
+        "precio": 2150,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 3078976,
+        "sem": "rojo",
+        "min": 24631.808,
+        "max": 36947.712
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 2,
+        "unidad": "noche (todo el grupo)",
+        "precio": 80000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 16000000,
+        "sem": "rojo",
+        "url": "",
+        "dom": "",
+        "ajustado": false,
+        "original": 80000,
+        "fechaOriginal": "",
+        "min": 96000,
+        "max": 224000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 6,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 27000000,
+        "sem": "rojo",
+        "min": 202500,
+        "max": 337500
+       }
+      ],
+      "litros": 14.320818562189233,
+      "tanques": 0.28641637124378466,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": true,
+      "peajeKey": "uspallata, mendoza",
+      "confianza": "rojo",
+      "parcial": false,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": true,
+      "precio": {
+       "ars": 80000,
+       "noche": 80000,
+       "ts": 0,
+       "tipo": "guardado",
+       "dom": "",
+       "url": "",
+       "ajustado": false,
+       "original": 80000,
+       "fechaOriginal": ""
+      },
+      "motivos": [
+       "a 74 km",
+       "2 lugares guardados",
+       "entra en tu presupuesto"
+      ],
+      "chips": [
+       "Fin de semana largo de Malvinas"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a1",
+        "nombre": "Cabaña Uspallata",
+        "tipo": "alojamiento",
+        "localidad": "Uspallata",
+        "precio": "$80.000 la noche"
+       },
+       {
+        "id": "a2",
+        "nombre": "Cerro de los Siete Colores",
+        "tipo": "naturaleza",
+        "localidad": "Uspallata",
+        "precio": ""
+       }
+      ]
+     }
+    ],
+    "reservados": [
+     {
+      "id": "r1",
+      "nombre": "Reservado",
+      "localidad": "Uspallata",
+      "provincia": "Mendoza",
+      "precio": ""
+     }
+    ],
+    "avisos": [],
+    "sinOrigen": false,
+    "porQue": "",
+    "nada": false,
+    "minimo": null,
+    "sugerido": null,
+    "total": 3
+   }
+  },
+  {
+   "nombre": "semana con Chile en auto, 4 personas, USD aproximado",
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-07-09",
+    "hasta": "2027-07-16",
+    "monto": 2500,
+    "moneda": "USD",
+    "modo": "aprox",
+    "transporte": "auto",
+    "horas": 8,
+    "personas": 4,
+    "paises": [
+     "Argentina",
+     "Chile"
+    ],
+    "zonas": [],
+    "excl": [
+     "p:Salta"
+    ],
+    "nivel": 1,
+    "prm": {
+     "nafta": 2300
+    }
+   },
+   "geo": {
+    "uspallata|mendoza|cuyo": [
+     -32.59,
+     -69.35,
+     "Argentina",
+     "loc"
+    ],
+    "bariloche|rio negro|patagonia": [
+     -41.13,
+     -71.31,
+     "Argentina",
+     "loc"
+    ],
+    "san rafael|mendoza|cuyo": [
+     -34.62,
+     -68.33,
+     "Argentina",
+     "loc"
+    ],
+    "santiago|region metropolitana|chile": [
+     -33.45,
+     -70.67,
+     "Chile",
+     "loc"
+    ],
+    "merlo|san luis|cuyo": [
+     -32.34,
+     -65.01,
+     "Argentina",
+     "loc"
+    ],
+    "cafayate|salta|noroeste": [
+     -26.07,
+     -65.98,
+     "Argentina",
+     "loc"
+    ],
+    "o|mendoza": [
+     -32.89,
+     -68.83,
+     "Argentina"
+    ]
+   },
+   "esperado": {
+    "estado": "ok",
+    "destinos": [
+     {
+      "clave": "merlo|san luis||argentina",
+      "nombre": "Merlo, San Luis",
+      "loc": "Merlo",
+      "prov": "San Luis",
+      "pais": "Argentina",
+      "km": 453.6891465299432,
+      "coord": [
+       -32.34,
+       -65.01
+      ],
+      "nQuiero": 2,
+      "costo": 2481287.91,
+      "rango": {
+       "min": 1745030.328,
+       "prob": 2481287.91,
+       "max": 3217545.492
+      },
+      "veredicto": "entra",
+      "trasl": 201287.91,
+      "com": 1440000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 87.51648051419204,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 20128791,
+        "sem": "rojo",
+        "min": 161030.328,
+        "max": 241545.492
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 7,
+        "unidad": "noche (todo el grupo)",
+        "precio": 120000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 84000000,
+        "sem": "rojo",
+        "url": "",
+        "dom": "",
+        "ajustado": false,
+        "original": 120000,
+        "fechaOriginal": "",
+        "min": 504000,
+        "max": 1176000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "sem": "rojo",
+        "min": 1080000,
+        "max": 1800000
+       }
+      ],
+      "litros": 87.51648051419204,
+      "tanques": 1.7503296102838408,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": true,
+      "peajeKey": "merlo, san luis",
+      "confianza": "rojo",
+      "parcial": false,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": true,
+      "precio": {
+       "ars": 60000,
+       "noche": 120000,
+       "ts": 0,
+       "tipo": "guardado",
+       "dom": "",
+       "url": "",
+       "ajustado": false,
+       "original": 120000,
+       "fechaOriginal": ""
+      },
+      "motivos": [
+       "a 454 km",
+       "2 lugares guardados",
+       "entra en tu presupuesto"
+      ],
+      "chips": [
+       "Fin de semana largo de 9 de Julio"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a6",
+        "nombre": "Cabaña Merlo",
+        "tipo": "alojamiento",
+        "localidad": "Merlo",
+        "precio": "$30.000 por persona"
+       },
+       {
+        "id": "a7",
+        "nombre": "Parrilla",
+        "tipo": "gastronomia",
+        "localidad": "Merlo",
+        "precio": ""
+       }
+      ]
+     },
+     {
+      "clave": "san rafael|mendoza||argentina",
+      "nombre": "San Rafael, Mendoza",
+      "loc": "San Rafael",
+      "prov": "Mendoza",
+      "pais": "Argentina",
+      "km": 247.302656046631,
+      "coord": [
+       -34.62,
+       -68.33
+      ],
+      "nQuiero": 2,
+      "costo": 1674831.46,
+      "rango": {
+       "min": 1267865.168,
+       "prob": 1674831.46,
+       "max": 2081797.7519999999
+      },
+      "veredicto": null,
+      "trasl": 134831.46,
+      "com": 1440000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 58.62237184652834,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 13483146,
+        "sem": "rojo",
+        "min": 107865.168,
+        "max": 161797.75199999998
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "sem": "rojo",
+        "min": 1080000,
+        "max": 1800000
+       },
+       {
+        "grupo": "actividades",
+        "rubro": "actividades",
+        "cant": 1,
+        "unidad": "grupo",
+        "precio": 100000,
+        "origen": "guardado",
+        "fecha": "2026-11-20",
+        "centavos": 10000000,
+        "sem": "amarillo",
+        "min": 80000,
+        "max": 120000
+       }
+      ],
+      "litros": 58.62237184652834,
+      "tanques": 1.1724474369305669,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": true,
+      "peajeKey": "san rafael, mendoza",
+      "confianza": "rojo",
+      "parcial": true,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": null,
+      "precio": null,
+      "motivos": [
+       "a 247 km",
+       "2 lugares guardados",
+       "sin precio de alojamiento"
+      ],
+      "chips": [
+       "Fin de semana largo de 9 de Julio"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a4",
+        "nombre": "Bodega",
+        "tipo": "experiencia",
+        "localidad": "San Rafael",
+        "precio": ""
+       },
+       {
+        "id": "x1",
+        "nombre": "Rafting",
+        "tipo": "experiencia",
+        "localidad": "San Rafael",
+        "precio": "$25.000 por persona"
+       }
+      ]
+     },
+     {
+      "clave": "uspallata|mendoza||argentina",
+      "nombre": "Uspallata, Mendoza",
+      "loc": "Uspallata",
+      "prov": "Mendoza",
+      "pais": "Argentina",
+      "km": 73.72013258706596,
+      "coord": [
+       -32.59,
+       -69.35
+      ],
+      "nQuiero": 2,
+      "costo": 2638937.88,
+      "rango": {
+       "min": 1815150.304,
+       "prob": 2638937.88,
+       "max": 3462725.4560000002
+      },
+      "veredicto": "entra",
+      "trasl": 78937.88,
+      "com": 1440000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 34.32081856218923,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 7893788,
+        "sem": "rojo",
+        "min": 63150.304000000004,
+        "max": 94725.456
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 7,
+        "unidad": "noche (todo el grupo)",
+        "precio": 160000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 112000000,
+        "sem": "rojo",
+        "url": "",
+        "dom": "",
+        "ajustado": false,
+        "original": 160000,
+        "fechaOriginal": "",
+        "min": 672000,
+        "max": 1568000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "sem": "rojo",
+        "min": 1080000,
+        "max": 1800000
+       }
+      ],
+      "litros": 34.32081856218923,
+      "tanques": 0.6864163712437846,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": true,
+      "peajeKey": "uspallata, mendoza",
+      "confianza": "rojo",
+      "parcial": false,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": true,
+      "precio": {
+       "ars": 80000,
+       "noche": 160000,
+       "ts": 0,
+       "tipo": "guardado",
+       "dom": "",
+       "url": "",
+       "ajustado": false,
+       "original": 160000,
+       "fechaOriginal": ""
+      },
+      "motivos": [
+       "a 74 km",
+       "2 lugares guardados",
+       "entra en tu presupuesto"
+      ],
+      "chips": [
+       "Alta montaña cerca de Uspallata",
+       "Fin de semana largo de 9 de Julio"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a1",
+        "nombre": "Cabaña Uspallata",
+        "tipo": "alojamiento",
+        "localidad": "Uspallata",
+        "precio": "$80.000 la noche"
+       },
+       {
+        "id": "a2",
+        "nombre": "Cerro de los Siete Colores",
+        "tipo": "naturaleza",
+        "localidad": "Uspallata",
+        "precio": ""
+       }
+      ]
+     }
+    ],
+    "reservados": [
+     {
+      "id": "r1",
+      "nombre": "Reservado",
+      "localidad": "Uspallata",
+      "provincia": "Mendoza",
+      "precio": ""
+     }
+    ],
+    "avisos": [],
+    "sinOrigen": false,
+    "porQue": "",
+    "nada": false,
+    "minimo": null,
+    "sugerido": null,
+    "total": 3
+   }
+  },
+  {
+   "nombre": "en avión sin presupuesto, solo Cuyo y Noroeste",
+   "plan": {
+    "salida": "Buenos Aires",
+    "desde": "2027-10-09",
+    "hasta": "2027-10-14",
+    "monto": "",
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "avion",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [
+     "Argentina|Cuyo",
+     "Argentina|Noroeste"
+    ],
+    "excl": [],
+    "nivel": 2,
+    "prm": null
+   },
+   "geo": {
+    "uspallata|mendoza|cuyo": [
+     -32.59,
+     -69.35,
+     "Argentina",
+     "loc"
+    ],
+    "bariloche|rio negro|patagonia": [
+     -41.13,
+     -71.31,
+     "Argentina",
+     "loc"
+    ],
+    "san rafael|mendoza|cuyo": [
+     -34.62,
+     -68.33,
+     "Argentina",
+     "loc"
+    ],
+    "santiago|region metropolitana|chile": [
+     -33.45,
+     -70.67,
+     "Chile",
+     "loc"
+    ],
+    "merlo|san luis|cuyo": [
+     -32.34,
+     -65.01,
+     "Argentina",
+     "loc"
+    ],
+    "cafayate|salta|noroeste": [
+     -26.07,
+     -65.98,
+     "Argentina",
+     "loc"
+    ],
+    "o|buenos aires": [
+     -34.6,
+     -58.38,
+     "Argentina"
+    ]
+   },
+   "esperado": {
+    "estado": "ok",
+    "destinos": [
+     {
+      "clave": "merlo|san luis||argentina",
+      "nombre": "Merlo, San Luis",
+      "loc": "Merlo",
+      "prov": "San Luis",
+      "pais": "Argentina",
+      "km": 830.1929413599102,
+      "coord": [
+       -32.34,
+       -65.01
+      ],
+      "nQuiero": 2,
+      "costo": 1212830.87,
+      "rango": {
+       "min": 827340.0655,
+       "prob": 1212830.87,
+       "max": 1598321.6745
+      },
+      "veredicto": null,
+      "trasl": 372830.87,
+      "com": 540000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 186415.4353087928,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 37283087,
+        "sem": "rojo",
+        "min": 242340.0655,
+        "max": 503321.6745
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 60000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 30000000,
+        "sem": "rojo",
+        "url": "",
+        "dom": "",
+        "ajustado": false,
+        "original": 60000,
+        "fechaOriginal": "",
+        "min": 180000,
+        "max": 420000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "sem": "rojo",
+        "min": 405000,
+        "max": 675000
+       }
+      ],
+      "litros": 0,
+      "tanques": 0,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": false,
+      "peajeKey": "merlo, san luis",
+      "confianza": "rojo",
+      "parcial": false,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": null,
+      "precio": {
+       "ars": 60000,
+       "noche": 60000,
+       "ts": 0,
+       "tipo": "guardado",
+       "dom": "",
+       "url": "",
+       "ajustado": false,
+       "original": 60000,
+       "fechaOriginal": ""
+      },
+      "motivos": [
+       "a 830 km",
+       "2 lugares guardados"
+      ],
+      "chips": [
+       "Fin de semana largo de Diversidad Cultural"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a6",
+        "nombre": "Cabaña Merlo",
+        "tipo": "alojamiento",
+        "localidad": "Merlo",
+        "precio": "$30.000 por persona"
+       },
+       {
+        "id": "a7",
+        "nombre": "Parrilla",
+        "tipo": "gastronomia",
+        "localidad": "Merlo",
+        "precio": ""
+       }
+      ]
+     },
+     {
+      "clave": "san rafael|mendoza||argentina",
+      "nombre": "San Rafael, Mendoza",
+      "loc": "San Rafael",
+      "prov": "Mendoza",
+      "pais": "Argentina",
+      "km": 1137.790798391428,
+      "coord": [
+       -34.62,
+       -68.33
+      ],
+      "nQuiero": 2,
+      "costo": 1012046.53,
+      "rango": {
+       "min": 719330.2445,
+       "prob": 1012046.53,
+       "max": 1304762.8155
+      },
+      "veredicto": null,
+      "trasl": 422046.53,
+      "com": 540000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 211023.26387131424,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 42204653,
+        "sem": "rojo",
+        "min": 274330.24450000003,
+        "max": 569762.8155
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "sem": "rojo",
+        "min": 405000,
+        "max": 675000
+       },
+       {
+        "grupo": "actividades",
+        "rubro": "actividades",
+        "cant": 1,
+        "unidad": "grupo",
+        "precio": 50000,
+        "origen": "guardado",
+        "fecha": "2026-11-20",
+        "centavos": 5000000,
+        "sem": "amarillo",
+        "min": 40000,
+        "max": 60000
+       }
+      ],
+      "litros": 0,
+      "tanques": 0,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": false,
+      "peajeKey": "san rafael, mendoza",
+      "confianza": "rojo",
+      "parcial": true,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": null,
+      "precio": null,
+      "motivos": [
+       "a 1138 km",
+       "2 lugares guardados",
+       "sin precio de alojamiento"
+      ],
+      "chips": [
+       "Fin de semana largo de Diversidad Cultural"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a4",
+        "nombre": "Bodega",
+        "tipo": "experiencia",
+        "localidad": "San Rafael",
+        "precio": ""
+       },
+       {
+        "id": "x1",
+        "nombre": "Rafting",
+        "tipo": "experiencia",
+        "localidad": "San Rafael",
+        "precio": "$25.000 por persona"
+       }
+      ]
+     },
+     {
+      "clave": "uspallata|mendoza||argentina",
+      "nombre": "Uspallata, Mendoza",
+      "loc": "Uspallata",
+      "prov": "Mendoza",
+      "pais": "Argentina",
+      "km": 1299.713686513534,
+      "coord": [
+       -32.59,
+       -69.35
+      ],
+      "nQuiero": 2,
+      "costo": 1387954.19,
+      "rango": {
+       "min": 936170.2235000001,
+       "prob": 1387954.19,
+       "max": 1839738.1565
+      },
+      "veredicto": null,
+      "trasl": 447954.19,
+      "com": 540000,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 223977.09492108272,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 44795419,
+        "sem": "rojo",
+        "min": 291170.2235,
+        "max": 604738.1565
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 80000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 40000000,
+        "sem": "rojo",
+        "url": "",
+        "dom": "",
+        "ajustado": false,
+        "original": 80000,
+        "fechaOriginal": "",
+        "min": 240000,
+        "max": 560000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "sem": "rojo",
+        "min": 405000,
+        "max": 675000
+       }
+      ],
+      "litros": 0,
+      "tanques": 0,
+      "autonomiaKm": 714.2857142857143,
+      "sinPeajes": false,
+      "peajeKey": "uspallata, mendoza",
+      "confianza": "rojo",
+      "parcial": false,
+      "sinTrasl": false,
+      "pasa": 0,
+      "entra": null,
+      "precio": {
+       "ars": 80000,
+       "noche": 80000,
+       "ts": 0,
+       "tipo": "guardado",
+       "dom": "",
+       "url": "",
+       "ajustado": false,
+       "original": 80000,
+       "fechaOriginal": ""
+      },
+      "motivos": [
+       "a 1300 km",
+       "2 lugares guardados"
+      ],
+      "chips": [
+       "Alta montaña cerca de Uspallata",
+       "Fin de semana largo de Diversidad Cultural"
+      ],
+      "puntaje": 20,
+      "lugares": [
+       {
+        "id": "a1",
+        "nombre": "Cabaña Uspallata",
+        "tipo": "alojamiento",
+        "localidad": "Uspallata",
+        "precio": "$80.000 la noche"
+       },
+       {
+        "id": "a2",
+        "nombre": "Cerro de los Siete Colores",
+        "tipo": "naturaleza",
+        "localidad": "Uspallata",
+        "precio": ""
+       }
+      ]
+     }
+    ],
+    "reservados": [
+     {
+      "id": "r1",
+      "nombre": "Reservado",
+      "localidad": "Uspallata",
+      "provincia": "Mendoza",
+      "precio": ""
+     }
+    ],
+    "avisos": [],
+    "sinOrigen": false,
+    "porQue": "",
+    "nada": false,
+    "minimo": null,
+    "sugerido": null,
+    "total": 4
+   }
+  }
+ ]
+}
