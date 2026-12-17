@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useDatos } from '@/lib/DatosContext';
 import { Ranking } from '@/components/planear/Ranking';
+import { Rec } from '@/components/planear/Rec';
 import { FINDES } from '@/lib/nucleo/nucleo.js';
 import { type GeoMap } from '@/lib/planear/evaluar';
 import { useUI } from '@/lib/ui';
@@ -123,7 +124,7 @@ export function Planear() {
   const [P, setP] = useState<PlanCompleto>(() => cargarPlan(localStorage));
   useEffect(() => guardarPlan(localStorage, P), [P]);
   const set = (x: Partial<PlanCompleto>) => setP(p => ({ ...p, ...x }));
-  const { ia } = useUI();
+  const { ia, abrir } = useUI();
   const [geoNuevo, setGeo] = useState<GeoMap | null>(null); // recién ubicado con la IA, hasta que llegue sincronizado
   const geo = useMemo(() => geoNuevo || geoGuardado(geoDoc), [geoNuevo, geoDoc]);
   const viajes = useMemo(() => diasDeViajes(trips), [trips]);
@@ -233,6 +234,7 @@ export function Planear() {
             <p className="range-txt">{rangoTxt(P)}</p>
           </section>
           <Ranking P={P} set={set} places={places} geo={geo} setGeo={setGeo} ia={ia} />
+          <Rec P={P} set={set} places={places} geo={geo} abrir={p => abrir({ tipo: 'ficha', lugar: p })} onFoco={foco => set({ foco })} />
         </div>
         <div className="plan-out">
           <div className="plan-empty">
