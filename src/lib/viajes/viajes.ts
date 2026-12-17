@@ -97,3 +97,15 @@ Si un lugar tiene ubicación a confirmar o queda muy lejos del resto, decilo y s
 // La IA del Worker devuelve texto o {texto}/{itinerario}: se acepta solo texto
 export const textoIA = (r: unknown) =>
   typeof r === 'string' ? r : r && typeof r === 'object' ? String((r as T).texto || (r as T).itinerario || (r as T).text || '') : '';
+
+// detalle() de las opciones: servicios en ruta (la IA nombra solo lo que conoce; se sanea con sanearDetalle)
+export function promptServicios(o: T, transporte: string, places: Doc[]) {
+  const ps = ((o.lugares || []) as string[]).map(id => places.find(p => p.id === id)).filter(Boolean) as Doc[];
+  return `Para esta escapada ${transporte === 'auto' ? 'en auto' : 'en ' + transporte} en Argentina, devolvé información de ruta.
+Ida: ${o.ruta.ida.map((x: T) => x.lugar).join(' → ')}
+Vuelta: ${(o.ruta.vuelta || []).map((x: T) => x.lugar).join(' → ') || 'la misma'}
+Lugares a visitar (id|nombre|localidad|provincia):
+${ps.map(p => [p.id, p.nombre, p.localidad, p.provincia].join('|')).join('\n')}
+Para cada tramo de ida y de vuelta (si la vuelta es igual, no repitas), listá localidades del camino donde hay estación de servicio, paradores conocidos y localidades con gomería. Nombrá solo lo que conozcas con seguridad; si dudás, dejá la lista vacía. En "aviso" marcá tramos largos sin combustible, ripio, falta de señal o pasos que cierran en invierno.
+Respondé SOLO con JSON: {"puntos":[{"id":"","lat":0,"lng":0}],"servicios":[{"tramo":"A → B","horas":0,"combustible":[""],"paradores":[""],"gomerias":[""],"aviso":""}],"consejos":"2 frases"}`;
+}
