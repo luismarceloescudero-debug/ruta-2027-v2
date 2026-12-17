@@ -49,6 +49,8 @@ export function useArmar(
   const ref = useRef(P);
   ref.current = P;
   const topeIA = useRef(false);
+  // «Limpiar todo» o un armado nuevo cambian la época: lo que vuelve de la IA de antes se ignora
+  const epoca = useRef(0);
   const cambiar = (f: (p: PlanCompleto) => Partial<PlanCompleto>) => {
     const n = { ...ref.current, ...f(ref.current) };
     ref.current = n;
@@ -58,6 +60,7 @@ export function useArmar(
     levelPrompt(i, ref.current, places, geo, rankPrompt(evaluar(ref.current, places, geo, null)));
 
   async function runLevel(i: number, pr0: string) {
+    const mi = epoca.current;
     cambiar(p => ({ lv: con(p.lv, i, true, false), lvErr: con(p.lvErr as string[], i, '', '') }));
     let pr = pr0;
     let previa: Op | null = null; // primera propuesta válida pero a rehacer: si la 2.ª falla, queda esta
@@ -67,6 +70,7 @@ export function useArmar(
           string,
           unknown
         > | null;
+        if (mi !== epoca.current) return;
         if (!r || typeof r !== 'object' || !r.titulo) throw { code: 'invalid_json' };
         const o = cleanOp(r, i, places);
         const mot = motivoRehacer(o, i, ref.current);
@@ -79,6 +83,7 @@ export function useArmar(
         cambiar(p => ({ ops: con(p.ops as Ops, i, o, null) }));
         break;
       } catch (e) {
+        if (mi !== epoca.current) return;
         const c = (e as ErrorApi)?.code;
         if (c === 'tope_diario') topeIA.current = true;
         const m = msgIA(c, 'armar presupuestos', 'No salió esta opción.', topeDiario());
@@ -104,6 +109,7 @@ export function useArmar(
   }
   async function armar() {
     const p = ref.current;
+    if ((p.lv || []).some(Boolean)) return;
     if (!p.monto) return cambiar(() => ({ err: 'Poné cuánto querés gastar.' }));
     if (!p.desde || !p.hasta)
       return cambiar(() => ({
@@ -114,6 +120,7 @@ export function useArmar(
         err: 'Con esos filtros y zonas descartadas no quedan lugares. Volvé a incluir alguna zona.',
       }));
     topeIA.current = false;
+    epoca.current++;
     const prompts = [0, 1, 2].map(prompt);
     cambiar(() => ({ err: '', ops: [null, null, null], nivel: 0 }));
     setTimeout(
@@ -142,7 +149,10 @@ export function useArmar(
       i => void genLevel(i, i === ref.current.nivel)
     );
   }
-  return { armar, genLevel, soltar, descartar, cambiar };
+  const cancelar = () => {
+    epoca.current++;
+  };
+  return { armar, genLevel, soltar, descartar, cambiar, cancelar };
 }
 
 function Alojamientos({

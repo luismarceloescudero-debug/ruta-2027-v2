@@ -212,9 +212,10 @@ export function Planear() {
           <button
             className="btn ghost"
             id="pClear"
-            onClick={() =>
-              setP({ ...PLAN_DEF, excl: P.excl || [], avoid: [[], [], []] } as PlanCompleto)
-            }
+            onClick={() => {
+              A.cancelar();
+              setP({ ...PLAN_DEF, excl: P.excl || [], avoid: [[], [], []] } as PlanCompleto);
+            }}
           >
             Limpiar todo
           </button>
