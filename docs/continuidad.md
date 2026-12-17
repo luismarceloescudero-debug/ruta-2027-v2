@@ -185,3 +185,12 @@
   gasto a la vez ya no se pisan (y el km solo se guarda si cambió); el viaje guarda solo los lugares tildados de la lista,
   en su orden; GPX con aviso si falla; el OCR se corta al vencer los 90 s. Sin cambio: `modelTier` no existe fuera de Claude.
 - Próximo paso: fase 8 `fase-8-pwa-seguridad` (service worker, manifest, CSP y revisión con security-auditor).
+
+### 17/12/2026 14:07 — corrida programada en pausa por el límite semanal
+
+- El límite semanal está en **63 %** (tope de la tarea: 60 %); el de 5 h en 13 %. Por la regla «semanal >= 60 %»
+  la corrida no arrancó la fase 8 y solo dejó esta nota (PR de docs).
+- Se renueva el **23/12/2026 a las 22:00** (hora de Argentina). Hasta entonces cada alarma va a salir sin hacer nada.
+- Próximo paso (sin cambios): fase 8 `fase-8-pwa-seguridad`.
+- **Para el dueño:** si querés que siga antes, subí el tope semanal en la tarea `ruta2027v2-fases` (Editar) o corré la
+  fase a mano. Ojo: ya hay US$ 66,59 gastados en uso extra; seguir con el semanal alto puede sumar más.
