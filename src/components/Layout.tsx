@@ -4,6 +4,7 @@ import { Agregar } from './Agregar';
 import { Ficha } from './Ficha';
 import { EditarLugar } from './FormLugar';
 import { Hoja } from './Hoja';
+import { FichaViaje } from './viajes/FichaViaje';
 import { useDatos } from '@/lib/DatosContext';
 import { iaDisponible } from '@/lib/ia';
 import { SIN_FILTROS, type HojaAbierta, type UI } from '@/lib/ui';
@@ -55,21 +56,24 @@ export function Layout() {
   const ui = useMemo<UI>(() => ({ q, setQ, f, setF, abrir, ia }), [q, f, ia]);
   const cerrar = () => abrir(null);
   // La ficha muestra el lugar como está ahora (si se editó o borró en otro dispositivo).
-  const lugar = hoja && hoja.tipo !== 'agregar' ? places.find(p => p.id === hoja.lugar.id) || hoja.lugar : null;
-  const conFab = pathname === '/lugares' || pathname === '/tips';
+  const lugar = hoja && (hoja.tipo === 'ficha' || hoja.tipo === 'editar') ? places.find(p => p.id === hoja.lugar.id) || hoja.lugar : null;
+  const conFab = pathname === '/lugares' || pathname === '/tips' || pathname === '/viajes';
+  const enViajes = pathname === '/viajes';
   return (
     <>
       <main id="view" data-tab={pathname.slice(1)}>
         <Outlet context={ui} />
       </main>
       {conFab ? (
-        <button className="fab" id="fab" onClick={() => abrir({ tipo: 'agregar' })}>
-          Agregar
+        <button className="fab" id="fab" onClick={() => abrir(enViajes ? { tipo: 'viaje', viaje: null } : { tipo: 'agregar' })}>
+          {enViajes ? 'Nuevo viaje' : 'Agregar'}
         </button>
       ) : null}
       {hoja ? (
         <Hoja onCerrar={cerrar}>
-          {hoja.tipo === 'agregar' ? (
+          {hoja.tipo === 'viaje' ? (
+            <FichaViaje key={'v' + (hoja.viaje ? hoja.viaje.id : 'nuevo')} viaje={hoja.viaje} ia={ia} onCerrar={cerrar} onAbrir={t => abrir({ tipo: 'viaje', viaje: t })} />
+          ) : hoja.tipo === 'agregar' ? (
             <Agregar ia={ia} onCerrar={cerrar} />
           ) : hoja.tipo === 'ficha' && lugar ? (
             <Ficha key={'f' + lugar.id} p={lugar} onCerrar={cerrar} onEditar={() => abrir({ tipo: 'editar', lugar })} />

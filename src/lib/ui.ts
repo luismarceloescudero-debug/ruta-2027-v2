@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router-dom';
 import type { Filtros } from './lugares';
 import type { Doc } from './respaldo';
 
-export type HojaAbierta = { tipo: 'ficha' | 'editar'; lugar: Doc } | { tipo: 'agregar' } | null;
+export type HojaAbierta = { tipo: 'ficha' | 'editar'; lugar: Doc } | { tipo: 'agregar' } | { tipo: 'viaje'; viaje: Doc | null } | null;
 export type UI = {
   q: string;
   setQ: (q: string) => void;

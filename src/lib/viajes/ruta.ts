@@ -18,10 +18,28 @@ import {
 
 type P = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 export type LL = [number, number];
-export type Variante = { id: string; key?: string; nombre: string; coords: LL[]; sal?: string; ent?: string };
+export type Variante = {
+  id: string;
+  key?: string;
+  nombre: string;
+  coords: LL[];
+  sal?: string;
+  ent?: string;
+};
 export type Osrm = { km: number; h: number; legs: { km: number; h: number }[]; geom: LL[] };
-export type Mapa = { vs: Variante[]; nombres: string[]; osrm: Record<string, Osrm>; lfG?: Record<string, Osrm>; lfPed?: Record<string, 1> };
-export type Sel = { ida: string; vuelta: string; idaPasos?: { sal: string; ent: string }; vueltaPasos?: { sal: string; ent: string } };
+export type Mapa = {
+  vs: Variante[];
+  nombres: string[];
+  osrm: Record<string, Osrm>;
+  lfG?: Record<string, Osrm>;
+  lfPed?: Record<string, 1>;
+};
+export type Sel = {
+  ida: string;
+  vuelta: string;
+  idaPasos?: { sal: string; ent: string };
+  vueltaPasos?: { sal: string; ent: string };
+};
 
 const enc = encodeURIComponent;
 export const gmSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
@@ -29,15 +47,34 @@ export const paisDe_ = (t: string) => {
   const m = PAIS_RE.exec(norm(t));
   if (!m) return 'Argentina';
   const p = m[1];
-  return p === 'brazil' || p === 'brasil' ? 'Brasil' : p === 'peru' ? 'Perú' : p[0].toUpperCase() + p.slice(1);
+  return p === 'brazil' || p === 'brasil'
+    ? 'Brasil'
+    : p === 'peru'
+      ? 'Perú'
+      : p[0].toUpperCase() + p.slice(1);
 };
 export const COL_RUTA = ['#FFC857', '#5EEAD4', '#B8A9FF'];
 export const llTxt = (p: number[]) => (+p[0]).toFixed(5) + ',' + (+p[1]).toFixed(5);
 export const llOk = (p: unknown): p is LL =>
-  Array.isArray(p) && typeof p[0] === 'number' && typeof p[1] === 'number' && isFinite(p[0]) && isFinite(p[1]) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180;
+  Array.isArray(p) &&
+  typeof p[0] === 'number' &&
+  typeof p[1] === 'number' &&
+  isFinite(p[0]) &&
+  isFinite(p[1]) &&
+  Math.abs(p[0]) <= 90 &&
+  Math.abs(p[1]) <= 180;
 export function urlEmbed(c: unknown) {
   if (!Array.isArray(c) || c.length < 2 || !c.every(llOk)) return null;
-  return 'https://maps.google.com/maps?saddr=' + enc(llTxt(c[0])) + '&daddr=' + c.slice(1).map(p => enc(llTxt(p))).join('%20to:') + '&hl=es&output=embed';
+  return (
+    'https://maps.google.com/maps?saddr=' +
+    enc(llTxt(c[0])) +
+    '&daddr=' +
+    c
+      .slice(1)
+      .map(p => enc(llTxt(p)))
+      .join('%20to:') +
+    '&hl=es&output=embed'
+  );
 }
 export const gmDirLL = (c: number[][]) =>
   `https://www.google.com/maps/dir/?api=1&origin=${llTxt(c[0])}&destination=${llTxt(c[c.length - 1])}${c.length > 2 ? '&waypoints=' + enc(c.slice(1, -1).map(llTxt).join('|')) : ''}&travelmode=driving`;
@@ -45,7 +82,12 @@ export function gmDir(pts: P[]) {
   if (pts.length < 2) return '';
   // Con coordenadas no hay ambigüedad (y «Noche de paso, km N» no es un lugar que Google conozca)
   if (pts.every(okPt)) return gmDirLL(pts.map(p => [+p.lat, +p.lng]));
-  const o = lugarQ(pts[0].lugar), d = lugarQ(pts[pts.length - 1].lugar), w = pts.slice(1, -1).map(x => lugarQ(x.lugar)).join('|');
+  const o = lugarQ(pts[0].lugar),
+    d = lugarQ(pts[pts.length - 1].lugar),
+    w = pts
+      .slice(1, -1)
+      .map(x => lugarQ(x.lugar))
+      .join('|');
   return `https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}${w ? '&waypoints=' + enc(w) : ''}&travelmode=driving`;
 }
 
@@ -60,7 +102,11 @@ export const baseIA = (o: P): P => {
   return Object.assign(b, clon(iaDe(o)));
 };
 export const guardarIA = (o: P) => {
-  if (!o._ia) o._ia = { v: clon(Object.fromEntries(RUTA_IA.filter(k => k in o).map(k => [k, o[k]]))), no: RUTA_IA.filter(k => !(k in o)) };
+  if (!o._ia)
+    o._ia = {
+      v: clon(Object.fromEntries(RUTA_IA.filter(k => k in o).map(k => [k, o[k]]))),
+      no: RUTA_IA.filter(k => !(k in o)),
+    };
 };
 // Vuelve exactamente a lo de la IA: borra lo que no existía y lo que agregó la ruta elegida
 export const restaurarIA = (o: P) => {
@@ -78,7 +124,11 @@ export const restaurarIA = (o: P) => {
 export function coherenciaRuta(o: unknown) {
   if (!o || typeof o !== 'object') return;
   const x = o as P;
-  if (x.rutaSel && (x.rutaAplic !== undefined ? x.rutaAplic !== JSON.stringify(x.rutaSel) : !x.notaRuta)) restaurarIA(x);
+  if (
+    x.rutaSel &&
+    (x.rutaAplic !== undefined ? x.rutaAplic !== JSON.stringify(x.rutaSel) : !x.notaRuta)
+  )
+    restaurarIA(x);
 }
 const nombreSent = (v: Variante | null, dir: string) =>
   !v || v.id === 'principal'
@@ -86,34 +136,50 @@ const nombreSent = (v: Variante | null, dir: string) =>
     : v.id === 'directa'
       ? 'la ruta directa'
       : v.id === 'chile'
-        ? 'Chile' + (v.sal && v.ent ? ` (cruce ${dir === 'ida' ? v.sal : v.ent}, regreso ${dir === 'ida' ? v.ent : v.sal})` : '')
+        ? 'Chile' +
+          (v.sal && v.ent
+            ? ` (cruce ${dir === 'ida' ? v.sal : v.ent}, regreso ${dir === 'ida' ? v.ent : v.sal})`
+            : '')
         : String(v.nombre || v.id);
 export const notaRutaTxt = (vI: Variante, vV: Variante) =>
   `Ruta elegida: ida por ${nombreSent(vI, 'ida')} y vuelta por ${nombreSent(vV, 'vuelta')}. El resumen y el itinerario día a día los escribió la IA para su ruta original: ajustalos.`;
 // Nombre de una noche de paso: el de la ciudad, o el km aproximado (nada inventado)
 export const lugarNoche = (t: P, n: string, desde: string) =>
-  n || `Noche de paso, km ${Math.round(+t.kmAcum || 0)} desde ${String(desde || 'la salida').split(',')[0]}`;
+  n ||
+  `Noche de paso, km ${Math.round(+t.kmAcum || 0)} desde ${String(desde || 'la salida').split(',')[0]}`;
 // Una fila por noche de paso (ida, base con sus noches nuevas, vuelta); las filas de paso de la IA se reemplazan
 export function alojDeRuta(al: P[], a: P) {
   if (!Array.isArray(al) || !al.length) return al;
   const resto = clon(al.filter(x => !esPasoAl(x)));
   if (!resto.length) return clon(al);
-  const ib = idxBase(resto), nb = a.nochesBase;
+  const ib = idxBase(resto),
+    nb = a.nochesBase;
   if (nb) resto[ib].noches = Math.max(0, nb.ahora);
   const fila = (sent: string, s: P) =>
     s.paradas
       .filter((p: P) => p.tipo === 'paso')
-      .map((p: P) => ({ rol: 'paso', nombre: `Noche de paso (${sent})`, localidad: p.lugar, noches: 1, precio_noche: a.pPaso, ...(okPt(p) ? { lat: +p.lat, lng: +p.lng } : {}) }));
+      .map((p: P) => ({
+        rol: 'paso',
+        nombre: `Noche de paso (${sent})`,
+        localidad: p.lugar,
+        noches: 1,
+        precio_noche: a.pPaso,
+        ...(okPt(p) ? { lat: +p.lat, lng: +p.lng } : {}),
+      }));
   return [...fila('ida', a.ida), ...resto, ...fila('vuelta', a.vuelta)];
 }
 // Escribe sobre la opción lo calculado (a ya trae los nombres de las noches)
 export function aplicarRuta(o: P, a: P, Pl: P, error: boolean, nota: string, aprox: boolean) {
-  const cola: Record<string, P[]> = { ida: a.ida.paradas.filter((p: P) => p.tipo === 'paso'), vuelta: a.vuelta.paradas.filter((p: P) => p.tipo === 'paso') };
+  const cola: Record<string, P[]> = {
+    ida: a.ida.paradas.filter((p: P) => p.tipo === 'paso'),
+    vuelta: a.vuelta.paradas.filter((p: P) => p.tipo === 'paso'),
+  };
   a.costos.forEach((c: P) => {
     const m = /^Noche de paso \((ida|vuelta)\) en /.exec(c.concepto);
     if (m) {
       const t = cola[m[1]].shift();
-      if (t) c.concepto = `Noche de paso (${m[1]}) en ${/^Noche de paso, /.test(t.lugar) ? t.lugar.slice(15) : t.lugar.split(',')[0]}`;
+      if (t)
+        c.concepto = `Noche de paso (${m[1]}) en ${/^Noche de paso, /.test(t.lugar) ? t.lugar.slice(15) : t.lugar.split(',')[0]}`;
     }
   });
   o.costos = a.costos;
@@ -123,7 +189,10 @@ export function aplicarRuta(o: P, a: P, Pl: P, error: boolean, nota: string, apr
   o.alojamientos = alojDeRuta(o.alojamientos, a);
   o.rutaAplic = JSON.stringify(o.rutaSel);
   const monto = +Pl.monto || 0,
-    tot = Pl.moneda && o.moneda && o.moneda !== Pl.moneda ? aMoneda(o.total, o.moneda, Pl.moneda, prmDe(Pl)) : o.total;
+    tot =
+      Pl.moneda && o.moneda && o.moneda !== Pl.moneda
+        ? aMoneda(o.total, o.moneda, Pl.moneda, prmDe(Pl))
+        : o.total;
   o.entra = !a.noEntra && (!monto || (Pl.modo === 'max' ? tot <= monto : tot <= monto * 1.15));
   o.notaRuta = nota;
   o.rutaInfo = {
@@ -141,14 +210,25 @@ export function aplicarRuta(o: P, a: P, Pl: P, error: boolean, nota: string, apr
 // ---- red: OSRM (público, sin clave), respaldo por el Worker y nombres de Nominatim ----
 const fin = Number.isFinite;
 export function osrmRuta(j: unknown): Osrm {
-  const t = (j as P)?.routes?.[0], co = t?.geometry?.coordinates;
+  const t = (j as P)?.routes?.[0],
+    co = t?.geometry?.coordinates;
   if (
-    !t || !fin(t.distance) || !fin(t.duration) || !Array.isArray(t.legs) || !t.legs.length ||
+    !t ||
+    !fin(t.distance) ||
+    !fin(t.duration) ||
+    !Array.isArray(t.legs) ||
+    !t.legs.length ||
     !t.legs.every((l: P) => l && fin(l.distance) && fin(l.duration)) ||
-    !Array.isArray(co) || !co.every((x: unknown) => Array.isArray(x) && fin(x[0]) && fin(x[1]))
+    !Array.isArray(co) ||
+    !co.every((x: unknown) => Array.isArray(x) && fin(x[0]) && fin(x[1]))
   )
     throw new Error('osrm');
-  return { km: t.distance / 1000, h: t.duration / 3600, legs: t.legs.map((l: P) => ({ km: l.distance / 1000, h: l.duration / 3600 })), geom: co.map((x: number[]) => [x[1], x[0]]) };
+  return {
+    km: t.distance / 1000,
+    h: t.duration / 3600,
+    legs: t.legs.map((l: P) => ({ km: l.distance / 1000, h: l.duration / 3600 })),
+    geom: co.map((x: number[]) => [x[1], x[0]]),
+  };
 }
 
 export type Red = {
@@ -158,12 +238,19 @@ export type Red = {
   storage?: Pick<Storage, 'getItem' | 'setItem'> | null;
   dormir?: (ms: number) => Promise<void>;
 };
-const timeout = (ms: number) => (typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(ms) : undefined);
+const timeout = (ms: number) =>
+  typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal
+    ? AbortSignal.timeout(ms)
+    : undefined;
 
 export function nombreNominatim(j: unknown) {
-  const a = ((j as P)?.address || {}) as P, pa = String(a.country || '').trim();
+  const a = ((j as P)?.address || {}) as P,
+    pa = String(a.country || '').trim();
   return [
-    String(a.city || a.town || a.village || (j as P)?.name || a.county || '').replace(/^(municipio|comuna|departamento|partido) de /i, ''),
+    String(a.city || a.town || a.village || (j as P)?.name || a.county || '').replace(
+      /^(municipio|comuna|departamento|partido) de /i,
+      ''
+    ),
     a.state,
     pa && norm(pa) !== 'argentina' ? pa : '',
   ]
@@ -223,7 +310,9 @@ export function crearRutas(red: Red) {
   }
   async function rutaOSRM(c: number[][]) {
     const r = await red.fetch(
-      'https://router.project-osrm.org/route/v1/driving/' + c.map(p => (+p[1]).toFixed(5) + ',' + (+p[0]).toFixed(5)).join(';') + '?overview=simplified&geometries=geojson',
+      'https://router.project-osrm.org/route/v1/driving/' +
+        c.map(p => (+p[1]).toFixed(5) + ',' + (+p[0]).toFixed(5)).join(';') +
+        '?overview=simplified&geometries=geojson',
       { signal: timeout(12000), referrerPolicy: 'no-referrer' }
     );
     if (!r.ok) throw new Error('osrm');
@@ -242,12 +331,26 @@ export function crearRutas(red: Red) {
     const ida = ((iaDe(o).ruta || {}).ida || []).filter(okPt);
     if (ida.length < 2) return '';
     const pts = ida.map((p: P) => [+p.lat, +p.lng]);
-    const key = 'm' + pts.map((p: number[]) => p.join(',')).join(';').split('').reduce((h: number, c: string) => ((h << 5) + h + c.charCodeAt(0)) >>> 0, 5381).toString(36);
-    if (!mapas[key]) mapas[key] = { vs: variantesRuta(pts), nombres: ida.map((p: P) => String(p.lugar || '').split(',')[0]), osrm: {} };
+    const key =
+      'm' +
+      pts
+        .map((p: number[]) => p.join(','))
+        .join(';')
+        .split('')
+        .reduce((h: number, c: string) => ((h << 5) + h + c.charCodeAt(0)) >>> 0, 5381)
+        .toString(36);
+    if (!mapas[key])
+      mapas[key] = {
+        vs: variantesRuta(pts),
+        nombres: ida.map((p: P) => String(p.lugar || '').split(',')[0]),
+        osrm: {},
+      };
     return key;
   }
   function varSentido(M: Mapa, sel: Sel, dir: 'ida' | 'vuelta'): Variante {
-    const id = sel[dir], ps = sel[(dir + 'Pasos') as 'idaPasos'], c = M.vs[0].coords;
+    const id = sel[dir],
+      ps = sel[(dir + 'Pasos') as 'idaPasos'],
+      c = M.vs[0].coords;
     if (id === 'chile' && ps) {
       const v = varianteChile(c[0], c[c.length - 1], ps.sal, ps.ent);
       if (v) return v;
@@ -256,16 +359,31 @@ export function crearRutas(red: Red) {
   }
   // La ruta elegida en el mapa cambia paradas, km, horas, noches y costos de la opción `o` (se modifica en el lugar,
   // como en la v1). `avisar` redibuja; si mientras calcula se eligió otra ruta, este cálculo no escribe nada.
-  async function elegirRuta(o: P, Pl: P, dir: string, id: string, pasos: { sal: string; ent: string } | null, avisar: () => void) {
-    const key = mapaKey(o), M = key && mapas[key];
+  async function elegirRuta(
+    o: P,
+    Pl: P,
+    dir: string,
+    id: string,
+    pasos: { sal: string; ent: string } | null,
+    avisar: () => void
+  ) {
+    const key = mapaKey(o),
+      M = key && mapas[key];
     if (!M) return;
     // lista blanca: sentido, ruta y pasos conocidos
     if ((dir !== 'ida' && dir !== 'vuelta') || !M.vs.some(v => v.id === id)) return;
-    if (pasos && (id !== 'chile' || !PASOS.some((p: unknown[]) => p[0] === pasos.sal) || !PASOS.some((p: unknown[]) => p[0] === pasos.ent))) return;
+    if (
+      pasos &&
+      (id !== 'chile' ||
+        !PASOS.some((p: unknown[]) => p[0] === pasos.sal) ||
+        !PASOS.some((p: unknown[]) => p[0] === pasos.ent))
+    )
+      return;
     const sel: Sel = { ida: 'principal', vuelta: 'principal', ...(o.rutaSel || {}), [dir]: id };
     if (pasos) sel[(dir + 'Pasos') as 'idaPasos'] = pasos;
     o.rutaSel = sel;
-    const vI = varSentido(M, sel, 'ida'), vV = varSentido(M, sel, 'vuelta');
+    const vI = varSentido(M, sel, 'ida'),
+      vV = varSentido(M, sel, 'vuelta');
     if (vI.id === 'principal' && vV.id === 'principal') {
       restaurarIA(o);
       avisar();
@@ -275,7 +393,11 @@ export function crearRutas(red: Red) {
     o.rutaInfo = { ...(o.rutaInfo || {}), calc: 'cargando', error: '' };
     avisar();
     try {
-      const porClave: Record<string, Variante> = { principal: M.vs[0], [vI.key || vI.id]: vI, [vV.key || vV.id]: vV };
+      const porClave: Record<string, Variante> = {
+        principal: M.vs[0],
+        [vI.key || vI.id]: vI,
+        [vV.key || vV.id]: vV,
+      };
       const faltan = Object.keys(porClave).filter(x => !M.osrm[x]);
       let error = false;
       const rs = await Promise.allSettled(faltan.map(x => rutaCaminos(porClave[x].coords)));
@@ -292,7 +414,9 @@ export function crearRutas(red: Red) {
       // ciudad de cada noche de paso; si no hay nombre queda el km aproximado
       let aprox = false;
       for (const s of [a.ida, a.vuelta])
-        for (const t of s.paradas.filter((p: P) => p.tipo === 'paso' && p.lugar === 'Noche de paso')) {
+        for (const t of s.paradas.filter(
+          (p: P) => p.tipo === 'paso' && p.lugar === 'Noche de paso'
+        )) {
           const n = await nombreLugar(t.lat, t.lng);
           if (!n) aprox = true;
           t.lugar = lugarNoche(t, n, s.paradas[0].lugar);
@@ -300,12 +424,24 @@ export function crearRutas(red: Red) {
       if (o.rutaSel !== sel) return;
       aplicarRuta(o, a, Pl, error, notaRutaTxt(vI, vV), aprox);
     } catch {
-      if (o.rutaSel === sel) o.rutaInfo = { calc: '', error: 'No pude aplicar la ruta elegida. Probá de nuevo.' };
+      if (o.rutaSel === sel)
+        o.rutaInfo = { calc: '', error: 'No pude aplicar la ruta elegida. Probá de nuevo.' };
     } finally {
-      if (o.rutaSel === sel && o.rutaInfo && o.rutaInfo.calc === 'cargando') o.rutaInfo = { ...o.rutaInfo, calc: '' };
+      if (o.rutaSel === sel && o.rutaInfo && o.rutaInfo.calc === 'cargando')
+        o.rutaInfo = { ...o.rutaInfo, calc: '' };
       avisar();
     }
   }
-  return { mapas, NOMBRES, guardarNombres, nombreLugar, rutaOSRM, rutaCaminos, mapaKey, varSentido, elegirRuta };
+  return {
+    mapas,
+    NOMBRES,
+    guardarNombres,
+    nombreLugar,
+    rutaOSRM,
+    rutaCaminos,
+    mapaKey,
+    varSentido,
+    elegirRuta,
+  };
 }
 export type Rutas = ReturnType<typeof crearRutas>;

@@ -1,4 +1,4 @@
-﻿/// <reference types="vitest/config" />
+/// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -15,6 +15,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}'],
+    // Las pantallas (Planear, Viajes) recorren flujos largos en jsdom: con los 30 archivos a la vez pasan los 5 s de base.
+    testTimeout: 20000,
     exclude: ['src/_por-migrar/**', 'node_modules/**'],
   },
 });

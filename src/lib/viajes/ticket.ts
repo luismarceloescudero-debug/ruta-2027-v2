@@ -5,7 +5,11 @@ import { msgIA } from '../lugares';
 import { ticketDeIA, ticketDeTexto, ticketPrompt, type Gasto } from './gastos';
 
 type Tess = {
-  createWorker: (lang: string, oem: number, o: Record<string, unknown>) => Promise<{
+  createWorker: (
+    lang: string,
+    oem: number,
+    o: Record<string, unknown>
+  ) => Promise<{
     setParameters: (p: Record<string, string>) => Promise<unknown>;
     recognize: (img: Blob) => Promise<{ data?: { text?: string } }>;
     terminate: () => Promise<unknown>;
@@ -25,7 +29,9 @@ const conTope = <T>(p: Promise<T>, ms: number) =>
 export async function reducirImagen(f: Blob, lado = 1000): Promise<Blob> {
   try {
     if (typeof createImageBitmap !== 'function' || typeof document === 'undefined') return f;
-    const bm = await createImageBitmap(f), k = Math.min(1, lado / Math.max(bm.width, bm.height)), c = document.createElement('canvas');
+    const bm = await createImageBitmap(f),
+      k = Math.min(1, lado / Math.max(bm.width, bm.height)),
+      c = document.createElement('canvas');
     c.width = Math.round(bm.width * k);
     c.height = Math.round(bm.height * k);
     c.getContext('2d')?.drawImage(bm, 0, 0, c.width, c.height);
@@ -53,7 +59,13 @@ export async function ocrLeer(f: Blob) {
   const T = window.Tesseract;
   if (!T) throw new Error('sin_ocr');
   const img = await reducirImagen(f, 1600);
-  const w = await T.createWorker('spa', 1, { workerPath: '/ocr/worker.min.js', corePath: '/ocr/', langPath: '/ocr/lang', workerBlobURL: false, gzip: true });
+  const w = await T.createWorker('spa', 1, {
+    workerPath: '/ocr/worker.min.js',
+    corePath: '/ocr/',
+    langPath: '/ocr/lang',
+    workerBlobURL: false,
+    gzip: true,
+  });
   const pasada = async (m: string) => {
     await w.setParameters({ tessedit_pageseg_mode: m });
     const r = await w.recognize(img);
@@ -73,12 +85,18 @@ export async function ocrLeer(f: Blob) {
 }
 
 export type Lectura = { ticket: Gasto; via: 'ocr' | 'ia' } | { error: string };
-export type DepsTicket = { ocr: (f: File) => Promise<string>; ia: ((prompt: string, img: Blob) => Promise<unknown>) | null; ahora?: () => number };
+export type DepsTicket = {
+  ocr: (f: File) => Promise<string>;
+  ia: ((prompt: string, img: Blob) => Promise<unknown>) | null;
+  ahora?: () => number;
+};
 
 export async function leerTicket(f: File | null | undefined, d: DepsTicket): Promise<Lectura> {
   const ahora = d.ahora || Date.now;
-  if (!f || !/^image\//.test(f.type || '')) return { error: 'Eso no es una imagen: sacale una foto al ticket o hacé una captura.' };
-  if (!(f.size <= 15 * 1024 * 1024)) return { error: 'La imagen pesa demasiado (más de 15 MB). Probá con una captura.' };
+  if (!f || !/^image\//.test(f.type || ''))
+    return { error: 'Eso no es una imagen: sacale una foto al ticket o hacé una captura.' };
+  if (!(f.size <= 15 * 1024 * 1024))
+    return { error: 'La imagen pesa demasiado (más de 15 MB). Probá con una captura.' };
   try {
     const t = ticketDeTexto(await conTope(d.ocr(f), OCR_ESPERA_MS), ahora());
     if (t) return { ticket: t, via: 'ocr' };
@@ -88,11 +106,16 @@ export async function leerTicket(f: File | null | undefined, d: DepsTicket): Pro
   if (!d.ia) return { error: 'No pude leer un importe en la imagen. Cargá el gasto a mano.' };
   try {
     const t = ticketDeIA(await d.ia(ticketPrompt(), await reducirImagen(f)), ahora());
-    return t ? { ticket: t, via: 'ia' } : { error: 'No pude leer un monto en esa imagen. Probá con otra foto o cargalo a mano.' };
+    return t
+      ? { ticket: t, via: 'ia' }
+      : { error: 'No pude leer un monto en esa imagen. Probá con otra foto o cargalo a mano.' };
   } catch (e) {
     const c = (e as ErrorApi)?.code;
     return {
-      error: c === 'sin_imagenes' || c === 'not_granted' ? 'La lectura con IA todavía no está activa: cargá el gasto a mano.' : msgIA(c, 'leer el ticket', 'No pude leer el ticket. Cargalo a mano.', topeDiario()),
+      error:
+        c === 'sin_imagenes' || c === 'not_granted'
+          ? 'La lectura con IA todavía no está activa: cargá el gasto a mano.'
+          : msgIA(c, 'leer el ticket', 'No pude leer el ticket. Cargalo a mano.', topeDiario()),
     };
   }
 }
