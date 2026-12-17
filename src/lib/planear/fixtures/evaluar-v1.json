@@ -1,0 +1,1204 @@
+{
+ "fuente": "ruta-2027/index.html evaluar() (c960582), generado con tests/js/cargar.js",
+ "places": [
+  {
+   "id": "a1",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Cabaña Uspallata",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "precio": "$80.000 la noche"
+  },
+  {
+   "id": "a2",
+   "kind": "place",
+   "tipo": "naturaleza",
+   "nombre": "Cerro de los Siete Colores",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a3",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Hotel Bariloche",
+   "localidad": "Bariloche",
+   "provincia": "Río Negro",
+   "region": "Patagonia",
+   "precio": "$150.000"
+  },
+  {
+   "id": "a4",
+   "kind": "place",
+   "tipo": "experiencia",
+   "nombre": "Bodega",
+   "localidad": "San Rafael",
+   "provincia": "Mendoza",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a5",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Hostel Santiago",
+   "localidad": "Santiago",
+   "provincia": "Región Metropolitana",
+   "region": "Chile",
+   "precio": "USD 60 por noche"
+  },
+  {
+   "id": "a6",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Cabaña Merlo",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo",
+   "precio": "$30.000 por persona"
+  },
+  {
+   "id": "a7",
+   "kind": "place",
+   "tipo": "gastronomia",
+   "nombre": "Parrilla",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a8",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Posada Cafayate",
+   "localidad": "Cafayate",
+   "provincia": "Salta",
+   "region": "Noroeste"
+  },
+  {
+   "id": "t1",
+   "kind": "place",
+   "tipo": "tip",
+   "nombre": "Truco",
+   "localidad": "",
+   "provincia": "",
+   "region": ""
+  }
+ ],
+ "casos": [
+  {
+   "nombre": "finde largo en auto, tope 1.500.000 ARS",
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 1500000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "geo": {
+    "uspallata|mendoza|cuyo": [
+     -32.59,
+     -69.35,
+     "Argentina",
+     "loc"
+    ],
+    "bariloche|rio negro|patagonia": [
+     -41.13,
+     -71.31,
+     "Argentina",
+     "loc"
+    ],
+    "san rafael|mendoza|cuyo": [
+     -34.62,
+     -68.33,
+     "Argentina",
+     "loc"
+    ],
+    "santiago|region metropolitana|chile": [
+     -33.45,
+     -70.67,
+     "Chile",
+     "loc"
+    ],
+    "merlo|san luis|cuyo": [
+     -32.34,
+     -65.01,
+     "Argentina",
+     "loc"
+    ],
+    "cafayate|salta|noroeste": [
+     -26.07,
+     -65.98,
+     "Argentina",
+     "loc"
+    ],
+    "o|mendoza": [
+     -32.89,
+     -68.83,
+     "Argentina"
+    ]
+   },
+   "esperado": {
+    "estado": "ok",
+    "viables": [
+     {
+      "c": [
+       -32.59,
+       -69.35
+      ],
+      "nombre": "Uspallata, Mendoza",
+      "pais": "Argentina",
+      "km": 73.72013258706596,
+      "horas": 0.9829351011608795,
+      "paso": "",
+      "inv": false,
+      "diasDest": 2.5,
+      "nochesDest": 2,
+      "nochesPaso": 0,
+      "trasl": 30789.76,
+      "front": 0,
+      "alojT": 160000,
+      "pNoche": 80000,
+      "fuente": "reel",
+      "com": 270000,
+      "total": 460789.76,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 14.320818562189233,
+        "unidad": "litro",
+        "precio": 2150,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 3078976,
+        "min": 24631.808,
+        "max": 36947.712
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 2,
+        "unidad": "noche (todo el grupo)",
+        "precio": 80000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 16000000,
+        "min": 96000,
+        "max": 224000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 6,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 27000000,
+        "min": 202500,
+        "max": 337500
+       }
+      ],
+      "rango": {
+       "min": 323131.808,
+       "prob": 460789.76,
+       "max": 598447.712
+      },
+      "veredicto": "entra",
+      "cerca": 2,
+      "ok": true,
+      "entra": true,
+      "porDia": 184315.904,
+      "valor": 158893.02068965518,
+      "D": 3
+     },
+     {
+      "c": [
+       -34.62,
+       -68.33
+      ],
+      "nombre": "San Rafael, Mendoza",
+      "pais": "Argentina",
+      "km": 247.302656046631,
+      "horas": 3.2973687472884134,
+      "paso": "",
+      "inv": false,
+      "diasDest": 2,
+      "nochesDest": 2,
+      "nochesPaso": 0,
+      "trasl": 83038.1,
+      "front": 0,
+      "alojT": 120000,
+      "pNoche": 60000,
+      "fuente": "defecto",
+      "com": 270000,
+      "total": 473038.1,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 38.62237184652834,
+        "unidad": "litro",
+        "precio": 2150,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 8303810,
+        "min": 66430.48000000001,
+        "max": 99645.72
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 2,
+        "unidad": "noche (todo el grupo)",
+        "precio": 60000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 12000000,
+        "min": 72000,
+        "max": 168000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 6,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 27000000,
+        "min": 202500,
+        "max": 337500
+       }
+      ],
+      "rango": {
+       "min": 340930.48,
+       "prob": 473038.1,
+       "max": 605145.72
+      },
+      "veredicto": "entra",
+      "cerca": 1,
+      "ok": true,
+      "entra": true,
+      "porDia": 236519.05,
+      "valor": 218999.12037037034,
+      "D": 3
+     },
+     {
+      "c": [
+       -32.34,
+       -65.01
+      ],
+      "nombre": "Merlo, San Luis",
+      "pais": "Argentina",
+      "km": 453.6891465299432,
+      "horas": 6.049188620399242,
+      "paso": "",
+      "inv": false,
+      "diasDest": 2,
+      "nochesDest": 2,
+      "nochesPaso": 0,
+      "trasl": 145160.43,
+      "front": 0,
+      "alojT": 120000,
+      "pNoche": 60000,
+      "fuente": "reel",
+      "com": 270000,
+      "total": 535160.43,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 67.51648051419204,
+        "unidad": "litro",
+        "precio": 2150,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 14516043,
+        "min": 116128.344,
+        "max": 174192.51599999997
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 2,
+        "unidad": "noche (todo el grupo)",
+        "precio": 60000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 12000000,
+        "min": 72000,
+        "max": 168000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 6,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 27000000,
+        "min": 202500,
+        "max": 337500
+       }
+      ],
+      "rango": {
+       "min": 390628.344,
+       "prob": 535160.4299999999,
+       "max": 679692.516
+      },
+      "veredicto": "entra",
+      "cerca": 2,
+      "ok": true,
+      "entra": true,
+      "porDia": 267580.215,
+      "valor": 230672.59913793107,
+      "D": 3
+     }
+    ],
+    "descartados": 2,
+    "sinGeo": 0,
+    "total": 5
+   }
+  },
+  {
+   "nombre": "semana con Chile en auto, 4 personas, USD aproximado",
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-07-09",
+    "hasta": "2027-07-16",
+    "monto": 2500,
+    "moneda": "USD",
+    "modo": "aprox",
+    "transporte": "auto",
+    "horas": 8,
+    "personas": 4,
+    "paises": [
+     "Argentina",
+     "Chile"
+    ],
+    "zonas": [],
+    "excl": [
+     "p:Salta"
+    ],
+    "nivel": 1,
+    "prm": {
+     "nafta": 2300
+    }
+   },
+   "geo": {
+    "uspallata|mendoza|cuyo": [
+     -32.59,
+     -69.35,
+     "Argentina",
+     "loc"
+    ],
+    "bariloche|rio negro|patagonia": [
+     -41.13,
+     -71.31,
+     "Argentina",
+     "loc"
+    ],
+    "san rafael|mendoza|cuyo": [
+     -34.62,
+     -68.33,
+     "Argentina",
+     "loc"
+    ],
+    "santiago|region metropolitana|chile": [
+     -33.45,
+     -70.67,
+     "Chile",
+     "loc"
+    ],
+    "merlo|san luis|cuyo": [
+     -32.34,
+     -65.01,
+     "Argentina",
+     "loc"
+    ],
+    "cafayate|salta|noroeste": [
+     -26.07,
+     -65.98,
+     "Argentina",
+     "loc"
+    ],
+    "o|mendoza": [
+     -32.89,
+     -68.83,
+     "Argentina"
+    ]
+   },
+   "esperado": {
+    "estado": "ok",
+    "viables": [
+     {
+      "c": [
+       -32.59,
+       -69.35
+      ],
+      "nombre": "Uspallata, Mendoza",
+      "pais": "Argentina",
+      "km": 73.72013258706596,
+      "horas": 0.9829351011608795,
+      "paso": "",
+      "inv": false,
+      "diasDest": 7.5,
+      "nochesDest": 7,
+      "nochesPaso": 0,
+      "trasl": 78937.88,
+      "front": 0,
+      "alojT": 1120000,
+      "pNoche": 160000,
+      "fuente": "reel",
+      "com": 1440000,
+      "total": 2638937.88,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 34.32081856218923,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 7893788,
+        "min": 63150.304000000004,
+        "max": 94725.456
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 7,
+        "unidad": "noche (todo el grupo)",
+        "precio": 160000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 112000000,
+        "min": 672000,
+        "max": 1568000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "min": 1080000,
+        "max": 1800000
+       }
+      ],
+      "rango": {
+       "min": 1815150.304,
+       "prob": 2638937.88,
+       "max": 3462725.4560000002
+      },
+      "veredicto": "entra",
+      "cerca": 2,
+      "ok": true,
+      "entra": true,
+      "porDia": 351858.38399999996,
+      "valor": 303326.19310344825,
+      "D": 8
+     },
+     {
+      "c": [
+       -32.34,
+       -65.01
+      ],
+      "nombre": "Merlo, San Luis",
+      "pais": "Argentina",
+      "km": 453.6891465299432,
+      "horas": 6.049188620399242,
+      "paso": "",
+      "inv": false,
+      "diasDest": 7,
+      "nochesDest": 7,
+      "nochesPaso": 0,
+      "trasl": 201287.91,
+      "front": 0,
+      "alojT": 840000,
+      "pNoche": 120000,
+      "fuente": "reel",
+      "com": 1440000,
+      "total": 2481287.91,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 87.51648051419204,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 20128791,
+        "min": 161030.328,
+        "max": 241545.492
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 7,
+        "unidad": "noche (todo el grupo)",
+        "precio": 120000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 84000000,
+        "min": 504000,
+        "max": 1176000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "min": 1080000,
+        "max": 1800000
+       }
+      ],
+      "rango": {
+       "min": 1745030.328,
+       "prob": 2481287.91,
+       "max": 3217545.492
+      },
+      "veredicto": "entra",
+      "cerca": 2,
+      "ok": true,
+      "entra": true,
+      "porDia": 354469.7014285714,
+      "valor": 305577.32881773403,
+      "D": 8
+     },
+     {
+      "c": [
+       -34.62,
+       -68.33
+      ],
+      "nombre": "San Rafael, Mendoza",
+      "pais": "Argentina",
+      "km": 247.302656046631,
+      "horas": 3.2973687472884134,
+      "paso": "",
+      "inv": false,
+      "diasDest": 7,
+      "nochesDest": 7,
+      "nochesPaso": 0,
+      "trasl": 134831.46,
+      "front": 0,
+      "alojT": 1540000,
+      "pNoche": 220000,
+      "fuente": "defecto",
+      "com": 1440000,
+      "total": 3114831.46,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 58.62237184652834,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 13483146,
+        "min": 107865.168,
+        "max": 161797.75199999998
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 7,
+        "unidad": "noche (todo el grupo)",
+        "precio": 220000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 154000000,
+        "min": 924000,
+        "max": 2156000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "min": 1080000,
+        "max": 1800000
+       }
+      ],
+      "rango": {
+       "min": 2111865.168,
+       "prob": 3114831.46,
+       "max": 4117797.752
+      },
+      "veredicto": "entra",
+      "cerca": 1,
+      "ok": true,
+      "entra": true,
+      "porDia": 444975.92285714287,
+      "valor": 412014.74338624335,
+      "D": 8
+     },
+     {
+      "c": [
+       -33.45,
+       -70.67
+      ],
+      "nombre": "Santiago, Región Metropolitana",
+      "pais": "Chile",
+      "km": 257.1119930712324,
+      "horas": 3.428159907616432,
+      "paso": "Cristo Redentor",
+      "inv": true,
+      "diasDest": 7,
+      "nochesDest": 7,
+      "nochesPaso": 0,
+      "trasl": 137990.06,
+      "front": 90000,
+      "alojT": 1318800,
+      "pNoche": 188400,
+      "fuente": "reel",
+      "com": 1920000,
+      "total": 3466790.06,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 59.995679029972536,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 13799006,
+        "min": 110392.04800000001,
+        "max": 165588.072
+       },
+       {
+        "grupo": "frontera",
+        "rubro": "cruce de frontera",
+        "cant": 1,
+        "unidad": "viaje",
+        "precio": 90000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 9000000,
+        "min": 72000,
+        "max": 108000
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 7,
+        "unidad": "noche (todo el grupo)",
+        "precio": 188400,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 131880000,
+        "min": 791280,
+        "max": 1846319.9999999998
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 60000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 192000000,
+        "min": 1440000,
+        "max": 2400000
+       }
+      ],
+      "rango": {
+       "min": 2413672.048,
+       "prob": 3466790.06,
+       "max": 4519908.072
+      },
+      "veredicto": "tal_vez",
+      "cerca": 1,
+      "ok": true,
+      "entra": false,
+      "porDia": 495255.72285714286,
+      "valor": 458570.11375661375,
+      "D": 8
+     },
+     {
+      "c": [
+       -41.13,
+       -71.31
+      ],
+      "nombre": "Bariloche, Río Negro",
+      "pais": "Argentina",
+      "km": 1177.7683292575402,
+      "horas": 15.70357772343387,
+      "paso": "",
+      "inv": false,
+      "diasDest": 4,
+      "nochesDest": 5,
+      "nochesPaso": 1,
+      "trasl": 434441.4,
+      "front": 0,
+      "alojT": 1740000,
+      "pNoche": 300000,
+      "fuente": "reel",
+      "com": 1440000,
+      "total": 3614441.4,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "nafta",
+        "cant": 188.88756609605562,
+        "unidad": "litro",
+        "precio": 2300,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 43444140,
+        "min": 347553.12000000005,
+        "max": 521329.68
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 300000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 150000000,
+        "min": 900000,
+        "max": 2100000
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "noches de paso",
+        "cant": 4,
+        "unidad": "noche (habitación)",
+        "precio": 60000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 24000000,
+        "min": 144000,
+        "max": 336000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 32,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 144000000,
+        "min": 1080000,
+        "max": 1800000
+       }
+      ],
+      "rango": {
+       "min": 2471553.12,
+       "prob": 3614441.4,
+       "max": 4757329.68
+      },
+      "veredicto": "tal_vez",
+      "cerca": 1,
+      "ok": true,
+      "entra": false,
+      "porDia": 903610.35,
+      "valor": 836676.2499999999,
+      "D": 8
+     }
+    ],
+    "descartados": 0,
+    "sinGeo": 0,
+    "total": 5
+   }
+  },
+  {
+   "nombre": "en avión sin presupuesto, solo Cuyo y Noroeste",
+   "plan": {
+    "salida": "Buenos Aires",
+    "desde": "2027-10-09",
+    "hasta": "2027-10-14",
+    "monto": "",
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "avion",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [
+     "Argentina|Cuyo",
+     "Argentina|Noroeste"
+    ],
+    "excl": [],
+    "nivel": 2,
+    "prm": null
+   },
+   "geo": {
+    "uspallata|mendoza|cuyo": [
+     -32.59,
+     -69.35,
+     "Argentina",
+     "loc"
+    ],
+    "bariloche|rio negro|patagonia": [
+     -41.13,
+     -71.31,
+     "Argentina",
+     "loc"
+    ],
+    "san rafael|mendoza|cuyo": [
+     -34.62,
+     -68.33,
+     "Argentina",
+     "loc"
+    ],
+    "santiago|region metropolitana|chile": [
+     -33.45,
+     -70.67,
+     "Chile",
+     "loc"
+    ],
+    "merlo|san luis|cuyo": [
+     -32.34,
+     -65.01,
+     "Argentina",
+     "loc"
+    ],
+    "cafayate|salta|noroeste": [
+     -26.07,
+     -65.98,
+     "Argentina",
+     "loc"
+    ],
+    "o|buenos aires": [
+     -34.6,
+     -58.38,
+     "Argentina"
+    ]
+   },
+   "esperado": {
+    "estado": "ok",
+    "viables": [
+     {
+      "c": [
+       -32.34,
+       -65.01
+      ],
+      "nombre": "Merlo, San Luis",
+      "pais": "Argentina",
+      "km": 830.1929413599102,
+      "horas": 3.883654902266517,
+      "paso": "",
+      "inv": false,
+      "diasDest": 5,
+      "nochesDest": 5,
+      "nochesPaso": 0,
+      "trasl": 372830.87,
+      "front": 0,
+      "alojT": 300000,
+      "pNoche": 60000,
+      "fuente": "reel",
+      "com": 540000,
+      "total": 1212830.87,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 186415.4353087928,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 37283087,
+        "min": 242340.0655,
+        "max": 503321.6745
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 60000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 30000000,
+        "min": 180000,
+        "max": 420000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "min": 405000,
+        "max": 675000
+       }
+      ],
+      "rango": {
+       "min": 827340.0655,
+       "prob": 1212830.87,
+       "max": 1598321.6745
+      },
+      "veredicto": null,
+      "cerca": 2,
+      "ok": true,
+      "entra": true,
+      "porDia": 242566.17400000003,
+      "valor": 209108.7706896552,
+      "D": 6
+     },
+     {
+      "c": [
+       -32.59,
+       -69.35
+      ],
+      "nombre": "Uspallata, Mendoza",
+      "pais": "Argentina",
+      "km": 1299.713686513534,
+      "horas": 4.666189477522557,
+      "paso": "",
+      "inv": false,
+      "diasDest": 5,
+      "nochesDest": 5,
+      "nochesPaso": 0,
+      "trasl": 447954.19,
+      "front": 0,
+      "alojT": 400000,
+      "pNoche": 80000,
+      "fuente": "reel",
+      "com": 540000,
+      "total": 1387954.19,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 223977.09492108272,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 44795419,
+        "min": 291170.2235,
+        "max": 604738.1565
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 80000,
+        "origen": "guardado",
+        "fecha": "",
+        "centavos": 40000000,
+        "min": 240000,
+        "max": 560000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "min": 405000,
+        "max": 675000
+       }
+      ],
+      "rango": {
+       "min": 936170.2235000001,
+       "prob": 1387954.19,
+       "max": 1839738.1565
+      },
+      "veredicto": null,
+      "cerca": 2,
+      "ok": true,
+      "entra": true,
+      "porDia": 277590.838,
+      "valor": 239302.44655172413,
+      "D": 6
+     },
+     {
+      "c": [
+       -34.62,
+       -68.33
+      ],
+      "nombre": "San Rafael, Mendoza",
+      "pais": "Argentina",
+      "km": 1137.790798391428,
+      "horas": 4.396317997319047,
+      "paso": "",
+      "inv": false,
+      "diasDest": 5,
+      "nochesDest": 5,
+      "nochesPaso": 0,
+      "trasl": 422046.53,
+      "front": 0,
+      "alojT": 950000,
+      "pNoche": 190000,
+      "fuente": "defecto",
+      "com": 540000,
+      "total": 1912046.53,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 211023.26387131424,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 42204653,
+        "min": 274330.24450000003,
+        "max": 569762.8155
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 190000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 95000000,
+        "min": 570000,
+        "max": 1330000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "min": 405000,
+        "max": 675000
+       }
+      ],
+      "rango": {
+       "min": 1249330.2445,
+       "prob": 1912046.53,
+       "max": 2574762.8155
+      },
+      "veredicto": null,
+      "cerca": 1,
+      "ok": true,
+      "entra": true,
+      "porDia": 382409.306,
+      "valor": 354082.6907407407,
+      "D": 6
+     },
+     {
+      "c": [
+       -26.07,
+       -65.98
+      ],
+      "nombre": "Cafayate, Salta",
+      "pais": "Argentina",
+      "km": 1494.488893852664,
+      "horas": 4.990814823087773,
+      "paso": "",
+      "inv": false,
+      "diasDest": 5,
+      "nochesDest": 5,
+      "nochesPaso": 0,
+      "trasl": 479118.22,
+      "front": 0,
+      "alojT": 950000,
+      "pNoche": 190000,
+      "fuente": "defecto",
+      "com": 540000,
+      "total": 1969118.22,
+      "filas": [
+       {
+        "grupo": "traslado",
+        "rubro": "avion",
+        "cant": 2,
+        "unidad": "persona",
+        "precio": 239559.1115082131,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 47911822,
+        "min": 311426.843,
+        "max": 646809.597
+       },
+       {
+        "grupo": "alojamiento",
+        "rubro": "alojamiento",
+        "cant": 5,
+        "unidad": "noche (todo el grupo)",
+        "precio": 190000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 95000000,
+        "min": 570000,
+        "max": 1330000
+       },
+       {
+        "grupo": "comida",
+        "rubro": "comida",
+        "cant": 12,
+        "unidad": "persona y día",
+        "precio": 45000,
+        "origen": "supuesto",
+        "fecha": "2026-11-12",
+        "centavos": 54000000,
+        "min": 405000,
+        "max": 675000
+       }
+      ],
+      "rango": {
+       "min": 1286426.8429999999,
+       "prob": 1969118.22,
+       "max": 2651809.597
+      },
+      "veredicto": null,
+      "cerca": 1,
+      "ok": true,
+      "entra": true,
+      "porDia": 393823.644,
+      "valor": 364651.5222222222,
+      "D": 6
+     }
+    ],
+    "descartados": 0,
+    "sinGeo": 0,
+    "total": 4
+   }
+  }
+ ]
+}
