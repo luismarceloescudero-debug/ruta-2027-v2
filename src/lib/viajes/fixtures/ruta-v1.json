@@ -1,0 +1,1060 @@
+{
+ "plan": {
+  "transporte": "auto",
+  "horas": 7,
+  "personas": 2,
+  "monto": 5000000,
+  "modo": "max",
+  "nivel": 0
+ },
+ "op": {
+  "moneda": "ARS",
+  "total": 1050000,
+  "entra": true,
+  "resumen": "r",
+  "itinerario": "Dia 1 Neuquén",
+  "costos": [
+   {
+    "concepto": "Alojamiento base",
+    "monto": 800000
+   },
+   {
+    "concepto": "Noche de paso en Neuquén",
+    "monto": 70000
+   },
+   {
+    "concepto": "Comidas",
+    "monto": 180000
+   }
+  ],
+  "alojamientos": [
+   {
+    "rol": "Noche de paso",
+    "localidad": "Neuquén",
+    "noches": 1,
+    "precio_noche": 70000
+   },
+   {
+    "rol": "Base",
+    "nombre": "Cabañas",
+    "localidad": "Villa Traful",
+    "noches": 3,
+    "precio_noche": 100000
+   }
+  ],
+  "ruta": {
+   "ida": [
+    {
+     "lugar": "Mendoza, Mendoza",
+     "lat": -32.8895,
+     "lng": -68.8458,
+     "tipo": "salida"
+    },
+    {
+     "lugar": "Neuquén capital, Neuquén",
+     "lat": -38.9516,
+     "lng": -68.0591,
+     "tipo": "paso",
+     "km": 750,
+     "horas": 8.5
+    },
+    {
+     "lugar": "Villa Traful, Neuquén",
+     "lat": -40.6486,
+     "lng": -71.4,
+     "tipo": "base",
+     "km": 220,
+     "horas": 3.1
+    }
+   ]
+  }
+ },
+ "osrm": "hypot(dlng*95, dlat*111)*1.2 km a 70 km/h por tramo",
+ "nominatim": "CiudadN, X (N = número de pedido a Nominatim en ese caso)",
+ "casos": [
+  {
+   "nombre": "chile-pehuenche-mamuil",
+   "osrmFalla": false,
+   "pasos": [
+    [
+     "ida",
+     "chile",
+     {
+      "sal": "Pehuenche",
+      "ent": "Mamuil Malal"
+     }
+    ]
+   ],
+   "resultado": {
+    "moneda": "ARS",
+    "total": 1084415,
+    "entra": true,
+    "resumen": "r",
+    "itinerario": "Dia 1 Neuquén",
+    "costos": [
+     {
+      "concepto": "Alojamiento base",
+      "monto": 800000
+     },
+     {
+      "concepto": "Comidas",
+      "monto": 180000
+     },
+     {
+      "concepto": "Noche de paso (ida) en Ciudad1",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noche de paso (vuelta) en Neuquén capital",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Combustible (−170 km)",
+      "monto": -25585.000000000004,
+      "ajuste": true
+     },
+     {
+      "concepto": "Cruce de frontera (seguro y trámites)",
+      "monto": 90000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noches en Villa Traful: 3 → 2 (se usan en el camino)",
+      "monto": -100000,
+      "ajuste": true
+     }
+    ],
+    "alojamientos": [
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (ida)",
+      "localidad": "Ciudad1, X",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -36.674348251076,
+      "lng": -70.5983044753228
+     },
+     {
+      "rol": "Base",
+      "nombre": "Cabañas",
+      "localidad": "Villa Traful",
+      "noches": 2,
+      "precio_noche": 100000
+     },
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (vuelta)",
+      "localidad": "Neuquén capital, Neuquén",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -38.9516,
+      "lng": -68.0591
+     }
+    ],
+    "ruta": {
+     "ida": [
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Paso Pehuenche",
+       "lat": -35.98,
+       "lng": -70.39,
+       "tipo": "frontera",
+       "km": 416,
+       "horas": 4.9
+      },
+      {
+       "lugar": "Ciudad1, X",
+       "lat": -36.674348251076,
+       "lng": -70.5983044753228,
+       "tipo": "paso",
+       "frac": 0.5,
+       "kmAcum": 504,
+       "km": 88,
+       "horas": 1
+      },
+      {
+       "lugar": "Paso Mamuil Malal",
+       "lat": -39.58,
+       "lng": -71.47,
+       "tipo": "frontera",
+       "km": 371,
+       "horas": 4.3
+      },
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "base",
+       "km": 132,
+       "horas": 1.5
+      }
+     ],
+     "vuelta": [
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Neuquén capital, Neuquén",
+       "lat": -38.9516,
+       "lng": -68.0591,
+       "tipo": "paso"
+      },
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "llegada",
+       "km": 750,
+       "horas": 8.5
+      }
+     ]
+    },
+    "rutaSel": {
+     "ida": "chile",
+     "vuelta": "principal",
+     "idaPasos": {
+      "sal": "Pehuenche",
+      "ent": "Mamuil Malal"
+     }
+    },
+    "_ia": {
+     "v": {
+      "costos": [
+       {
+        "concepto": "Alojamiento base",
+        "monto": 800000
+       },
+       {
+        "concepto": "Noche de paso en Neuquén",
+        "monto": 70000
+       },
+       {
+        "concepto": "Comidas",
+        "monto": 180000
+       }
+      ],
+      "total": 1050000,
+      "ruta": {
+       "ida": [
+        {
+         "lugar": "Mendoza, Mendoza",
+         "lat": -32.8895,
+         "lng": -68.8458,
+         "tipo": "salida"
+        },
+        {
+         "lugar": "Neuquén capital, Neuquén",
+         "lat": -38.9516,
+         "lng": -68.0591,
+         "tipo": "paso",
+         "km": 750,
+         "horas": 8.5
+        },
+        {
+         "lugar": "Villa Traful, Neuquén",
+         "lat": -40.6486,
+         "lng": -71.4,
+         "tipo": "base",
+         "km": 220,
+         "horas": 3.1
+        }
+       ]
+      },
+      "alojamientos": [
+       {
+        "rol": "Noche de paso",
+        "localidad": "Neuquén",
+        "noches": 1,
+        "precio_noche": 70000
+       },
+       {
+        "rol": "Base",
+        "nombre": "Cabañas",
+        "localidad": "Villa Traful",
+        "noches": 3,
+        "precio_noche": 100000
+       }
+      ],
+      "entra": true
+     },
+     "no": [
+      "detalle"
+     ]
+    },
+    "rutaInfo": {
+     "calc": "",
+     "real": true,
+     "noEntra": false,
+     "nochesBase": {
+      "antes": 3,
+      "ahora": 2
+     },
+     "hmax": 7,
+     "nombresAprox": false,
+     "ida": {
+      "km": 1008,
+      "horas": 11.8,
+      "noches": 1
+     },
+     "vuelta": {
+      "km": 1178,
+      "horas": 14.2,
+      "noches": 1
+     }
+    },
+    "detalle": null,
+    "rutaAplic": "{\"ida\":\"chile\",\"vuelta\":\"principal\",\"idaPasos\":{\"sal\":\"Pehuenche\",\"ent\":\"Mamuil Malal\"}}",
+    "notaRuta": "Ruta elegida: ida por Chile (cruce Pehuenche, regreso Mamuil Malal) y vuelta por la ruta principal. El resumen y el itinerario día a día los escribió la IA para su ruta original: ajustalos."
+   }
+  },
+  {
+   "nombre": "directa-ida",
+   "osrmFalla": false,
+   "pasos": [
+    [
+     "ida",
+     "directa",
+     null
+    ]
+   ],
+   "resultado": {
+    "moneda": "ARS",
+    "total": 992609,
+    "entra": true,
+    "resumen": "r",
+    "itinerario": "Dia 1 Neuquén",
+    "costos": [
+     {
+      "concepto": "Alojamiento base",
+      "monto": 800000
+     },
+     {
+      "concepto": "Comidas",
+      "monto": 180000
+     },
+     {
+      "concepto": "Noche de paso (ida) en Ciudad1",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noche de paso (vuelta) en Neuquén capital",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Combustible (−182 km)",
+      "monto": -27391.000000000004,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noches en Villa Traful: 3 → 2 (se usan en el camino)",
+      "monto": -100000,
+      "ajuste": true
+     }
+    ],
+    "alojamientos": [
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (ida)",
+      "localidad": "Ciudad1, X",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -36.76905,
+      "lng": -70.1229
+     },
+     {
+      "rol": "Base",
+      "nombre": "Cabañas",
+      "localidad": "Villa Traful",
+      "noches": 2,
+      "precio_noche": 100000
+     },
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (vuelta)",
+      "localidad": "Neuquén capital, Neuquén",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -38.9516,
+      "lng": -68.0591
+     }
+    ],
+    "ruta": {
+     "ida": [
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Ciudad1, X",
+       "lat": -36.76905,
+       "lng": -70.1229,
+       "tipo": "paso",
+       "frac": 0.5,
+       "kmAcum": 498,
+       "km": 498,
+       "horas": 5.8
+      },
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "base",
+       "km": 498,
+       "horas": 5.8
+      }
+     ],
+     "vuelta": [
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Neuquén capital, Neuquén",
+       "lat": -38.9516,
+       "lng": -68.0591,
+       "tipo": "paso"
+      },
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "llegada",
+       "km": 750,
+       "horas": 8.5
+      }
+     ]
+    },
+    "rutaSel": {
+     "ida": "directa",
+     "vuelta": "principal"
+    },
+    "_ia": {
+     "v": {
+      "costos": [
+       {
+        "concepto": "Alojamiento base",
+        "monto": 800000
+       },
+       {
+        "concepto": "Noche de paso en Neuquén",
+        "monto": 70000
+       },
+       {
+        "concepto": "Comidas",
+        "monto": 180000
+       }
+      ],
+      "total": 1050000,
+      "ruta": {
+       "ida": [
+        {
+         "lugar": "Mendoza, Mendoza",
+         "lat": -32.8895,
+         "lng": -68.8458,
+         "tipo": "salida"
+        },
+        {
+         "lugar": "Neuquén capital, Neuquén",
+         "lat": -38.9516,
+         "lng": -68.0591,
+         "tipo": "paso",
+         "km": 750,
+         "horas": 8.5
+        },
+        {
+         "lugar": "Villa Traful, Neuquén",
+         "lat": -40.6486,
+         "lng": -71.4,
+         "tipo": "base",
+         "km": 220,
+         "horas": 3.1
+        }
+       ]
+      },
+      "alojamientos": [
+       {
+        "rol": "Noche de paso",
+        "localidad": "Neuquén",
+        "noches": 1,
+        "precio_noche": 70000
+       },
+       {
+        "rol": "Base",
+        "nombre": "Cabañas",
+        "localidad": "Villa Traful",
+        "noches": 3,
+        "precio_noche": 100000
+       }
+      ],
+      "entra": true
+     },
+     "no": [
+      "detalle"
+     ]
+    },
+    "rutaInfo": {
+     "calc": "",
+     "real": true,
+     "noEntra": false,
+     "nochesBase": {
+      "antes": 3,
+      "ahora": 2
+     },
+     "hmax": 7,
+     "nombresAprox": false,
+     "ida": {
+      "km": 996,
+      "horas": 11.6,
+      "noches": 1
+     },
+     "vuelta": {
+      "km": 1178,
+      "horas": 14.2,
+      "noches": 1
+     }
+    },
+    "detalle": null,
+    "rutaAplic": "{\"ida\":\"directa\",\"vuelta\":\"principal\"}",
+    "notaRuta": "Ruta elegida: ida por la ruta directa y vuelta por la ruta principal. El resumen y el itinerario día a día los escribió la IA para su ruta original: ajustalos."
+   }
+  },
+  {
+   "nombre": "chile-ida-y-vuelta",
+   "osrmFalla": false,
+   "pasos": [
+    [
+     "ida",
+     "chile",
+     {
+      "sal": "Pino Hachado",
+      "ent": "Cardenal Samoré"
+     }
+    ],
+    [
+     "vuelta",
+     "chile",
+     {
+      "sal": "Pino Hachado",
+      "ent": "Cardenal Samoré"
+     }
+    ]
+   ],
+   "resultado": {
+    "moneda": "ARS",
+    "total": 1082308,
+    "entra": true,
+    "resumen": "r",
+    "itinerario": "Dia 1 Neuquén",
+    "costos": [
+     {
+      "concepto": "Alojamiento base",
+      "monto": 800000
+     },
+     {
+      "concepto": "Comidas",
+      "monto": 180000
+     },
+     {
+      "concepto": "Noche de paso (ida) en Ciudad1",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noche de paso (vuelta) en Ciudad1",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Combustible (−184 km)",
+      "monto": -27692.000000000004,
+      "ajuste": true
+     },
+     {
+      "concepto": "Cruce de frontera (seguro y trámites)",
+      "monto": 90000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noches en Villa Traful: 3 → 2 (se usan en el camino)",
+      "monto": -100000,
+      "ajuste": true
+     }
+    ],
+    "alojamientos": [
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (ida)",
+      "localidad": "Ciudad1, X",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -37.03270972469385,
+      "lng": -70.3135323142222
+     },
+     {
+      "rol": "Base",
+      "nombre": "Cabañas",
+      "localidad": "Villa Traful",
+      "noches": 2,
+      "precio_noche": 100000
+     },
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (vuelta)",
+      "localidad": "Ciudad1, X",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -37.03270972469385,
+      "lng": -70.3135323142222
+     }
+    ],
+    "ruta": {
+     "ida": [
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Ciudad1, X",
+       "lat": -37.03270972469385,
+       "lng": -70.3135323142222,
+       "tipo": "paso",
+       "frac": 0.5,
+       "kmAcum": 543,
+       "km": 543,
+       "horas": 6.4
+      },
+      {
+       "lugar": "Paso Pino Hachado",
+       "lat": -38.66,
+       "lng": -70.89,
+       "tipo": "frontera",
+       "km": 207,
+       "horas": 2.5
+      },
+      {
+       "lugar": "Paso Cardenal Samoré",
+       "lat": -40.71,
+       "lng": -71.94,
+       "tipo": "frontera",
+       "km": 278,
+       "horas": 3.3
+      },
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "base",
+       "km": 58,
+       "horas": 0.7
+      }
+     ],
+     "vuelta": [
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Paso Cardenal Samoré",
+       "lat": -40.71,
+       "lng": -71.94,
+       "tipo": "frontera",
+       "km": 58,
+       "horas": 0.7
+      },
+      {
+       "lugar": "Paso Pino Hachado",
+       "lat": -38.66,
+       "lng": -70.89,
+       "tipo": "frontera",
+       "km": 278,
+       "horas": 3.3
+      },
+      {
+       "lugar": "Ciudad1, X",
+       "lat": -37.03270972469385,
+       "lng": -70.3135323142222,
+       "tipo": "paso",
+       "frac": 0.5,
+       "kmAcum": 543,
+       "km": 207,
+       "horas": 2.5
+      },
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "llegada",
+       "km": 543,
+       "horas": 6.4
+      }
+     ]
+    },
+    "rutaSel": {
+     "ida": "chile",
+     "vuelta": "chile",
+     "idaPasos": {
+      "sal": "Pino Hachado",
+      "ent": "Cardenal Samoré"
+     },
+     "vueltaPasos": {
+      "sal": "Pino Hachado",
+      "ent": "Cardenal Samoré"
+     }
+    },
+    "_ia": {
+     "v": {
+      "costos": [
+       {
+        "concepto": "Alojamiento base",
+        "monto": 800000
+       },
+       {
+        "concepto": "Noche de paso en Neuquén",
+        "monto": 70000
+       },
+       {
+        "concepto": "Comidas",
+        "monto": 180000
+       }
+      ],
+      "total": 1050000,
+      "ruta": {
+       "ida": [
+        {
+         "lugar": "Mendoza, Mendoza",
+         "lat": -32.8895,
+         "lng": -68.8458,
+         "tipo": "salida"
+        },
+        {
+         "lugar": "Neuquén capital, Neuquén",
+         "lat": -38.9516,
+         "lng": -68.0591,
+         "tipo": "paso",
+         "km": 750,
+         "horas": 8.5
+        },
+        {
+         "lugar": "Villa Traful, Neuquén",
+         "lat": -40.6486,
+         "lng": -71.4,
+         "tipo": "base",
+         "km": 220,
+         "horas": 3.1
+        }
+       ]
+      },
+      "alojamientos": [
+       {
+        "rol": "Noche de paso",
+        "localidad": "Neuquén",
+        "noches": 1,
+        "precio_noche": 70000
+       },
+       {
+        "rol": "Base",
+        "nombre": "Cabañas",
+        "localidad": "Villa Traful",
+        "noches": 3,
+        "precio_noche": 100000
+       }
+      ],
+      "entra": true
+     },
+     "no": [
+      "detalle"
+     ]
+    },
+    "rutaInfo": {
+     "calc": "",
+     "real": true,
+     "noEntra": false,
+     "nochesBase": {
+      "antes": 3,
+      "ahora": 2
+     },
+     "hmax": 7,
+     "nombresAprox": false,
+     "ida": {
+      "km": 1086,
+      "horas": 12.9,
+      "noches": 1
+     },
+     "vuelta": {
+      "km": 1086,
+      "horas": 12.9,
+      "noches": 1
+     }
+    },
+    "detalle": null,
+    "rutaAplic": "{\"ida\":\"chile\",\"vuelta\":\"chile\",\"idaPasos\":{\"sal\":\"Pino Hachado\",\"ent\":\"Cardenal Samoré\"},\"vueltaPasos\":{\"sal\":\"Pino Hachado\",\"ent\":\"Cardenal Samoré\"}}",
+    "notaRuta": "Ruta elegida: ida por Chile (cruce Pino Hachado, regreso Cardenal Samoré) y vuelta por Chile (cruce Cardenal Samoré, regreso Pino Hachado). El resumen y el itinerario día a día los escribió la IA para su ruta original: ajustalos."
+   }
+  },
+  {
+   "nombre": "chile-sin-osrm",
+   "osrmFalla": true,
+   "pasos": [
+    [
+     "ida",
+     "chile",
+     {
+      "sal": "Pehuenche",
+      "ent": "Mamuil Malal"
+     }
+    ]
+   ],
+   "resultado": {
+    "moneda": "ARS",
+    "total": 1087876,
+    "entra": true,
+    "resumen": "r",
+    "itinerario": "Dia 1 Neuquén",
+    "costos": [
+     {
+      "concepto": "Alojamiento base",
+      "monto": 800000
+     },
+     {
+      "concepto": "Comidas",
+      "monto": 180000
+     },
+     {
+      "concepto": "Noche de paso (ida) en Ciudad1",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noche de paso (vuelta) en Neuquén capital",
+      "monto": 70000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Combustible (−147 km)",
+      "monto": -22123.500000000004,
+      "ajuste": true
+     },
+     {
+      "concepto": "Cruce de frontera (seguro y trámites)",
+      "monto": 90000,
+      "ajuste": true
+     },
+     {
+      "concepto": "Noches en Villa Traful: 3 → 2 (se usan en el camino)",
+      "monto": -100000,
+      "ajuste": true
+     }
+    ],
+    "alojamientos": [
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (ida)",
+      "localidad": "Ciudad1, X",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -36.674348251076,
+      "lng": -70.5983044753228
+     },
+     {
+      "rol": "Base",
+      "nombre": "Cabañas",
+      "localidad": "Villa Traful",
+      "noches": 2,
+      "precio_noche": 100000
+     },
+     {
+      "rol": "paso",
+      "nombre": "Noche de paso (vuelta)",
+      "localidad": "Neuquén capital, Neuquén",
+      "noches": 1,
+      "precio_noche": 70000,
+      "lat": -38.9516,
+      "lng": -68.0591
+     }
+    ],
+    "ruta": {
+     "ida": [
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Paso Pehuenche",
+       "lat": -35.98,
+       "lng": -70.39,
+       "tipo": "frontera",
+       "km": 425,
+       "horas": 5
+      },
+      {
+       "lugar": "Ciudad1, X",
+       "lat": -36.674348251076,
+       "lng": -70.5983044753228,
+       "tipo": "paso",
+       "frac": 0.5,
+       "kmAcum": 515,
+       "km": 91,
+       "horas": 1.1
+      },
+      {
+       "lugar": "Paso Mamuil Malal",
+       "lat": -39.58,
+       "lng": -71.47,
+       "tipo": "frontera",
+       "km": 379,
+       "horas": 4.5
+      },
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "base",
+       "km": 136,
+       "horas": 1.6
+      }
+     ],
+     "vuelta": [
+      {
+       "lugar": "Villa Traful, Neuquén",
+       "lat": -40.6486,
+       "lng": -71.4,
+       "tipo": "salida"
+      },
+      {
+       "lugar": "Neuquén capital, Neuquén",
+       "lat": -38.9516,
+       "lng": -68.0591,
+       "tipo": "paso"
+      },
+      {
+       "lugar": "Mendoza, Mendoza",
+       "lat": -32.8895,
+       "lng": -68.8458,
+       "tipo": "llegada",
+       "km": 750,
+       "horas": 8.5
+      }
+     ]
+    },
+    "rutaSel": {
+     "ida": "chile",
+     "vuelta": "principal",
+     "idaPasos": {
+      "sal": "Pehuenche",
+      "ent": "Mamuil Malal"
+     }
+    },
+    "_ia": {
+     "v": {
+      "costos": [
+       {
+        "concepto": "Alojamiento base",
+        "monto": 800000
+       },
+       {
+        "concepto": "Noche de paso en Neuquén",
+        "monto": 70000
+       },
+       {
+        "concepto": "Comidas",
+        "monto": 180000
+       }
+      ],
+      "total": 1050000,
+      "ruta": {
+       "ida": [
+        {
+         "lugar": "Mendoza, Mendoza",
+         "lat": -32.8895,
+         "lng": -68.8458,
+         "tipo": "salida"
+        },
+        {
+         "lugar": "Neuquén capital, Neuquén",
+         "lat": -38.9516,
+         "lng": -68.0591,
+         "tipo": "paso",
+         "km": 750,
+         "horas": 8.5
+        },
+        {
+         "lugar": "Villa Traful, Neuquén",
+         "lat": -40.6486,
+         "lng": -71.4,
+         "tipo": "base",
+         "km": 220,
+         "horas": 3.1
+        }
+       ]
+      },
+      "alojamientos": [
+       {
+        "rol": "Noche de paso",
+        "localidad": "Neuquén",
+        "noches": 1,
+        "precio_noche": 70000
+       },
+       {
+        "rol": "Base",
+        "nombre": "Cabañas",
+        "localidad": "Villa Traful",
+        "noches": 3,
+        "precio_noche": 100000
+       }
+      ],
+      "entra": true
+     },
+     "no": [
+      "detalle"
+     ]
+    },
+    "rutaInfo": {
+     "calc": "",
+     "real": false,
+     "noEntra": false,
+     "nochesBase": {
+      "antes": 3,
+      "ahora": 2
+     },
+     "hmax": 7,
+     "nombresAprox": false,
+     "ida": {
+      "km": 1030,
+      "horas": 12.2,
+      "noches": 1
+     },
+     "vuelta": {
+      "km": 1178,
+      "horas": 14.2,
+      "noches": 1
+     }
+    },
+    "detalle": null,
+    "rutaAplic": "{\"ida\":\"chile\",\"vuelta\":\"principal\",\"idaPasos\":{\"sal\":\"Pehuenche\",\"ent\":\"Mamuil Malal\"}}",
+    "notaRuta": "Ruta elegida: ida por Chile (cruce Pehuenche, regreso Mamuil Malal) y vuelta por la ruta principal. El resumen y el itinerario día a día los escribió la IA para su ruta original: ajustalos."
+   }
+  }
+ ]
+}
