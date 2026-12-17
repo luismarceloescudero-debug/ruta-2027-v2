@@ -1,10 +1,12 @@
 // Pantalla Planear: viewPlanear, calHTML, paisesHTML y rankHTML de ruta-2027/index.html (c960582). Spec: docs/specs/fase-6.md
 import { useEffect, useMemo, useState } from 'react';
 import { useDatos } from '@/lib/DatosContext';
-import { FINDES, nights, prmDe } from '@/lib/nucleo/nucleo.js';
-import { evaluar, type GeoMap } from '@/lib/planear/evaluar';
+import { Ranking } from '@/components/planear/Ranking';
+import { FINDES } from '@/lib/nucleo/nucleo.js';
+import { type GeoMap } from '@/lib/planear/evaluar';
+import { useUI } from '@/lib/ui';
 import {
-  cargarPlan, celdasMes, diasDeViajes, exclLabel, guardarPlan, MESES, money, paisesDatos, perTxt, PLAN_DEF,
+  cargarPlan, celdasMes, diasDeViajes, exclLabel, guardarPlan, MESES, paisesDatos, perTxt, PLAN_DEF,
   rangoTxt, shortDate, tocarDia, tocarPais, tocarSub, tocarZona, type PlanCompleto,
 } from '@/lib/planear/plan';
 
@@ -116,113 +118,14 @@ function Paises({ P, set, places, geo }: { P: PlanCompleto; set: (x: Partial<Pla
   );
 }
 
-const nf = (v: number, d = 0) => v.toLocaleString('es-AR', { maximumFractionDigits: d });
-
-// rankHTML de la v1 (sin alertas ni parámetros editables todavía: parte 6c).
-function Ranking({ P, places, geo }: { P: PlanCompleto; places: Record<string, unknown>[]; geo: GeoMap }) {
-  const E = useMemo(() => evaluar(P, places, geo, null), [P, places, geo]);
-  const usd = prmDe(P).usd;
-  const cv = (v: number) => (P.moneda === 'USD' ? money(v / usd, 'USD') : money(v, 'ARS'));
-  return (
-    <section className="card">
-      <h2>¿Qué rinde más con tu plata?</h2>
-      <p className="sub">La app suma lo que cuesta cada base de punta a punta y la divide por los días que realmente disfrutás allá.</p>
-      {E.estado === 'faltan' ? (
-        <p className="hint">Completá desde dónde salen y las fechas para comparar destinos.</p>
-      ) : E.estado === 'geo' ? (
-        <p>Para medir kilómetros necesito ubicar tus lugares y tu punto de salida en el mapa (una sola vez; después se guarda).</p>
-      ) : (
-        <>
-          {E.viables.length ? (
-            <div className="rank">
-              {E.viables.slice(0, 5).map((x, i) => {
-                const est = x.veredicto === 'tal_vez' ? ['tal', 'Tal vez'] : x.entra ? ['ok', 'Entra'] : ['no', 'Se pasa'];
-                return (
-                  <div key={x.nombre} className={'rk' + (x.entra || x.veredicto === 'tal_vez' ? '' : ' no')}>
-                    <div className="rk-h">
-                      <h3>
-                        {i + 1}. {x.nombre}
-                      </h3>
-                      <span className={'badge ' + est[0]}>{est[1]}</span>
-                    </div>
-                    <div className="meta">
-                      {x.pais}, {Math.round(x.km)} km
-                      {P.transporte === 'auto' ? `, ${nf(x.horas, 1)} h de manejo` : ''}
-                      {x.paso ? `, por el paso ${x.paso}` : ''}. {nf(x.diasDest)} de {x.D} días allá
-                      {x.nochesPaso ? `, con ${x.nochesPaso * 2} noches de paso` : ''}.
-                    </div>
-                    <table className="costs">
-                      <tbody>
-                        <tr>
-                          <td>Traslado{P.transporte === 'auto' ? ' (nafta y peajes)' : ''}</td>
-                          <td>{cv(x.trasl)}</td>
-                        </tr>
-                        {x.front ? (
-                          <tr>
-                            <td>Cruce de frontera</td>
-                            <td>{cv(x.front)}</td>
-                          </tr>
-                        ) : null}
-                        <tr>
-                          <td>
-                            Alojamiento, {x.nochesDest} {x.nochesDest === 1 ? 'noche' : 'noches'} (
-                            {x.fuente === 'reel' ? 'precio del reel' : 'valor por defecto'})
-                          </td>
-                          <td>{cv(x.alojT)}</td>
-                        </tr>
-                        <tr>
-                          <td>Comidas y salidas</td>
-                          <td>{cv(x.com)}</td>
-                        </tr>
-                        <tr className="tot">
-                          <td>
-                            Total
-                            {P.monto
-                              ? `, ${Math.round((x.total / (P.moneda === 'USD' ? usd : 1) / +P.monto) * 100)}% del presupuesto`
-                              : ''}
-                          </td>
-                          <td>{cv(x.total)}</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                    <div className="why">
-                      <span>
-                        <b>{cv(x.porDia)}</b> por día allá
-                      </span>
-                      <span>
-                        <b>{x.cerca}</b> {x.cerca === 1 ? 'lugar guardado' : 'lugares guardados'} a menos de 1 h
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          ) : (
-            <p>Con estos países y zonas no hay bases que rindan en {nights(P.desde, P.hasta)} noches.</p>
-          )}
-          {E.descartados ? (
-            <p className="hint">
-              {E.descartados} {E.descartados === 1 ? 'base quedó afuera' : 'bases quedaron afuera'}: con {nights(P.desde, P.hasta)} noches pasarías
-              casi todo el viaje en la ruta.
-            </p>
-          ) : null}
-          {E.sinGeo ? (
-            <p className="hint">
-              Faltan ubicar {E.sinGeo} {E.sinGeo === 1 ? 'lugar' : 'lugares'}.
-            </p>
-          ) : null}
-        </>
-      )}
-    </section>
-  );
-}
-
 export function Planear() {
   const { places, trips, geoDoc } = useDatos();
   const [P, setP] = useState<PlanCompleto>(() => cargarPlan(localStorage));
   useEffect(() => guardarPlan(localStorage, P), [P]);
   const set = (x: Partial<PlanCompleto>) => setP(p => ({ ...p, ...x }));
-  const geo = useMemo(() => geoGuardado(geoDoc), [geoDoc]);
+  const { ia } = useUI();
+  const [geoNuevo, setGeo] = useState<GeoMap | null>(null); // recién ubicado con la IA, hasta que llegue sincronizado
+  const geo = useMemo(() => geoNuevo || geoGuardado(geoDoc), [geoNuevo, geoDoc]);
   const viajes = useMemo(() => diasDeViajes(trips), [trips]);
   const dirty = P.monto || P.salida || P.desde || P.ops || (P.zonas || []).length;
   const E = P.excl || [];
@@ -329,7 +232,7 @@ export function Planear() {
             <Calendario P={P} set={set} viajes={viajes} />
             <p className="range-txt">{rangoTxt(P)}</p>
           </section>
-          <Ranking P={P} places={places} geo={geo} />
+          <Ranking P={P} set={set} places={places} geo={geo} setGeo={setGeo} ia={ia} />
         </div>
         <div className="plan-out">
           <div className="plan-empty">

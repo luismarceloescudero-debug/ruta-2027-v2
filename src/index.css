@@ -280,3 +280,5 @@ details.params summary{cursor:pointer;font-weight:700;min-height:44px;display:fl
 }
 .kpis b,.cmpcard b,.cmpsel b,.stats b,.costs td,.badge,.pill,.pchip span,.day,.chip b,.why b{overflow-wrap:normal;word-break:normal;hyphens:none;font-variant-numeric:tabular-nums}
 .costs tr.adj td{color:var(--ruta)}
+.sem{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.35rem;vertical-align:-1px;border:2px solid var(--ink)}
+.sem-verde{background:var(--green)}.sem-amarillo{background:var(--ruta)}.sem-rojo{background:var(--roca)}

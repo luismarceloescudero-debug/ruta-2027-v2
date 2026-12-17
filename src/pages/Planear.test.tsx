@@ -1,6 +1,6 @@
 // Pantalla Planear (spec docs/specs/fase-6.md, criterio 2): formulario, calendario y ranking. Sin Worker.
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import App from '@/App';
 import dorado from '@/lib/planear/fixtures/evaluar-v1.json';
@@ -14,7 +14,10 @@ const abrir = () =>
 const plan = () => JSON.parse(localStorage.getItem('ruta2027_plan') || '{}');
 
 beforeEach(() => localStorage.clear());
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 describe('Planear', () => {
   it('un finde largo elige las fechas, mueve el calendario y se guarda', () => {
@@ -66,4 +69,63 @@ describe('Planear', () => {
     abrir();
     expect(screen.getByText('Completá desde dónde salen y las fechas para comparar destinos.')).toBeTruthy();
   });
+
+  it('cambiar un valor de cálculo rehace la comparación y «volver a los valores de partida» lo deshace', () => {
+    const c = dorado.casos[0];
+    localStorage.setItem('ruta2027', JSON.stringify(dorado.places));
+    localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
+    localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
+    abrir();
+    const total = () => within(screen.getAllByRole('table')[0]).getAllByRole('cell').at(-1)!.textContent;
+    const antes = total();
+    const nafta = screen.getByLabelText('Nafta, ARS por litro');
+    fireEvent.change(nafta, { target: { value: '9.000' } });
+    fireEvent.blur(nafta);
+    expect(plan().prm).toEqual({ nafta: 9000 });
+    expect(total()).not.toBe(antes);
+    fireEvent.click(screen.getByRole('button', { name: 'Volver a los valores de partida' }));
+    expect(plan().prm).toBeNull();
+    expect(total()).toBe(antes);
+  });
+
+  it('un paso a Chile en julio muestra el aviso alto del paso', () => {
+    const c = dorado.casos[1];
+    localStorage.setItem('ruta2027', JSON.stringify(dorado.places));
+    localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
+    localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
+    abrir();
+    const santiago = screen.getByRole('heading', { level: 3, name: /Santiago/ }).closest('.rk') as HTMLElement;
+    expect(within(santiago).getByText(/por el paso Cristo Redentor/)).toBeTruthy();
+    expect(santiago.querySelector('.al.alto')).toBeTruthy();
+    expect(within(santiago).getByText(/Cruce de frontera/)).toBeTruthy();
+  });
+
+  it('sin ubicaciones pide ubicar; con la IA (simulada) ubica y aparece el ranking', async () => {
+    localStorage.setItem('ruta2027_clave', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    localStorage.setItem('ruta2027_plan', JSON.stringify({ salida: 'Mendoza', desde: '2027-04-02', hasta: '2027-04-04' }));
+    const lugar = { id: 'a1', kind: 'place', tipo: 'alojamiento', nombre: 'Cabaña', localidad: 'Uspallata', provincia: 'Mendoza', region: 'Cuyo' };
+    const pedidos: string[] = [];
+    vi.stubGlobal('fetch', async (ruta: RequestInfo | URL, init: RequestInit = {}) => {
+      const r = String(ruta);
+      pedidos.push((init.method || 'GET') + ' ' + r);
+      const json = (x: unknown) => new Response(JSON.stringify(x), { status: 200 });
+      if (r === '/api/estado') return json({ ia: true });
+      if (r === '/api/datos') return json({ docs: [lugar] });
+      if (r === '/api/ia') {
+        const prompt = JSON.parse(String(init.body)).prompt as string;
+        const lineas = prompt.split('\n').filter(l => /^\d+\|/.test(l));
+        return json({ result: { r: lineas.map(l => {
+          const [k, loc] = l.split('|');
+          return loc === 'Mendoza' ? { k, lat: -32.89, lng: -68.83, pais: 'Argentina' } : { k, lat: -32.59, lng: -69.35, pais: 'Argentina' };
+        }) } });
+      }
+      return json({ ok: true });
+    });
+    abrir();
+    const boton = await screen.findByRole('button', { name: 'Ubicar mis lugares' });
+    fireEvent.click(boton);
+    expect(await screen.findByRole('heading', { level: 3, name: '1. Uspallata, Mendoza' })).toBeTruthy();
+    expect(pedidos.some(x => x.startsWith('PUT /api/datos/geo_cache'))).toBe(true);
+  });
 });
+
