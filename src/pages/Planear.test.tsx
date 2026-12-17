@@ -166,3 +166,37 @@ describe('Planear', () => {
     expect(pedidos.some(x => x.startsWith('PUT /api/datos/geo_cache'))).toBe(true);
   });
 });
+
+describe('Para tus fechas', () => {
+  const rec = () => import('@/lib/planear/fixtures/recomendar-v1.json').then(m => m.default);
+  it('no aparece hasta que hay presupuestos armados', async () => {
+    const R = await rec();
+    const c = R.casos[0];
+    localStorage.setItem('ruta2027', JSON.stringify(R.places));
+    localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
+    localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
+    abrir();
+    expect(screen.queryByRole('heading', { name: 'Para tus fechas' })).toBeNull();
+  });
+
+  it('con presupuestos muestra los 3 destinos de la v1, su cálculo y guarda un peaje', async () => {
+    const R = await rec();
+    const c = R.casos[0];
+    localStorage.setItem('ruta2027', JSON.stringify(R.places));
+    localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
+    localStorage.setItem('ruta2027_plan', JSON.stringify({ ...c.plan, ops: [{}, null, null] }));
+    abrir();
+    const sec = screen.getByRole('heading', { name: 'Para tus fechas' }).closest('section') as HTMLElement;
+    const nombres = within(sec).getAllByRole('heading', { level: 3 }).map(h => h.textContent);
+    expect(nombres).toEqual(c.esperado.destinos.map(d => d.nombre));
+    expect(within(sec).getAllByText(/Confianza .*: cómo se calculó/).length).toBe(3);
+    expect(within(sec).getByText('Para ver precios publicados recientes creá tu código en Cuentas; mientras tanto se usan los que guardaste.')).toBeTruthy();
+    const k = c.esperado.destinos[0].peajeKey;
+    const campo = sec.querySelector(`[data-peaje="${k}"]`) as HTMLInputElement;
+    fireEvent.change(campo, { target: { value: '6.500' } });
+    fireEvent.click(sec.querySelector(`[data-peaje-ok="${k}"]`) as HTMLElement);
+    expect(plan().peajes[k]).toMatchObject({ valor: 6500 });
+    fireEvent.click(within(sec).getAllByRole('button', { name: 'Armar presupuestos con este destino' })[0]);
+    expect(plan().foco).toBe(c.esperado.destinos[0].nombre.split(',')[0]);
+  });
+});
