@@ -111,3 +111,66 @@ label{display:block;font-size:0.875rem;color:var(--muted);margin:10px 0 4px}
 .pill{background:var(--violet-soft);border-color:transparent;font-weight:800}
 .card,.card p,.card li,.hint,.card h2,.card h3{overflow-wrap:anywhere;min-width:0}
 .idlargo{display:block;margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--paper);color:var(--ink);font:0.8125rem/1.4 ui-monospace,Consolas,monospace;word-break:break-all;user-select:all}
+
+/* Fase 5: Lugares, Tips y hojas. Copiado tal cual de ruta-2027/index.html (<style>); no inventar diseño. */
+.toolbar{display:grid;gap:8px;margin-bottom:16px}
+.toolbar input,.toolbar select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rowbox{border-bottom:1px solid var(--line)}
+.rowbox .row{border-bottom:0}
+.rowreel{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 0 17px;font-size:0.875rem;font-weight:700;color:var(--lake)}
+.check{color:var(--roca);font-size:0.8125rem;margin-top:3px}
+.pill.reservado{background:var(--ruta);border-color:var(--ruta);color:#26323A}
+.pill.visitado{background:var(--lake);border-color:var(--lake);color:var(--on-lake)}
+.fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--lake);color:var(--on-lake);border:0;border-radius:999px;padding:14px 20px;font-weight:700;font-size:1rem;box-shadow:var(--shadow);cursor:pointer}
+@media (min-width:768px){
+  .fab{bottom:24px;right:24px}
+  #view[data-tab="viajes"] .empty{grid-column:1/-1}
+}
+@media (min-width:1200px){
+  #view[data-tab="lugares"]>section>.region{grid-column:1/-1}
+  #view[data-tab="tips"]>.toolbar,#view[data-tab="tips"]>.region,#view[data-tab="tips"]>.empty{grid-column:1/-1}
+}
+.check a{color:var(--lake);font-weight:700}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,100vw - 24px);max-height:88vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(15,25,31,.55)}
+.sheet{padding:18px 18px 20px;overflow:auto;max-height:88vh}
+.sheet h2{margin:0 0 12px;font-size:1.375rem;font-stretch:112%}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;background:none;border:0;padding:9px 4px;min-height:44px;font-size:0.875rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+textarea.field{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two>div{min-width:0}
+.cand{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line);padding:10px 0}
+.cand input{margin-top:5px;width:20px;height:20px;flex:none}
+.picker{max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:2px 10px}
+@media (min-width:640px){
+  .toolbar{grid-template-columns:1.3fr 2fr}
+}
+.money input{font-family:Archivo,sans-serif;font-stretch:110%;font-size:1.5rem;font-weight:750}
+.pgrid label{margin:6px 0 2px;font-size:0.8125rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:6px}
+.gal img{width:100%;aspect-ratio:9/12;object-fit:cover;border-radius:10px;display:block;background:var(--card2)}
+.dest label{display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--ink);font-size:0.9062rem;min-height:44px;padding:8px 10px;border-radius:10px;background:var(--card2)}
+.dest label input{width:20px;height:20px;flex:none;margin-top:2px}
+.dest label span small{display:block;color:var(--muted);font-size:0.8125rem}
+.gform .askrow{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.gform .field{min-width:0;width:100%}
+.ask{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--lake);border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.ask label{margin:0 0 6px;color:var(--ink);font-weight:700}
+.askrow{display:flex;gap:8px}
+.askrow input{flex:1;min-width:0}
+.answer{margin:10px 0 2px;white-space:pre-wrap}
+.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.money input{color:var(--ink)}
+.seg{background:var(--card2);border:0;padding:3px;border-radius:12px;gap:3px}
+.seg button{border-radius:9px}
+.seg button[aria-pressed="true"]{background:var(--violet);color:var(--on-lake)}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:0.75rem;font-weight:700;line-height:1.6;margin-right:2px;background:var(--card2);color:var(--ink)}
+.tag.t-alojamiento{background:var(--lake-soft);color:var(--ink)}
+.tag.t-naturaleza{background:var(--green-soft);color:var(--ink)}
+.tag.t-experiencia{background:var(--violet-soft);color:var(--ink)}
+.tag.t-gastronomia{background:color-mix(in srgb,var(--gas) 22%,var(--card));color:var(--ink)}
+.ask{border:0;border-left:6px solid var(--lake);box-shadow:var(--shadow);border-radius:16px}
+dialog{border-radius:20px}
