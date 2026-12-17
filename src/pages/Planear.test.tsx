@@ -27,12 +27,16 @@ describe('Planear', () => {
     expect(screen.getByText('vie 2/4 al dom 4/4: 2 noches')).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'abril 2027' })).toBeTruthy();
     expect(plan()).toMatchObject({ desde: '2027-04-02', hasta: '2027-04-04', mes: 3 });
-    expect(screen.getByRole('button', { name: '2 de abril, Malvinas' }).className).toBe('day fer edge');
+    expect(screen.getByRole('button', { name: '2 de abril, Malvinas' }).className).toBe(
+      'day fer edge'
+    );
   });
 
   it('dos toques en el calendario arman el rango; meses con sus límites', () => {
     abrir();
-    expect((screen.getByRole('button', { name: 'Mes anterior' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(
+      (screen.getByRole('button', { name: 'Mes anterior' }) as HTMLButtonElement).disabled
+    ).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: '10 de enero' }));
     expect(screen.getByText('Desde dom 10/1. Tocá el día de vuelta.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: '13 de enero' }));
@@ -42,7 +46,10 @@ describe('Planear', () => {
   });
 
   it('presupuesto: solo números, por persona y por noche; Limpiar todo conserva las zonas descartadas', () => {
-    localStorage.setItem('ruta2027_plan', JSON.stringify({ desde: '2027-04-02', hasta: '2027-04-04', excl: ['p:Salta'] }));
+    localStorage.setItem(
+      'ruta2027_plan',
+      JSON.stringify({ desde: '2027-04-02', hasta: '2027-04-04', excl: ['p:Salta'] })
+    );
     abrir();
     fireEvent.change(screen.getByLabelText('Presupuesto'), { target: { value: '800.000$' } });
     expect(plan().monto).toBe('800000');
@@ -58,16 +65,25 @@ describe('Planear', () => {
     localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
     localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
     abrir();
-    const titulos = screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent).filter(t => /^\d\./.test(t || ''));
+    const titulos = screen
+      .getAllByRole('heading', { level: 3 })
+      .map(h => h.textContent)
+      .filter(t => /^\d\./.test(t || ''));
     expect(titulos).toEqual(c.esperado.viables.map((v, i) => `${i + 1}. ${v.nombre}`));
     const primera = screen.getAllByRole('table')[0];
-    expect(within(primera).getByText(`ARS ${Math.round(c.esperado.viables[0].total).toLocaleString('es-AR')}`)).toBeTruthy();
+    expect(
+      within(primera).getByText(
+        `ARS ${Math.round(c.esperado.viables[0].total).toLocaleString('es-AR')}`
+      )
+    ).toBeTruthy();
     expect(screen.getAllByText('Entra').length).toBeGreaterThan(0);
   });
 
   it('sin salida ni fechas pide completarlas', () => {
     abrir();
-    expect(screen.getByText('Completá desde dónde salen y las fechas para comparar destinos.')).toBeTruthy();
+    expect(
+      screen.getByText('Completá desde dónde salen y las fechas para comparar destinos.')
+    ).toBeTruthy();
   });
 
   it('cambiar un valor de cálculo rehace la comparación y «volver a los valores de partida» lo deshace', () => {
@@ -76,7 +92,8 @@ describe('Planear', () => {
     localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
     localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
     abrir();
-    const total = () => within(screen.getAllByRole('table')[0]).getAllByRole('cell').at(-1)!.textContent;
+    const total = () =>
+      within(screen.getAllByRole('table')[0]).getAllByRole('cell').slice(-1)[0].textContent;
     const antes = total();
     const nafta = screen.getByLabelText('Nafta, ARS por litro');
     fireEvent.change(nafta, { target: { value: '9.000' } });
@@ -94,7 +111,9 @@ describe('Planear', () => {
     localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
     localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
     abrir();
-    const santiago = screen.getByRole('heading', { level: 3, name: /Santiago/ }).closest('.rk') as HTMLElement;
+    const santiago = screen
+      .getByRole('heading', { level: 3, name: /Santiago/ })
+      .closest('.rk') as HTMLElement;
     expect(within(santiago).getByText(/por el paso Cristo Redentor/)).toBeTruthy();
     expect(santiago.querySelector('.al.alto')).toBeTruthy();
     expect(within(santiago).getByText(/Cruce de frontera/)).toBeTruthy();
@@ -102,8 +121,19 @@ describe('Planear', () => {
 
   it('sin ubicaciones pide ubicar; con la IA (simulada) ubica y aparece el ranking', async () => {
     localStorage.setItem('ruta2027_clave', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
-    localStorage.setItem('ruta2027_plan', JSON.stringify({ salida: 'Mendoza', desde: '2027-04-02', hasta: '2027-04-04' }));
-    const lugar = { id: 'a1', kind: 'place', tipo: 'alojamiento', nombre: 'Cabaña', localidad: 'Uspallata', provincia: 'Mendoza', region: 'Cuyo' };
+    localStorage.setItem(
+      'ruta2027_plan',
+      JSON.stringify({ salida: 'Mendoza', desde: '2027-04-02', hasta: '2027-04-04' })
+    );
+    const lugar = {
+      id: 'a1',
+      kind: 'place',
+      tipo: 'alojamiento',
+      nombre: 'Cabaña',
+      localidad: 'Uspallata',
+      provincia: 'Mendoza',
+      region: 'Cuyo',
+    };
     const pedidos: string[] = [];
     vi.stubGlobal('fetch', async (ruta: RequestInfo | URL, init: RequestInit = {}) => {
       const r = String(ruta);
@@ -114,18 +144,25 @@ describe('Planear', () => {
       if (r === '/api/ia') {
         const prompt = JSON.parse(String(init.body)).prompt as string;
         const lineas = prompt.split('\n').filter(l => /^\d+\|/.test(l));
-        return json({ result: { r: lineas.map(l => {
-          const [k, loc] = l.split('|');
-          return loc === 'Mendoza' ? { k, lat: -32.89, lng: -68.83, pais: 'Argentina' } : { k, lat: -32.59, lng: -69.35, pais: 'Argentina' };
-        }) } });
+        return json({
+          result: {
+            r: lineas.map(l => {
+              const [k, loc] = l.split('|');
+              return loc === 'Mendoza'
+                ? { k, lat: -32.89, lng: -68.83, pais: 'Argentina' }
+                : { k, lat: -32.59, lng: -69.35, pais: 'Argentina' };
+            }),
+          },
+        });
       }
       return json({ ok: true });
     });
     abrir();
     const boton = await screen.findByRole('button', { name: 'Ubicar mis lugares' });
     fireEvent.click(boton);
-    expect(await screen.findByRole('heading', { level: 3, name: '1. Uspallata, Mendoza' })).toBeTruthy();
+    expect(
+      await screen.findByRole('heading', { level: 3, name: '1. Uspallata, Mendoza' })
+    ).toBeTruthy();
     expect(pedidos.some(x => x.startsWith('PUT /api/datos/geo_cache'))).toBe(true);
   });
 });
-
