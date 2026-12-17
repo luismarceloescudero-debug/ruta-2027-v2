@@ -4,11 +4,20 @@ import { icsEsc, icsFold, viajeIcs } from './ics';
 
 describe('ics', () => {
   it('viajeIcs arma un VEVENT de dia completo', () => {
-    const t = { id: 't1', nombre: 'Escapada a Bariloche', desde: '2027-02-12', hasta: '2027-02-15',
-      total: '$ 120.000', salida: 'CABA',
+    const t = {
+      id: 't1',
+      nombre: 'Escapada a Bariloche',
+      desde: '2027-02-12',
+      hasta: '2027-02-15',
+      total: '$ 120.000',
+      salida: 'CABA',
       alojamientos: [{ rol: 'base', nombre: 'Cabaña', localidad: 'Bariloche', noches: 3 }],
-      checklist: [{ ok: true, t: 'Reservar cabaña' }, { ok: false, t: 'Comprar viandas' }],
-      itinerario: 'Día 1: salida.\nDía 2: lago.' };
+      checklist: [
+        { ok: true, t: 'Reservar cabaña' },
+        { ok: false, t: 'Comprar viandas' },
+      ],
+      itinerario: 'Día 1: salida.\nDía 2: lago.',
+    };
     const ics = viajeIcs(t) as string;
     expect(ics).toMatch(/^BEGIN:VCALENDAR\r\n/);
     expect(ics).toMatch(/VERSION:2\.0/);
@@ -28,8 +37,12 @@ describe('ics', () => {
   });
 
   it('viajeIcs escapa resumen y ubicacion y usa la ubicacion de la base', () => {
-    const ics = viajeIcs({ id: 'x', nombre: 'Cabaña, Río; Grande', desde: '2027-03-01',
-      alojamientos: [{ rol: 'base', localidad: 'S.F. del Valle' }] }) as string;
+    const ics = viajeIcs({
+      id: 'x',
+      nombre: 'Cabaña, Río; Grande',
+      desde: '2027-03-01',
+      alojamientos: [{ rol: 'base', localidad: 'S.F. del Valle' }],
+    }) as string;
     expect(ics).toMatch(/SUMMARY:Cabaña\\, Río\\; Grande/);
     expect(ics).toMatch(/LOCATION:S\.F\. del Valle/);
   });

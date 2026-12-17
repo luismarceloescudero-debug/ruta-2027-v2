@@ -125,7 +125,9 @@ label{display:block;font-size:0.875rem;color:var(--muted);margin:10px 0 4px}
 .fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--lake);color:var(--on-lake);border:0;border-radius:999px;padding:14px 20px;font-weight:700;font-size:1rem;box-shadow:var(--shadow);cursor:pointer}
 @media (min-width:768px){
   .fab{bottom:24px;right:24px}
+  #view[data-tab="viajes"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
   #view[data-tab="viajes"] .empty{grid-column:1/-1}
+  #view[data-tab="viajes"]>h1,#view[data-tab="viajes"]>.notice{grid-column:1/-1} /* v2: el título y el aviso de cada pantalla ocupan toda la fila */
 }
 @media (min-width:1200px){
   #view[data-tab="lugares"]>section>.region{grid-column:1/-1}
