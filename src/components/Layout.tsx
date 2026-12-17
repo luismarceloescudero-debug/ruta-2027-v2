@@ -1,4 +1,12 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Agregar } from './Agregar';
+import { Ficha } from './Ficha';
+import { EditarLugar } from './FormLugar';
+import { Hoja } from './Hoja';
+import { useDatos } from '@/lib/DatosContext';
+import { iaDisponible } from '@/lib/ia';
+import { SIN_FILTROS, type HojaAbierta, type UI } from '@/lib/ui';
 
 // Mismas secciones, orden e íconos que la barra de la v1 (ruta-2027/index.html, <nav class="tabs">).
 const SECCIONES = [
@@ -34,11 +42,41 @@ const SECCIONES = [
 ];
 
 export function Layout() {
+  const { pathname } = useLocation();
+  const { places } = useDatos();
+  const [q, setQ] = useState('');
+  const [f, setF] = useState(SIN_FILTROS);
+  const [hoja, abrir] = useState<HojaAbierta>(null);
+  const [ia, setIa] = useState(false);
+  useEffect(() => {
+    iaDisponible().then(setIa);
+  }, []);
+  const ui = useMemo<UI>(() => ({ q, setQ, f, setF, abrir, ia }), [q, f, ia]);
+  const cerrar = () => abrir(null);
+  // La ficha muestra el lugar como está ahora (si se editó o borró en otro dispositivo).
+  const lugar = hoja && hoja.tipo !== 'agregar' ? places.find(p => p.id === hoja.lugar.id) || hoja.lugar : null;
+  const conFab = pathname === '/lugares' || pathname === '/tips';
   return (
     <>
-      <main id="view">
-        <Outlet />
+      <main id="view" data-tab={pathname.slice(1)}>
+        <Outlet context={ui} />
       </main>
+      {conFab ? (
+        <button className="fab" id="fab" onClick={() => abrir({ tipo: 'agregar' })}>
+          Agregar
+        </button>
+      ) : null}
+      {hoja ? (
+        <Hoja onCerrar={cerrar}>
+          {hoja.tipo === 'agregar' ? (
+            <Agregar ia={ia} onCerrar={cerrar} />
+          ) : hoja.tipo === 'ficha' && lugar ? (
+            <Ficha key={'f' + lugar.id} p={lugar} onCerrar={cerrar} onEditar={() => abrir({ tipo: 'editar', lugar })} />
+          ) : lugar ? (
+            <EditarLugar key={'e' + lugar.id} p={lugar} onCerrar={cerrar} />
+          ) : null}
+        </Hoja>
+      ) : null}
       <nav className="tabs" aria-label="Secciones">
         {SECCIONES.map(s => (
           <NavLink key={s.ruta} to={s.ruta}>

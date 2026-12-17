@@ -26,6 +26,10 @@ function limite(ruta: string) {
   return typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined;
 }
 
+// Detalle del último 429 de tope diario (cuál tope, cuántos por día, cuándo se renueva), como ULT_TOPE de la v1.
+let ultTope: { tope: string; limite?: number; renueva?: string } | null = null;
+export const topeDiario = () => ultTope;
+
 export async function apiFetch<T = unknown>(
   m: string,
   ruta: string,
@@ -54,6 +58,9 @@ export async function apiFetch<T = unknown>(
   } catch {
     /* un 200 que no es JSON (portal cautivo) cuenta como error de red */
   }
+  const jt = j as { code?: string; tope?: string; limite?: number; renueva?: string } | null;
+  // un 429 sin detalle (login) no hereda el de otro tope
+  if (jt && jt.code === 'tope_diario') ultTope = jt.tope ? { tope: jt.tope, limite: jt.limite, renueva: jt.renueva } : null;
   if (!r.ok || j === null) throw { code: (j && j.code) || 'network' } satisfies ErrorApi;
   return j;
 }
