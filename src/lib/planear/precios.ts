@@ -30,7 +30,7 @@ export function recCargar(st: Storage): RecEstado {
     const g = obj(JSON.parse(st.getItem(REC_K) || 'null'));
     if (g) {
       E.vivos = obj(g.vivos) || {};
-      E.uso = obj(g.uso) || E.uso;
+      E.uso = (obj(g.uso) as RecEstado['uso'] | null) || E.uso;
       E.intentos = obj(g.intentos) || {};
     }
   } catch {
@@ -94,7 +94,8 @@ export function recIAValida(a0: unknown, items: Item[], pais: string, r: unknown
 }
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-export function recEtiqueta(p: { tipo?: unknown; ts?: unknown; dom?: unknown } | null, ahora: number) {
+export function recEtiqueta(p0: object | null, ahora: number) {
+  const p = p0 as { tipo?: unknown; ts?: unknown; dom?: unknown } | null;
   if (!p) return 'sin precio cargado';
   const t = +(p.ts as number) || 0;
   const d = new Date(t);

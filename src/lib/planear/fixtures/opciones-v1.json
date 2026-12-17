@@ -1,0 +1,928 @@
+{
+ "fuente": "ruta-2027/index.html (corrido con tests/js/cargar.js)",
+ "places": [
+  {
+   "id": "a1",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Cabaña Uspallata",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "precio": "$80.000 la noche"
+  },
+  {
+   "id": "a2",
+   "kind": "place",
+   "tipo": "naturaleza",
+   "nombre": "Cerro de los Siete Colores",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a3",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Hotel Bariloche",
+   "localidad": "Bariloche",
+   "provincia": "Río Negro",
+   "region": "Patagonia",
+   "precio": "$150.000"
+  },
+  {
+   "id": "a4",
+   "kind": "place",
+   "tipo": "experiencia",
+   "nombre": "Bodega",
+   "localidad": "San Rafael",
+   "provincia": "Mendoza",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a5",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Hostel Santiago",
+   "localidad": "Santiago",
+   "provincia": "Región Metropolitana",
+   "region": "Chile",
+   "precio": "USD 60 por noche"
+  },
+  {
+   "id": "a6",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Cabaña Merlo",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo",
+   "precio": "$30.000 por persona"
+  },
+  {
+   "id": "a7",
+   "kind": "place",
+   "tipo": "gastronomia",
+   "nombre": "Parrilla",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo"
+  },
+  {
+   "id": "a8",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Posada Cafayate",
+   "localidad": "Cafayate",
+   "provincia": "Salta",
+   "region": "Noroeste"
+  },
+  {
+   "id": "t1",
+   "kind": "place",
+   "tipo": "tip",
+   "nombre": "Truco",
+   "localidad": "",
+   "provincia": "",
+   "region": ""
+  },
+  {
+   "id": "r1",
+   "kind": "place",
+   "tipo": "alojamiento",
+   "nombre": "Reservado",
+   "localidad": "Uspallata",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "estado": "reservado"
+  },
+  {
+   "id": "v1",
+   "kind": "place",
+   "tipo": "naturaleza",
+   "nombre": "Visitado",
+   "localidad": "Merlo",
+   "provincia": "San Luis",
+   "region": "Cuyo",
+   "estado": "visitado"
+  },
+  {
+   "id": "x1",
+   "kind": "place",
+   "tipo": "experiencia",
+   "nombre": "Rafting",
+   "localidad": "San Rafael",
+   "provincia": "Mendoza",
+   "region": "Cuyo",
+   "precio": "$25.000 por persona",
+   "precioFecha": "2026-11-20"
+  }
+ ],
+ "geo": {
+  "uspallata|mendoza|cuyo": [
+   -32.59,
+   -69.35,
+   "Argentina",
+   "loc"
+  ],
+  "bariloche|rio negro|patagonia": [
+   -41.13,
+   -71.31,
+   "Argentina",
+   "loc"
+  ],
+  "san rafael|mendoza|cuyo": [
+   -34.62,
+   -68.33,
+   "Argentina",
+   "loc"
+  ],
+  "santiago|region metropolitana|chile": [
+   -33.45,
+   -70.67,
+   "Chile",
+   "loc"
+  ],
+  "merlo|san luis|cuyo": [
+   -32.34,
+   -65.01,
+   "Argentina",
+   "loc"
+  ],
+  "cafayate|salta|noroeste": [
+   -26.07,
+   -65.98,
+   "Argentina",
+   "loc"
+  ],
+  "o|mendoza": [
+   -32.89,
+   -68.83,
+   "Argentina"
+  ]
+ },
+ "casos": [
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 1500000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "prompts": [
+    "Planificá UNA escapada \"Económico\" (lo más barato posible, combinando la MAYOR cantidad de lugares guardados que se puedan recorrer en esas fechas (cabañas, hostels o camping, cocinar algunas comidas, actividades gratis)) para una persona de Argentina, usando lugares que guardó en Instagram. 2 personas, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (la base tiene que quedar en esos países y zonas). Presupuesto total: TOPE MÁXIMO ARS 1500000: el total tiene que ser menor o igual; si no entra, achicá alojamiento, actividades o elegí un destino más cercano. Priorizá destinos cercanos al punto de salida.\nRANK\n\nTransporte: auto, máximo 7 horas de manejo por día.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na3|Hotel Bariloche|Bariloche|Río Negro|Patagonia|Alojamiento|$150.000\na4|Bodega|San Rafael|Mendoza|Cuyo|Experiencia|\na6|Cabaña Merlo|Merlo|San Luis|Cuyo|Alojamiento|$30.000 por persona\na7|Parrilla|Merlo|San Luis|Cuyo|Comida|\na8|Posada Cafayate|Cafayate|Salta|Noroeste|Alojamiento|\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nv1|Visitado|Merlo|San Luis|Cuyo|Naturaleza|\nx1|Rafting|San Rafael|Mendoza|Cuyo|Experiencia|$25.000 por persona\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en ARS para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"ARS\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}",
+    "Planificá UNA escapada \"Equilibrado\" (buena relación entre precio y comodidad) para una persona de Argentina, usando lugares que guardó en Instagram. 2 personas, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (la base tiene que quedar en esos países y zonas). Presupuesto total: TOPE MÁXIMO ARS 1500000: el total tiene que ser menor o igual; si no entra, achicá alojamiento, actividades o elegí un destino más cercano. Priorizá destinos a distancia media.\nRANK\n\nTransporte: auto, máximo 7 horas de manejo por día.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na3|Hotel Bariloche|Bariloche|Río Negro|Patagonia|Alojamiento|$150.000\na4|Bodega|San Rafael|Mendoza|Cuyo|Experiencia|\na6|Cabaña Merlo|Merlo|San Luis|Cuyo|Alojamiento|$30.000 por persona\na7|Parrilla|Merlo|San Luis|Cuyo|Comida|\na8|Posada Cafayate|Cafayate|Salta|Noroeste|Alojamiento|\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nv1|Visitado|Merlo|San Luis|Cuyo|Naturaleza|\nx1|Rafting|San Rafael|Mendoza|Cuyo|Experiencia|$25.000 por persona\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en ARS para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"ARS\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}",
+    "Planificá UNA escapada \"Confort\" (mejor alojamiento y experiencias, sin pasarte del presupuesto) para una persona de Argentina, usando lugares que guardó en Instagram. 2 personas, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (la base tiene que quedar en esos países y zonas). Presupuesto total: TOPE MÁXIMO ARS 1500000: el total tiene que ser menor o igual; si no entra, achicá alojamiento, actividades o elegí un destino más cercano. Priorizá el destino más atractivo que entre en el presupuesto.\nRANK\n\nTransporte: auto, máximo 7 horas de manejo por día.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na3|Hotel Bariloche|Bariloche|Río Negro|Patagonia|Alojamiento|$150.000\na4|Bodega|San Rafael|Mendoza|Cuyo|Experiencia|\na6|Cabaña Merlo|Merlo|San Luis|Cuyo|Alojamiento|$30.000 por persona\na7|Parrilla|Merlo|San Luis|Cuyo|Comida|\na8|Posada Cafayate|Cafayate|Salta|Noroeste|Alojamiento|\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nv1|Visitado|Merlo|San Luis|Cuyo|Naturaleza|\nx1|Rafting|San Rafael|Mendoza|Cuyo|Experiencia|$25.000 por persona\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en ARS para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"ARS\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}"
+   ],
+   "baseList": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a6",
+    "a7",
+    "a8",
+    "r1",
+    "v1",
+    "x1"
+   ],
+   "destTexto": "Argentina"
+  },
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 1500000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [
+     "l:San Rafael",
+     "p:Neuquén"
+    ],
+    "nivel": 0,
+    "prm": null,
+    "foco": "Merlo",
+    "avoid": [
+     [
+      "Potrerillos, Mendoza"
+     ],
+     [],
+     []
+    ],
+    "ops": [
+     null,
+     {
+      "titulo": "Escapada a Uspallata, Mendoza",
+      "destino": "Uspallata, Mendoza",
+      "fechas": "abril",
+      "resumen": "Dos frases.",
+      "lugares": [
+       "nope",
+       "a1",
+       "a2"
+      ],
+      "costos": [
+       {
+        "concepto": "Nafta",
+        "monto": 100000.4
+       },
+       {
+        "concepto": "Alojamiento",
+        "monto": 300000
+       }
+      ],
+      "total": 400007,
+      "moneda": "ARS",
+      "entra": true,
+      "alojamientos": [
+       {
+        "rol": "Base",
+        "nombre": "Cabaña",
+        "localidad": "Uspallata, Mendoza",
+        "noches": 2,
+        "id": "",
+        "precio_noche": 50000
+       }
+      ],
+      "ruta": {
+       "ida": [
+        {
+         "lugar": "Mendoza",
+         "lat": -32.9,
+         "lng": -68.8,
+         "tipo": "salida"
+        },
+        {
+         "lugar": "malo",
+         "lat": 0,
+         "lng": 0
+        }
+       ],
+       "vuelta": "x"
+      },
+      "itinerario": "Día 1.",
+      "reservas": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e",
+       "f",
+       "g"
+      ],
+      "ahorro": "Cocinar."
+     },
+     null
+    ]
+   },
+   "prompts": [
+    "Planificá UNA escapada \"Económico\" (lo más barato posible, combinando la MAYOR cantidad de lugares guardados que se puedan recorrer en esas fechas (cabañas, hostels o camping, cocinar algunas comidas, actividades gratis)) para una persona de Argentina, usando lugares que guardó en Instagram. 2 personas, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (la base tiene que quedar en esos países y zonas). BASE OBLIGATORIA: Merlo. Presupuesto total: TOPE MÁXIMO ARS 1500000: el total tiene que ser menor o igual; si no entra, achicá alojamiento, actividades o elegí un destino más cercano. Priorizá destinos cercanos al punto de salida.\nNo repitas estos destinos ya vistos para este nivel: Potrerillos, Mendoza.\nNo pongas la base ni el destino en: la localidad San Rafael, la provincia Neuquén. El resto de esa región o país sigue disponible.\nRANK\n\nTransporte: auto, máximo 7 horas de manejo por día.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na3|Hotel Bariloche|Bariloche|Río Negro|Patagonia|Alojamiento|$150.000\na6|Cabaña Merlo|Merlo|San Luis|Cuyo|Alojamiento|$30.000 por persona\na7|Parrilla|Merlo|San Luis|Cuyo|Comida|\na8|Posada Cafayate|Cafayate|Salta|Noroeste|Alojamiento|\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nv1|Visitado|Merlo|San Luis|Cuyo|Naturaleza|\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en ARS para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"ARS\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}",
+    "Planificá UNA escapada \"Equilibrado\" (buena relación entre precio y comodidad) para una persona de Argentina, usando lugares que guardó en Instagram. 2 personas, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (la base tiene que quedar en esos países y zonas). BASE OBLIGATORIA: Merlo. Presupuesto total: TOPE MÁXIMO ARS 1500000: el total tiene que ser menor o igual; si no entra, achicá alojamiento, actividades o elegí un destino más cercano. Priorizá destinos a distancia media.\nNo repitas estos destinos ya vistos para este nivel: Uspallata, Mendoza.\nNo pongas la base ni el destino en: la localidad San Rafael, la provincia Neuquén. El resto de esa región o país sigue disponible.\nRANK\n\nTransporte: auto, máximo 7 horas de manejo por día.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na3|Hotel Bariloche|Bariloche|Río Negro|Patagonia|Alojamiento|$150.000\na6|Cabaña Merlo|Merlo|San Luis|Cuyo|Alojamiento|$30.000 por persona\na7|Parrilla|Merlo|San Luis|Cuyo|Comida|\na8|Posada Cafayate|Cafayate|Salta|Noroeste|Alojamiento|\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nv1|Visitado|Merlo|San Luis|Cuyo|Naturaleza|\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en ARS para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"ARS\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}",
+    "Planificá UNA escapada \"Confort\" (mejor alojamiento y experiencias, sin pasarte del presupuesto) para una persona de Argentina, usando lugares que guardó en Instagram. 2 personas, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (la base tiene que quedar en esos países y zonas). BASE OBLIGATORIA: Merlo. Presupuesto total: TOPE MÁXIMO ARS 1500000: el total tiene que ser menor o igual; si no entra, achicá alojamiento, actividades o elegí un destino más cercano. Priorizá el destino más atractivo que entre en el presupuesto.\nNo pongas la base ni el destino en: la localidad San Rafael, la provincia Neuquén. El resto de esa región o país sigue disponible.\nRANK\n\nTransporte: auto, máximo 7 horas de manejo por día.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na3|Hotel Bariloche|Bariloche|Río Negro|Patagonia|Alojamiento|$150.000\na6|Cabaña Merlo|Merlo|San Luis|Cuyo|Alojamiento|$30.000 por persona\na7|Parrilla|Merlo|San Luis|Cuyo|Comida|\na8|Posada Cafayate|Cafayate|Salta|Noroeste|Alojamiento|\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nv1|Visitado|Merlo|San Luis|Cuyo|Naturaleza|\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en ARS para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"ARS\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}"
+   ],
+   "baseList": [
+    "a1",
+    "a2",
+    "a3",
+    "a6",
+    "a7",
+    "a8",
+    "r1",
+    "v1"
+   ],
+   "destTexto": "Argentina"
+  },
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 900,
+    "moneda": "USD",
+    "modo": "aprox",
+    "transporte": "micro",
+    "horas": 7,
+    "personas": 1,
+    "paises": [
+     "Argentina",
+     "Chile"
+    ],
+    "zonas": [
+     "Argentina|Cuyo"
+    ],
+    "excl": [],
+    "nivel": 0,
+    "prm": null,
+    "subzonas": [
+     "Argentina|Cuyo|Mendoza"
+    ]
+   },
+   "prompts": [
+    "Planificá UNA escapada \"Económico\" (lo más barato posible, combinando la MAYOR cantidad de lugares guardados que se puedan recorrer en esas fechas (cabañas, hostels o camping, cocinar algunas comidas, actividades gratis)) para una persona de Argentina, usando lugares que guardó en Instagram. 1 persona, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (solo Cuyo [Mendoza]); Chile (la base tiene que quedar en esos países y zonas). Presupuesto total: APROXIMADO USD 900, hasta un 15% arriba o abajo. Priorizá destinos cercanos al punto de salida.\nRANK\n\nTransporte: micro de larga distancia.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na4|Bodega|San Rafael|Mendoza|Cuyo|Experiencia|\na5|Hostel Santiago|Santiago|Región Metropolitana|Chile|Alojamiento|USD 60 por noche\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nx1|Rafting|San Rafael|Mendoza|Cuyo|Experiencia|$25.000 por persona\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en USD para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"USD\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}",
+    "Planificá UNA escapada \"Equilibrado\" (buena relación entre precio y comodidad) para una persona de Argentina, usando lugares que guardó en Instagram. 1 persona, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (solo Cuyo [Mendoza]); Chile (la base tiene que quedar en esos países y zonas). Presupuesto total: APROXIMADO USD 900, hasta un 15% arriba o abajo. Priorizá destinos a distancia media.\nRANK\n\nTransporte: micro de larga distancia.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na4|Bodega|San Rafael|Mendoza|Cuyo|Experiencia|\na5|Hostel Santiago|Santiago|Región Metropolitana|Chile|Alojamiento|USD 60 por noche\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nx1|Rafting|San Rafael|Mendoza|Cuyo|Experiencia|$25.000 por persona\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en USD para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"USD\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}",
+    "Planificá UNA escapada \"Confort\" (mejor alojamiento y experiencias, sin pasarte del presupuesto) para una persona de Argentina, usando lugares que guardó en Instagram. 1 persona, del 2027-04-02 al 2027-04-04 (2 noches), saliendo desde Mendoza. Destino: solo en Argentina (solo Cuyo [Mendoza]); Chile (la base tiene que quedar en esos países y zonas). Presupuesto total: APROXIMADO USD 900, hasta un 15% arriba o abajo. Priorizá el destino más atractivo que entre en el presupuesto.\nRANK\n\nTransporte: micro de larga distancia.\nCatálogo (id|nombre|localidad|provincia|región|tipo|precio del reel):\na1|Cabaña Uspallata|Uspallata|Mendoza|Cuyo|Alojamiento|$80.000 la noche\na2|Cerro de los Siete Colores|Uspallata|Mendoza|Cuyo|Naturaleza|\na4|Bodega|San Rafael|Mendoza|Cuyo|Experiencia|\na5|Hostel Santiago|Santiago|Región Metropolitana|Chile|Alojamiento|USD 60 por noche\nr1|Reservado|Uspallata|Mendoza|Cuyo|Alojamiento|\nx1|Rafting|San Rafael|Mendoza|Cuyo|Experiencia|$25.000 por persona\nAlojamiento: si la ida supera 7 h, UNA noche de paso en una localidad concreta (nombrala) a 7 h o menos; igual a la vuelta. En el destino UN alojamiento base y excursiones de día; dos bases solo si es más barato o hay lugares a más de 2 h 30 de la base (explicalo en resumen). Las noches suman exactamente 2. Preferí alojamientos del catálogo (con id); si no hay, poné tipo y localidad sin inventar nombres.\nUsá solo ids del catálogo. Costos realistas de hoy en USD para todo el grupo (traslado, alojamiento, comidas, actividades). Si no alcanza, lo más cercano con entra en false. En ruta, horas y km son del tramo anterior; lat/lng aproximadas.\nRespondé SOLO con JSON: {\"titulo\":\"\",\"destino\":\"localidades, provincia\",\"fechas\":\"texto corto\",\"resumen\":\"2 frases\",\"lugares\":[\"id\"],\"costos\":[{\"concepto\":\"\",\"monto\":0}],\"total\":0,\"moneda\":\"USD\",\"entra\":true,\"alojamientos\":[{\"rol\":\"Noche de paso ida|Base|Segunda base|Noche de paso vuelta\",\"nombre\":\"\",\"localidad\":\"localidad, provincia\",\"noches\":1,\"id\":\"\",\"precio_noche\":0}],\"ruta\":{\"ida\":[{\"lugar\":\"localidad, provincia\",\"lat\":0,\"lng\":0,\"tipo\":\"salida|paso|base\",\"horas\":0,\"km\":0}],\"vuelta\":[{\"lugar\":\"\",\"lat\":0,\"lng\":0,\"tipo\":\"base|paso|llegada\",\"horas\":0,\"km\":0}]},\"itinerario\":\"día por día, texto plano, máximo 90 palabras\",\"reservas\":[\"máximo 4\"],\"ahorro\":\"un truco concreto\"}"
+   ],
+   "baseList": [
+    "a1",
+    "a2",
+    "a4",
+    "a5",
+    "r1",
+    "x1"
+   ],
+   "destTexto": "Argentina (solo Cuyo [Mendoza]); Chile"
+  }
+ ],
+ "crudo": {
+  "titulo": "Escapada a San Rafael, Mendoza",
+  "destino": "San Rafael, Mendoza",
+  "fechas": "abril",
+  "resumen": "Dos frases.",
+  "lugares": [
+   "nope",
+   "a1",
+   "a2"
+  ],
+  "costos": [
+   {
+    "concepto": "Nafta",
+    "monto": 100000.4
+   },
+   {
+    "concepto": "Alojamiento",
+    "monto": 350000
+   }
+  ],
+  "total": 450007,
+  "moneda": "ARS",
+  "entra": true,
+  "alojamientos": [
+   {
+    "rol": "Base",
+    "nombre": "Cabaña",
+    "localidad": "San Rafael, Mendoza",
+    "noches": 2,
+    "id": "",
+    "precio_noche": 50000
+   }
+  ],
+  "ruta": {
+   "ida": [
+    {
+     "lugar": "Mendoza",
+     "lat": -32.9,
+     "lng": -68.8,
+     "tipo": "salida"
+    },
+    {
+     "lugar": "malo",
+     "lat": 0,
+     "lng": 0
+    }
+   ],
+   "vuelta": "x"
+  },
+  "itinerario": "Día 1.",
+  "reservas": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g"
+  ],
+  "ahorro": "Cocinar."
+ },
+ "limpia": {
+  "titulo": "Escapada a San Rafael, Mendoza",
+  "destino": "San Rafael, Mendoza",
+  "fechas": "abril",
+  "resumen": "Dos frases.",
+  "lugares": [
+   "a1",
+   "a2"
+  ],
+  "costos": [
+   {
+    "concepto": "Nafta",
+    "monto": 100000.4
+   },
+   {
+    "concepto": "Alojamiento",
+    "monto": 350000
+   }
+  ],
+  "total": 450000,
+  "moneda": "ARS",
+  "entra": true,
+  "alojamientos": [
+   {
+    "rol": "Base",
+    "nombre": "Cabaña",
+    "localidad": "San Rafael, Mendoza",
+    "noches": 2,
+    "id": "",
+    "precio_noche": 50000
+   }
+  ],
+  "ruta": {
+   "ida": [
+    {
+     "lugar": "Mendoza",
+     "lat": -32.9,
+     "lng": -68.8,
+     "tipo": "salida"
+    }
+   ],
+   "vuelta": []
+  },
+  "itinerario": "Día 1.",
+  "reservas": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f"
+  ],
+  "ahorro": "Cocinar.",
+  "nivel": "Equilibrado"
+ },
+ "entra": [
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 400000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "op": {
+    "costos": [
+     {
+      "concepto": "Nafta",
+      "monto": 100000.4
+     },
+     {
+      "concepto": "Alojamiento",
+      "monto": 350000
+     }
+    ],
+    "total": 1,
+    "moneda": "ARS",
+    "entra": true
+   },
+   "entra": false
+  },
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 500000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "op": {
+    "costos": [
+     {
+      "concepto": "Nafta",
+      "monto": 100000.4
+     },
+     {
+      "concepto": "Alojamiento",
+      "monto": 350000
+     }
+    ],
+    "total": 1,
+    "moneda": "ARS",
+    "entra": true
+   },
+   "entra": true
+  },
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 500,
+    "moneda": "USD",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "op": {
+    "costos": [
+     {
+      "concepto": "x",
+      "monto": 700000
+     }
+    ],
+    "moneda": "ARS",
+    "entra": true
+   },
+   "entra": true
+  },
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 400000,
+    "moneda": "ARS",
+    "modo": "aprox",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "op": {
+    "costos": [
+     {
+      "concepto": "Nafta",
+      "monto": 100000.4
+     },
+     {
+      "concepto": "Alojamiento",
+      "monto": 350000
+     }
+    ],
+    "moneda": "ARS",
+    "entra": true
+   },
+   "entra": true
+  },
+  {
+   "plan": {
+    "salida": "Mendoza",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "monto": 900000,
+    "moneda": "ARS",
+    "modo": "max",
+    "transporte": "auto",
+    "horas": 7,
+    "personas": 2,
+    "paises": [
+     "Argentina"
+    ],
+    "zonas": [],
+    "excl": [],
+    "nivel": 0,
+    "prm": null
+   },
+   "op": {
+    "costos": [
+     {
+      "concepto": "Nafta",
+      "monto": 100000.4
+     },
+     {
+      "concepto": "Alojamiento",
+      "monto": 350000
+     }
+    ],
+    "moneda": "ARS",
+    "entra": false
+   },
+   "entra": false
+  }
+ ],
+ "exportar": {
+  "plan": {
+   "salida": "Mendoza",
+   "desde": "2027-04-02",
+   "hasta": "2027-04-04",
+   "monto": 1500000,
+   "moneda": "ARS",
+   "modo": "max",
+   "transporte": "auto",
+   "horas": 7,
+   "personas": 2,
+   "paises": [
+    "Argentina"
+   ],
+   "zonas": [],
+   "excl": [],
+   "nivel": 0,
+   "prm": null,
+   "ops": [
+    {
+     "titulo": "Escapada a San Rafael, Mendoza",
+     "destino": "San Rafael, Mendoza",
+     "fechas": "abril",
+     "resumen": "Dos frases.",
+     "lugares": [
+      "a1",
+      "a2"
+     ],
+     "costos": [
+      {
+       "concepto": "Nafta",
+       "monto": 100000.4
+      },
+      {
+       "concepto": "Alojamiento",
+       "monto": 350000
+      }
+     ],
+     "total": 450000,
+     "moneda": "ARS",
+     "entra": true,
+     "alojamientos": [
+      {
+       "rol": "Base",
+       "nombre": "Cabaña",
+       "localidad": "San Rafael, Mendoza",
+       "noches": 2,
+       "id": "",
+       "precio_noche": 50000
+      }
+     ],
+     "ruta": {
+      "ida": [
+       {
+        "lugar": "Mendoza",
+        "lat": -32.9,
+        "lng": -68.8,
+        "tipo": "salida"
+       }
+      ],
+      "vuelta": []
+     },
+     "itinerario": "Día 1.",
+     "reservas": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "ahorro": "Cocinar.",
+     "nivel": "Equilibrado"
+    },
+    null,
+    {
+     "titulo": "Escapada a Merlo, San Luis",
+     "destino": "Merlo, San Luis",
+     "fechas": "abril",
+     "resumen": "Dos frases.",
+     "lugares": [
+      "a1",
+      "a2"
+     ],
+     "costos": [
+      {
+       "concepto": "Nafta",
+       "monto": 100000.4
+      },
+      {
+       "concepto": "Alojamiento",
+       "monto": 200000
+      }
+     ],
+     "total": 300000,
+     "moneda": "ARS",
+     "entra": true,
+     "alojamientos": [
+      {
+       "rol": "Base",
+       "nombre": "Cabaña",
+       "localidad": "Merlo, San Luis",
+       "noches": 2,
+       "id": "",
+       "precio_noche": 50000
+      }
+     ],
+     "ruta": {
+      "ida": [
+       {
+        "lugar": "Mendoza",
+        "lat": -32.9,
+        "lng": -68.8,
+        "tipo": "salida"
+       }
+      ],
+      "vuelta": []
+     },
+     "itinerario": "Día 1.",
+     "reservas": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "ahorro": "Cocinar.",
+     "nivel": "Confort"
+    }
+   ]
+  },
+  "json": {
+   "app": "ruta2027",
+   "tipo": "presupuestos",
+   "v": 1,
+   "fecha": "2027-01-02T03:04:05.000Z",
+   "pedido": "Auditá estas ofertas de viaje. Para cada opción: 1) comprobá que la suma de los costos listados dé el total declarado; 2) revisá si cada precio, alojamiento, distancia y fecha es verosímil y marcá lo que parezca inventado o desactualizado; 3) decime qué dato falta confirmar antes de reservar; 4) devolvé una tabla con ✔ / ✖ por opción y un veredicto de una línea.",
+   "plan": {
+    "monto": 1500000,
+    "moneda": "ARS",
+    "personas": 2,
+    "salida": "Mendoza",
+    "transporte": "auto",
+    "desde": "2027-04-02",
+    "hasta": "2027-04-04",
+    "modo": "max",
+    "paises": [
+     "Argentina"
+    ],
+    "descartadas": []
+   },
+   "opciones": [
+    {
+     "nivel": "Económico",
+     "titulo": "Escapada a San Rafael, Mendoza",
+     "destino": "San Rafael, Mendoza",
+     "fechas": "abril",
+     "resumen": "Dos frases.",
+     "notaRuta": "",
+     "moneda": "ARS",
+     "total": 450000,
+     "entra": true,
+     "costos": [
+      {
+       "concepto": "Nafta",
+       "monto": 100000.4
+      },
+      {
+       "concepto": "Alojamiento",
+       "monto": 350000
+      }
+     ],
+     "alojamientos": [
+      {
+       "nombre": "Cabaña",
+       "localidad": "San Rafael, Mendoza",
+       "noches": 2,
+       "precio_noche": 50000,
+       "rol": "Base"
+      }
+     ],
+     "lugares": [
+      {
+       "id": "a1",
+       "nombre": "Cabaña Uspallata",
+       "localidad": "Uspallata",
+       "provincia": "Mendoza",
+       "link": ""
+      },
+      {
+       "id": "a2",
+       "nombre": "Cerro de los Siete Colores",
+       "localidad": "Uspallata",
+       "provincia": "Mendoza",
+       "link": ""
+      }
+     ],
+     "itinerario": "Día 1.",
+     "reservas": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "ahorro": "Cocinar."
+    },
+    {
+     "nivel": "Confort",
+     "titulo": "Escapada a Merlo, San Luis",
+     "destino": "Merlo, San Luis",
+     "fechas": "abril",
+     "resumen": "Dos frases.",
+     "notaRuta": "",
+     "moneda": "ARS",
+     "total": 300000,
+     "entra": true,
+     "costos": [
+      {
+       "concepto": "Nafta",
+       "monto": 100000.4
+      },
+      {
+       "concepto": "Alojamiento",
+       "monto": 200000
+      }
+     ],
+     "alojamientos": [
+      {
+       "nombre": "Cabaña",
+       "localidad": "Merlo, San Luis",
+       "noches": 2,
+       "precio_noche": 50000,
+       "rol": "Base"
+      }
+     ],
+     "lugares": [
+      {
+       "id": "a1",
+       "nombre": "Cabaña Uspallata",
+       "localidad": "Uspallata",
+       "provincia": "Mendoza",
+       "link": ""
+      },
+      {
+       "id": "a2",
+       "nombre": "Cerro de los Siete Colores",
+       "localidad": "Uspallata",
+       "provincia": "Mendoza",
+       "link": ""
+      }
+     ],
+     "itinerario": "Día 1.",
+     "reservas": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f"
+     ],
+     "ahorro": "Cocinar."
+    }
+   ],
+   "busquedas": [
+    {
+     "clave": "rev|x",
+     "items": [
+      {
+       "url": "https://a.com/x",
+       "title": "A",
+       "desc": "d"
+      }
+     ]
+    }
+   ]
+  },
+  "md": "# Ruta 2027: presupuestos para auditar\n\n**Pedido:** Auditá estas ofertas de viaje. Para cada opción: 1) comprobá que la suma de los costos listados dé el total declarado; 2) revisá si cada precio, alojamiento, distancia y fecha es verosímil y marcá lo que parezca inventado o desactualizado; 3) decime qué dato falta confirmar antes de reservar; 4) devolvé una tabla con ✔ / ✖ por opción y un veredicto de una línea.\n\n## Datos del viaje\n- Presupuesto: ARS 1.500.000 (tope máximo), 2 persona(s)\n- Sale de: Mendoza, en auto\n- Fechas: 2027-04-02 al 2027-04-04\n\n## Económico: Escapada a San Rafael, Mendoza\nSan Rafael, Mendoza, abril\n\nDos frases.\n\n| Concepto | Monto |\n|---|---|\n| Nafta | ARS 100.000 |\n| Alojamiento | ARS 350.000 |\n| **Total declarado** | **ARS 450.000** |\n\nSuma de los costos listados: ARS 450.000.\nEntra en el presupuesto: sí.\n\nAlojamientos:\n- Cabaña (San Rafael, Mendoza), 2 noches, aprox. ARS 50.000 la noche\n\nLugares guardados que usa:\n- Cabaña Uspallata (Uspallata, Mendoza)\n- Cerro de los Siete Colores (Uspallata, Mendoza)\n\nItinerario:\nDía 1.\n\nPara reservar:\n- a\n- b\n- c\n- d\n- e\n- f\n\nPara ahorrar: Cocinar.\n\n## Confort: Escapada a Merlo, San Luis\nMerlo, San Luis, abril\n\nDos frases.\n\n| Concepto | Monto |\n|---|---|\n| Nafta | ARS 100.000 |\n| Alojamiento | ARS 200.000 |\n| **Total declarado** | **ARS 300.000** |\n\nSuma de los costos listados: ARS 300.000.\nEntra en el presupuesto: sí.\n\nAlojamientos:\n- Cabaña (Merlo, San Luis), 2 noches, aprox. ARS 50.000 la noche\n\nLugares guardados que usa:\n- Cabaña Uspallata (Uspallata, Mendoza)\n- Cerro de los Siete Colores (Uspallata, Mendoza)\n\nItinerario:\nDía 1.\n\nPara reservar:\n- a\n- b\n- c\n- d\n- e\n- f\n\nPara ahorrar: Cocinar.\n\n## Resultados de búsqueda\n### rev|x\n- A: https://a.com/x (d)\n"
+ }
+}
