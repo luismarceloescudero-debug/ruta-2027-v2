@@ -117,7 +117,11 @@ export function busquedaAloj(x: {
   if (ll)
     a.push(`ne_lat=${g(ll[0] + 0.1)}`, `ne_lng=${g(ll[1] + 0.1)}`, `sw_lat=${g(ll[0] - 0.1)}`, `sw_lng=${g(ll[1] - 0.1)}`, 'search_by_map=true');
   const airbnb = `https://www.airbnb.com.ar/s/${enc(ss)}/homes?${a.join('&')}`;
-  return { booking, airbnb };
+  const fil = [`puntaje ${F.pun / 10}+`];
+  if (F.est.length) fil.push('4 o 5 estrellas');
+  if (tope) fil.push(`hasta ${String(tope).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} ${mon} por noche`);
+  fil.push(nv === 0 ? 'ordenado por precio' : nv === 1 ? 'ordenado por puntaje y precio' : 'ordenado por puntaje');
+  return { booking, airbnb, filtros: fil.join(', ').replace(/^./, c => c.toUpperCase()) };
 }
 const gmSearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
 

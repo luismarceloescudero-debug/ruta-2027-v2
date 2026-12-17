@@ -1,5 +1,5 @@
 // Pantalla Planear (spec docs/specs/fase-6.md, criterio 2): formulario, calendario y ranking. Sin Worker.
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import App from '@/App';
@@ -198,5 +198,59 @@ describe('Para tus fechas', () => {
     expect(plan().peajes[k]).toMatchObject({ valor: 6500 });
     fireEvent.click(within(sec).getAllByRole('button', { name: 'Armar presupuestos con este destino' })[0]);
     expect(plan().foco).toBe(c.esperado.destinos[0].nombre.split(',')[0]);
+  });
+});
+
+describe('Las 3 opciones con la IA (simulada)', () => {
+  it('arma las 3, descarta una zona, exporta y guarda la elegida como viaje', async () => {
+    const R = (await import('@/lib/planear/fixtures/recomendar-v1.json')).default;
+    const c = R.casos[0];
+    localStorage.setItem('ruta2027_clave', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+    localStorage.setItem('ruta2027_geo', JSON.stringify(c.geo));
+    localStorage.setItem('ruta2027_plan', JSON.stringify(c.plan));
+    const pedidos: { r: string; m: string; body: string }[] = [];
+    const bases = ['Uspallata, Mendoza', 'San Rafael, Mendoza', 'Merlo, San Luis', 'Potrerillos, Mendoza'];
+    let n = 0;
+    vi.stubGlobal('fetch', async (ruta: RequestInfo | URL, init: RequestInit = {}) => {
+      const r = String(ruta);
+      pedidos.push({ r, m: init.method || 'GET', body: String(init.body || '') });
+      const json = (x: unknown) => new Response(JSON.stringify(x), { status: 200 });
+      if (r === '/api/estado') return json({ ia: true });
+      if (r === '/api/datos') return json({ docs: R.places });
+      if (r === '/api/ia') {
+        const d = bases[n++ % bases.length];
+        return json({
+          result: {
+            titulo: 'Escapada a ' + d, destino: d, resumen: 'Dos frases.', lugares: [R.places[0].id, 'inventado'],
+            costos: [{ concepto: 'Nafta', monto: 100000 }, { concepto: 'Alojamiento', monto: 200000 }], total: 300000, moneda: 'ARS', entra: true,
+            alojamientos: [{ rol: 'Base', nombre: 'Cabaña', localidad: d, noches: 2, precio_noche: 100000 }], reservas: ['Reservar cabaña'],
+          },
+        });
+      }
+      if (r === '/api/web') return json({ resultados: [] });
+      return json({ ok: true });
+    });
+    abrir();
+    const go = await screen.findByRole('button', { name: 'Ver 3 presupuestos' });
+    await waitFor(() => expect((go as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(go);
+    await waitFor(() => expect(document.querySelectorAll('.cmpsel b').length).toBe(3));
+    expect(pedidos.filter(p => p.r === '/api/ia').length).toBe(3);
+    expect(JSON.parse(pedidos.find(p => p.r === '/api/ia')!.body).prompt).toContain('Planificá UNA escapada');
+    expect(screen.getByRole('heading', { level: 2, name: /^Escapada a / })).toBeTruthy();
+    expect(screen.getByText('Total estimado')).toBeTruthy();
+    expect(plan().ops[0].lugares).toEqual([R.places[0].id]);
+    expect(screen.getByRole('button', { name: 'Armar otras 3 opciones' })).toBeTruthy();
+    // descartar la localidad base rehace esa opción
+    const antes = pedidos.filter(p => p.r === '/api/ia').length;
+    const base = plan().ops[0].destino.split(',')[0];
+    fireEvent.click(screen.getByRole('button', { name: `Descartar ${base}` }));
+    await waitFor(() => expect(pedidos.filter(p => p.r === '/api/ia').length).toBeGreaterThan(antes));
+    expect(plan().excl).toContain('l:' + base);
+    await waitFor(() => expect((plan().lv || []).some(Boolean)).toBe(false));
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar como viaje' }));
+    await waitFor(() => expect(pedidos.some(p => p.m === 'PUT' && /^\/api\/datos\/t_/.test(p.r))).toBe(true));
+    const viaje = JSON.parse(pedidos.find(p => p.m === 'PUT' && /^\/api\/datos\/t_/.test(p.r))!.body);
+    expect(viaje).toMatchObject({ kind: 'trip', checklist: [{ t: 'Reservar cabaña', ok: false }] });
   });
 });
