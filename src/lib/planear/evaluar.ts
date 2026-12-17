@@ -136,7 +136,7 @@ export function evaluar<T extends P>(plan: Plan, places: T[], geo: GeoMap, ref: 
     const nombre = Object.keys(locs).sort((a, b) => locs[b] - locs[a])[0];
     const cruza = G.pais !== paisO && G.pais !== 'A confirmar';
     const cl = (G.pais === 'Chile') !== (paisO === 'Chile');
-    const rt = ruta(orig, G.c, cl);
+    const rt = ruta(orig, G.c, cl) as { km: number; paso: string; inv?: number };
     let horas: number;
     if (P.transporte === 'auto') horas = rt.km / VEL_AUTO;
     else if (P.transporte === 'micro') horas = rt.km / 65;
@@ -169,10 +169,11 @@ export function evaluar<T extends P>(plan: Plan, places: T[], geo: GeoMap, ref: 
       ...f,
       sem: semaforo(f.origen, f.fecha, hoyMs, f.rubro === 'alojamiento' && gs.length && gs[0].aj),
     }));
-    const trasl = C.por.traslado || 0;
-    const front = C.por.frontera || 0;
-    const alojT = C.por.alojamiento || 0;
-    const com = C.por.comida || 0;
+    const por = C.por as Record<string, number>;
+    const trasl = por.traslado || 0;
+    const front = por.frontera || 0;
+    const alojT = por.alojamiento || 0;
+    const com = por.comida || 0;
     const total = C.total;
     const cerca = list.filter(p => {
       const g = geoGet(p, geo);
