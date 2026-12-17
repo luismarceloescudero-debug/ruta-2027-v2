@@ -175,3 +175,108 @@ textarea.field{min-height:96px;resize:vertical}
 .ask{border:0;border-left:6px solid var(--lake);box-shadow:var(--shadow);border-radius:16px}
 dialog{border-radius:20px}
 .btn:disabled{opacity:.55;cursor:default}
+/* Fase 6: Planear. Copiado tal cual de ruta-2027/index.html (<style>); no inventar diseño. */
+.plan-empty{display:none}
+@media (min-width:768px){
+  .plan-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}.plan-cols>*{grid-column:1/-1;min-width:0}.plan-cols>.c-money{grid-column:1}.plan-cols>.c-when{grid-column:2}
+  .plan-cols>.go{grid-column:1;bottom:16px}
+}
+@media (min-width:1200px){
+  .plan-out{min-width:0}
+  .plan-empty{border:2px dashed var(--line);border-radius:18px;padding:40px 32px;color:var(--muted)}
+  .plan-empty h2{margin:0 0 8px;color:var(--ink);font-size:1.5rem}
+  .plan-empty p{margin:0;max-width:44ch}
+}
+.money{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 12px;font-size:0.8438rem;cursor:pointer;text-align:left;line-height:1.25}
+.chip b{display:block;font-size:0.875rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px}
+.cal-head h3{margin:0;font-size:1.0625rem;font-stretch:110%;text-transform:capitalize}
+.cal-head button{background:var(--paper);border:1px solid var(--line);border-radius:10px;width:44px;height:44px;cursor:pointer;font-size:1.125rem}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal .dow{font-size:0.75rem;color:var(--muted);text-align:center;padding:2px 0}
+.day{position:relative;aspect-ratio:1/1;max-height:52px;border:0;border-radius:9px;background:transparent;font-size:0.9062rem;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.day.we{color:var(--muted)}
+.day.fer{background:var(--ruta);color:#26323A;font-weight:700}
+.day.nol{box-shadow:inset 0 0 0 2px var(--ruta)}
+.day.conf::after{content:"?";position:absolute;top:1px;right:4px;font-size:0.625rem}
+.day.range{background:var(--lake-soft)}
+.day.fer.range{background:var(--ruta)}
+.day.edge{background:var(--lake);color:var(--on-lake);font-weight:700}
+.day.trip::before{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--roca)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:0.7812rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.range-txt{font-weight:700;margin:10px 0 0}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.pchip{min-height:44px;border:1.5px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:0.875rem;cursor:pointer;color:var(--ink)}
+.pchip span{font-weight:400;color:var(--muted);margin-left:4px}
+.pchip[aria-pressed="true"]{background:var(--lake);border-color:var(--lake);color:var(--on-lake)}
+.pchip[aria-pressed="true"] span{color:inherit}
+.zgroup{margin-top:6px}.zgroup b{display:block;font-size:0.8438rem;color:var(--muted);font-weight:700;margin:6px 0 4px}
+.rank{display:grid;gap:10px;margin-top:10px}
+.rk{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.rk-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.rk-h h3{margin:0;font-size:1.0625rem;font-stretch:105%}
+.rk .costs{margin:8px 0 4px;font-size:0.875rem}
+.rk .why{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:0.8438rem;color:var(--muted);margin-top:4px}
+.rk .why b{color:var(--ink)}
+.rk .btn{width:100%;margin-top:8px}
+.rk.no{border-style:dashed;background:var(--card2)}
+/* Fase 5: tarjeta «Para tus fechas» (solo tokens del Cristal: sin colores nuevos) */
+.c-rec{border-top:5px solid var(--lake)}
+.c-rec .rc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+.c-rec .rc{border:1px solid var(--line);border-radius:12px;padding:.75rem;background:var(--card2);min-width:0;overflow-wrap:anywhere}
+.c-rec .rc h3{margin:0;font-size:1.0625rem;font-stretch:105%}
+.c-rec .rc-m{margin:.25rem 0;color:var(--muted);font-size:.875rem}
+.c-rec .rc-chips{display:flex;flex-wrap:wrap;gap:.25rem;margin:.25rem 0}
+.c-rec .rc-p{margin:.5rem 0;font-size:.9375rem}.c-rec .rc-p small{color:var(--muted);font-size:.8125rem}
+.c-rec .rc-l{margin:.25rem 0}
+.c-rec .rc-lk{margin:.5rem 0;font-size:.875rem;display:flex;flex-wrap:wrap;gap:.25rem .75rem}
+.c-rec .rc-a{color:var(--ink);text-decoration:underline;display:inline-flex;align-items:center;min-height:1.75rem}
+.c-rec .rc .btn{width:100%}
+.c-rec .rc-nada{border:2px solid var(--ruta);border-radius:12px;padding:.75rem;margin-bottom:.75rem;background:var(--card2)}
+.c-rec .rc-nada .btn{width:100%}
+.c-rec .rc-res{margin-top:.75rem;display:flex;flex-direction:column;gap:.25rem}
+.c-rec .rc-r{text-align:left;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:.5rem .75rem;font-size:.875rem;cursor:pointer;min-height:2.75rem}
+.c-rec .rc-act{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem}
+details.params{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.params summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--lake)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px}
+.dest{display:grid;gap:6px;margin-top:6px}
+.alerts{display:grid;gap:6px;margin:8px 0}
+.al{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:10px;font-size:0.9062rem;line-height:1.4;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.al b{display:block}.al a{color:var(--lake);font-weight:700;display:inline-flex;min-height:32px;align-items:center}
+.al.alto{--c:var(--roca)}.al.medio{--c:var(--ruta)}.al.info{--c:var(--lake)}
+.al i{font-style:normal;flex:none;font-weight:800;width:20px;text-align:center}
+.badge.baja{background:var(--green);color:var(--on-lake)}.badge.sube{background:var(--ruta);color:#26323A}
+.focus{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.day.busy::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:2px;background:var(--violet)}
+.go{width:100%;margin-top:4px;font-size:1.0625rem;padding:14px;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:4}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:0.8125rem;font-weight:700}
+.badge.ok{background:var(--lake);color:var(--on-lake)}.badge.no{background:var(--roca);color:var(--on-lake)}
+.badge.tal{background:var(--ruta);color:#26323A}
+.costs{width:100%;border-collapse:collapse;margin:10px 0;font-size:0.9375rem}
+.costs td{padding:6px 0;border-bottom:1px solid var(--line)}.costs td:last-child{text-align:right;white-space:nowrap}
+.costs tr.tot td{font-weight:800;border-bottom:0}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.plan-top h2{margin:0;font-size:1.375rem;font-stretch:115%}
+.card.c-money{border-top:5px solid var(--ruta)}
+.card.c-when{border-top:5px solid var(--violet)}
+.go{border-radius:16px;box-shadow:var(--shadow);font-family:Archivo,sans-serif;font-stretch:112%;letter-spacing:.005em}
+.chip{background:var(--card2);border:0}
+.chip[aria-pressed="true"]{background:var(--violet);color:var(--on-lake)}
+.cal-head button{background:var(--card2);border:0}
+.excl,.discard{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xchip{border:1.5px solid var(--roca);color:var(--roca);background:transparent;border-radius:999px;padding:6px 12px;min-height:44px;font-size:0.8438rem;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes shim{to{background-position:-300% 0}}
+  .xchip.pop{animation:out .18s ease-in forwards}
+  @keyframes out{to{opacity:0;transform:scale(.8)}}
+  .go:disabled{background:linear-gradient(100deg,var(--lake) 30%,color-mix(in srgb,var(--lake) 60%,#fff) 50%,var(--lake) 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite;opacity:1}
+  .chip,.day,.cmpsel,.btn{transition:transform .12s ease}
+  .chip:active,.day:active,.cmpsel:active,.btn:active{transform:scale(.96)}
+}
+.kpis b,.cmpcard b,.cmpsel b,.stats b,.costs td,.badge,.pill,.pchip span,.day,.chip b,.why b{overflow-wrap:normal;word-break:normal;hyphens:none;font-variant-numeric:tabular-nums}
+.costs tr.adj td{color:var(--ruta)}
