@@ -2,7 +2,8 @@
 
 > Estado al 16/12/2026: **fase 3a hecha — la base compila** (Vite + React 18 + TypeScript + React Router).
 > **Cuentas** ya funciona (fase 4: datos locales o sincronizados con el código, copia de seguridad).
-> Las otras secciones todavía dicen «En migración: fase N».
+> **Lugares** y **Tips** también (fase 5: lista, filtros, ficha con acciones, editar, agregar a mano o con la IA).
+> Planear y Viajes todavía dicen «En migración: fase N».
 > La app que funciona sigue siendo `ruta-2027` (https://ruta-2027.mescudero.workers.dev).
 
 ## Qué es
@@ -27,6 +28,7 @@ npm run dev      # Vite en localhost:3000 (con reenvío al Worker)
 npm test         # Vitest
 npm run lint     # ESLint 9
 npm run build    # tsc -b + vite build -> dist/
+npm run e2e      # Playwright contra vite preview (la 1.a vez: npx playwright install chromium)
 ```
 
 Requiere Node 20 o más nuevo.
