@@ -71,6 +71,7 @@ describe('Lugares', () => {
   it('sin lugares dice que la ruta está vacía', () => {
     abrir('/lugares', []);
     expect(screen.getByText('Tu ruta está vacía')).toBeTruthy();
+    expect(screen.getByText(/^Modo local: tus lugares se guardan solo en este navegador/)).toBeTruthy();
   });
 
   it('?cuenta= busca esa cuenta; si solo tiene tips va a Tips', async () => {

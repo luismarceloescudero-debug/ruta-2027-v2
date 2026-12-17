@@ -174,3 +174,4 @@ textarea.field{min-height:96px;resize:vertical}
 .tag.t-gastronomia{background:color-mix(in srgb,var(--gas) 22%,var(--card));color:var(--ink)}
 .ask{border:0;border-left:6px solid var(--lake);box-shadow:var(--shadow);border-radius:16px}
 dialog{border-radius:20px}
+.btn:disabled{opacity:.55;cursor:default}

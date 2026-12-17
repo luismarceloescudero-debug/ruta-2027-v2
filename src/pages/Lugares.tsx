@@ -100,11 +100,18 @@ const Buscar = ({ ph }: { ph: string }) => {
   return <input id="q" type="search" placeholder={ph} value={q} aria-label="Buscar" onChange={e => setQ(e.target.value)} />;
 };
 
+// El aviso de datos (#notice de la v1: modo local, errores al guardar), como en Cuentas.
+const Aviso = () => {
+  const { aviso } = useDatos();
+  return aviso ? <div className="notice">{aviso}</div> : null;
+};
+
 // Un título por pantalla, como Cuentas (la v1 lo tiene en la cabecera).
 export function Lugares() {
   return (
     <>
       <h1>Lugares</h1>
+      <Aviso />
       <ListaLugares />
     </>
   );
@@ -195,6 +202,7 @@ export function Tips() {
   return (
     <>
       <h1>Tips</h1>
+      <Aviso />
       <ListaTips />
     </>
   );
