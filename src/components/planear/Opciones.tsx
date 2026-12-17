@@ -28,6 +28,10 @@ import { exclLabel, money, shortDate, type PlanCompleto } from '@/lib/planear/pl
 import type { Doc } from '@/lib/respaldo';
 import { safeUrl } from '@/lib/seguridad';
 import { FilaLugar } from '@/components/FilaLugar';
+import { Ruta, Servicios } from '@/components/viajes/Ruta';
+import { sanearDetalle } from '@/lib/nucleo/nucleo.js';
+import { promptServicios } from '@/lib/viajes/viajes';
+import { rutas } from '@/lib/viajes/rutasApp';
 
 type Ops = (Op | null)[];
 const gmSearch = (q: string) =>
@@ -155,7 +159,7 @@ export function useArmar(
   return { armar, genLevel, soltar, descartar, cambiar, cancelar };
 }
 
-function Alojamientos({
+export function Alojamientos({
   o,
   n,
   P,
@@ -164,7 +168,7 @@ function Alojamientos({
 }: {
   o: Op;
   n: number;
-  P: PlanCompleto;
+  P: { personas?: number | string; desde: string; moneda: string; nivel?: number };
   places: Doc[];
   geo: GeoMap;
 }) {
@@ -172,7 +176,7 @@ function Alojamientos({
   const A = o.alojamientos || [];
   if (!A.length) return null;
   const tot = A.reduce((s, a) => s + (+(a.noches as number) || 0), 0);
-  const pers = Math.max(1, +P.personas || 2);
+  const pers = Math.max(1, +(P.personas as number) || 2);
   const FA = fechasAloj(A, P.desde);
   const copiar = async (u: string) => {
     try {
@@ -292,6 +296,25 @@ export function Opciones({
   const lv = P.lv || [];
   const now = Date.now();
   const nv = +P.nivel || 0;
+  // elegirRuta de la v1: la ruta elegida reescribe la opción en el lugar y se guarda el plan
+  const elegirRuta = (dir: string, id: string, pasos: { sal: string; ent: string } | null) => {
+    const o = ops[nv];
+    if (o) void rutas.elegirRuta(o, P, dir, id, pasos, () => A.cambiar(p => ({ ops: [...((p.ops as Ops) || [])] })));
+  };
+  // detalle() de la v1: estaciones, paradores y gomerías del camino, según la IA
+  const verServicios = async (i: number) => {
+    const o = ops[i];
+    if (!o || P.detLoading) return;
+    A.cambiar(() => ({ detLoading: true, err: '' }));
+    try {
+      const d = await iaJson(promptServicios(o, String(P.transporte), places));
+      o.detalle = sanearDetalle(d) || { puntos: [], servicios: [], consejos: '' };
+      A.cambiar(p => ({ detLoading: false, ops: [...((p.ops as Ops) || [])] }));
+    } catch (e) {
+      const c = (e as ErrorApi)?.code;
+      A.cambiar(() => ({ detLoading: false, err: msgIA(c, 'ver servicios', 'No pude traer los servicios en ruta. Probá de nuevo.', topeDiario()) }));
+    }
+  };
   const cmp = (
     <div className="cmp" role="tablist" aria-label="Tres presupuestos">
       {[0, 1, 2].map(i => {
@@ -467,6 +490,16 @@ export function Opciones({
         </div>
         <p className="hint">Costos estimados por Claude: confirmalos antes de reservar.</p>
         <Alojamientos o={o} n={n} P={P} places={places} geo={geo} />
+        <Ruta o={o} desde={P.desde} hasta={P.hasta} transporte={String(P.transporte)} horas={+(P.horas as number) || 7} elegir places={places} geo={geo} moneda={cur} onElegir={elegirRuta} />
+        {o.ruta && o.ruta.ida && o.ruta.ida.length ? (
+          o.detalle ? (
+            <Servicios d={o.detalle} />
+          ) : (
+            <button className="btn" disabled={!!P.detLoading} style={{ width: '100%', marginTop: 8 }} onClick={() => void verServicios(nv)}>
+              {P.detLoading ? 'Buscando servicios en ruta…' : 'Ver estaciones, paradores y gomerías en la ruta'}
+            </button>
+          )
+        ) : null}
         {ps.length ? (
           <>
             <div className="region">

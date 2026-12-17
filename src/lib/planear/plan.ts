@@ -1,6 +1,7 @@
 // Plan guardado, calendario 2027 y textos del formulario de Planear (ruta-2027/index.html c960582), sin DOM.
-import { MESES_TXT, nights, parse } from '../nucleo/nucleo.js';
+import { MESES_TXT, nights, parse, sanearDetalle } from '../nucleo/nucleo.js';
 import { AR_REG, excluido, paisDe, PAISES, subDe, zonaKey, type GeoMap, type Plan } from './evaluar';
+import { coherenciaRuta } from '../viajes/ruta';
 
 // Según Ley 27.399 y Decreto 614/2025. Falta el decreto 2027: días turísticos y el traslado del 20/11.
 export const FERIADOS: [string, string, 'f' | 'n' | 'c'][] = [
@@ -46,6 +47,8 @@ export function cargarPlan(st: Storage): PlanCompleto {
     (P.ops || []).forEach(o => {
       const x = o as { rutaInfo?: { calc?: unknown } } | null;
       if (x && x.rutaInfo) delete x.rutaInfo.calc;
+      coherenciaRuta(x); // chips y costos de la misma ruta; un cálculo a medias vuelve a lo de la IA
+      if (x && 'detalle' in x) (x as Record<string, unknown>).detalle = sanearDetalle((x as Record<string, unknown>).detalle);
     });
   } catch {
     /* JSON roto: se arranca de cero, como la v1 */
