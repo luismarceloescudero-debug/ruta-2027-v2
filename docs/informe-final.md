@@ -3,7 +3,7 @@
 ## En una frase
 
 La v2 (React + Vite, en https://ruta-2027-v2.vercel.app) ya tiene todas las pantallas de la v1 con el mismo diseño,
-los mismos números y la misma seguridad, se instala en el celular y abre sin red. **Pero hoy no está «totalmente
+los mismos números y la misma seguridad. Es instalable y abre sin red (probado en Chromium; falta probarlo en el teléfono). **Pero hoy no está «totalmente
 funcional»**, porque el servidor de la v1 (el Worker de Cloudflare que la v2 usa como backend) está caído. Sin él no
 andan la IA, la sincronización entre dispositivos ni la lectura de tickets. La v1 tampoco anda.
 
@@ -31,12 +31,12 @@ andan la IA, la sincronización entre dispositivos ni la lectura de tickets. La 
 
 | Qué | Cómo | Resultado |
 |---|---|---|
-| Núcleo de cuentas y almacén iguales a la v1 | Vitest con los tests de la v1 como oráculo | verde (en la suite de 316 tests) |
-| Pantallas Lugares, Tips, Planear, Viajes y Cuentas | Vitest de pantallas y Playwright (celular y compu) | verde (22 e2e) |
-| Ciclo de datos entre pantallas | `e2e/paridad.spec.ts`: agregar → exportar copia → borrar → importar | verde |
+| Núcleo de cuentas y almacén iguales a la v1 | Vitest con los tests de la v1 como oráculo | verde (en la suite de 321 tests) |
+| Pantallas Lugares, Tips, Planear, Viajes y Cuentas | Vitest de pantallas y Playwright (celular y compu) | verde (20 e2e) |
+| Ciclo de datos entre pantallas | `e2e/paridad.spec.ts`: agregar → exportar copia (formato de la v1) → borrar → importar; foco al cerrar la ficha | verde |
 | Instalable y sin red | `e2e/pwa.spec.ts` (abre sin red) y `src/pwa/sw.test.ts` (11 casos del service worker) | verde |
 | CSP de la v1 sin `unsafe-inline` en scripts | `src/pwa/pwa.test.ts` y el vigilante de CSP de `e2e/base.ts` en todos los e2e | verde |
-| Producción de Vercel en vivo | `tools/verificar_vivo.py verificar.json` (evidencia en `evidencia/2026-12-24.json`) | 15/18: los 3 que fallan son del Worker de la v1 caído |
+| Producción de Vercel en vivo | `tools/verificar_vivo.py verificar.json` (evidencia en `evidencia/2026-12-24.json`, del deploy anterior al merge de esta fase) | 15/18: los 3 que fallan son del Worker de la v1 caído |
 | Seguridad | agente `security-auditor` (Opus), fase 8 | sin hallazgos altos; medios arreglados |
 | Rendimiento y accesibilidad | agente `web-performance-auditor` (Sonnet), fase 9 | ver «Rendimiento y accesibilidad» |
 
@@ -58,8 +58,10 @@ andan la IA, la sincronización entre dispositivos ni la lectura de tickets. La 
 - Google Calendar por el conector de Claude no se porta (solo existe dentro de Claude); queda «Descargar .ics».
 - El itinerario con la IA llega entero (la v1 lo muestra mientras se escribe) y se pide como JSON.
 - «Entrar con GitHub» (`/auth/*`) no aplica: la cookie es del dominio del Worker. Desde Vercel se usa el código.
-- El caché del service worker usa una constante `VERSION` en lugar del hash del `index.html`. El efecto es el mismo.
+- El caché del service worker usa una constante `VERSION` en lugar del hash del `index.html`. La portada y los assets
+  se actualizan igual; `tema.js`, `vendor/` e íconos solo cambian si se sube `VERSION` (ver pendientes).
 - La CSP no lleva hashes de scripts porque la v2 no tiene scripts inline.
+- Cada pantalla tiene dos `<h1>` (la cabecera y el título de la pantalla); la v1 tiene uno.
 - Más estricta que la v1: `Permissions-Policy`, el iframe de Google sin referrer, y claves como `__proto__` no
   valen como tipo o estado.
 
@@ -75,7 +77,8 @@ andan la IA, la sincronización entre dispositivos ni la lectura de tickets. La 
 
 ## Rendimiento y accesibilidad
 
-Medido por el agente `web-performance-auditor` (Sonnet), en Chromium contra la producción de Vercel. Es la mediana de
+Medido por el agente `web-performance-auditor` (Sonnet), en Chromium contra la producción de Vercel **antes de esta
+fase** (sin la cabecera ni la precarga de la fuente: hay que volver a medir después del merge). Es la mediana de
 3 cargas en frío. No hay datos de campo y no se corrió Lighthouse. **Sin hallazgos altos.**
 
 | Dispositivo | TTFB | FCP / LCP | CLS | Transferido |
