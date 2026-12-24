@@ -19,6 +19,10 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
         }
       ]
     },
@@ -64,7 +68,7 @@
       "destination": "https://ruta-2027.mescudero.workers.dev/ocr/:path*"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|vendor/|icons/|fonts/|ocr/|api/|datos/).*)",
       "destination": "/index.html"
     }
   ]

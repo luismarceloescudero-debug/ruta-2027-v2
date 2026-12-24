@@ -493,7 +493,7 @@ export function MapaRuta({
               title={'Mapa de la ruta: ' + v.nombre}
               src={src}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="no-referrer"
               allowFullScreen
             />
           ) : null}

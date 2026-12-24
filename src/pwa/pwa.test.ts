@@ -63,6 +63,13 @@ describe('service worker', () => {
   it('/api y /datos nunca pasan por el service worker', () => {
     expect(sw).toMatch(/SIEMPRE_RED = \/\^\\\/\(api\|datos\)\(\\\/\|\$\)\//);
   });
+  it('solo guarda HTML como portada y nunca HTML con nombre de archivo (revisión de seguridad M1 y M2)', () => {
+    expect(sw).toContain(
+      "const esHtml = (r) => (r.headers.get('content-type') || '').includes('text/html');"
+    );
+    expect(sw).toMatch(/if \(r\.ok && r\.type === 'basic' && !esHtml\(r\)\)/);
+    expect(sw).toMatch(/!r\.redirected && esHtml\(r\)/);
+  });
   it('navegación red primero', () => {
     expect(sw).toContain("e.request.mode === 'navigate'");
   });
@@ -92,6 +99,19 @@ describe('cabeceras de seguridad (vercel.json)', () => {
       'https://nominatim.openstreetmap.org',
     ]);
     expect(csp['frame-src']).toEqual(['https://maps.google.com', 'https://www.google.com']);
+  });
+  it('Permissions-Policy cierra cámara, micrófono y ubicación (la app no los usa por API)', () => {
+    expect(todo['permissions-policy']).toBe(
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+    );
+  });
+  it('los estáticos no caen en el reenvío a index.html (un archivo que falta da 404, no HTML)', () => {
+    const r = (
+      JSON.parse(leer('vercel.json')) as { rewrites: { source: string; destination: string }[] }
+    ).rewrites;
+    expect(r.find(x => x.destination === '/index.html')?.source).toBe(
+      '/((?!assets/|vendor/|icons/|fonts/|ocr/|api/|datos/).*)'
+    );
   });
   it('nosniff y referrer-policy', () => {
     expect(todo['x-content-type-options']).toBe('nosniff');

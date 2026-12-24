@@ -211,3 +211,10 @@
 - Pruebas: 298 Vitest y 18 Playwright en verde en la PC. Capturas en `docs/capturas/fase-8/` (con red y sin red).
 - Modelos: spec, código y tests los hizo la corrida principal (Opus, esfuerzo medio); revisión de seguridad con el
   agente `security-auditor` en Opus (esfuerzo medio), como pide la tarea.
+- Revisión `security-auditor` (Opus, esfuerzo medio): **sin hallazgos altos**. Arreglados: M1 (una navegación a un
+  archivo no HTML ya no pisa la portada guardada), M2 (los estáticos que faltan dan 404 y no `index.html`, y el SW no
+  guarda HTML con nombre de archivo), B3 (`Permissions-Policy`), B4 (el iframe de Google ya no recibe el referrer).
+  Quedan sin cambio, a propósito: B1 (`tema.js`, `vendor/`, íconos y OCR quedan en caché hasta subir `VERSION` en
+  `sw.js`: subirla si se cambia alguno), B2 (`/fonts/*` inmutable, de antes de esta fase), B5 (la clave en
+  `localStorage`, igual que la v1; la defensa es la CSP), B6 (`style-src 'unsafe-inline'` y `img-src https:`, como la
+  v1; ajustarlos es para la fase 9) y B7 (`safeUrl` es el de la v1 tal cual).
