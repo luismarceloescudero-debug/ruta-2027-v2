@@ -6,6 +6,7 @@ import { EditarLugar } from './FormLugar';
 import { Hoja } from './Hoja';
 import { FichaViaje } from './viajes/FichaViaje';
 import { useDatos } from '@/lib/DatosContext';
+import { Cabecera } from './Cabecera';
 import { iaDisponible } from '@/lib/ia';
 import { SIN_FILTROS, type HojaAbierta, type UI } from '@/lib/ui';
 
@@ -61,6 +62,7 @@ export function Layout() {
   const enViajes = pathname === '/viajes';
   return (
     <>
+      <Cabecera />
       <main id="view" data-tab={pathname.slice(1)}>
         <Outlet context={ui} />
       </main>
