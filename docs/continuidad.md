@@ -228,3 +228,15 @@
   (protección de despliegues), así que las cabeceras y el 404 de `/assets/*` en Vercel real no se miraron con curl.
   Para la fase 9: chequearlos contra la URL de producción de Vercel (`verificar.json`).
 - Próximo paso: fase 9 `fase-9-paridad-cierre`.
+
+### 24/12/2026 — fase 9 en curso (misma corrida, Opus esfuerzo medio)
+
+- **La v1 sigue caída**: `ruta-2027.mescudero.workers.dev` da «error code: 1042» en todo (portada incluida). Pasos
+  para el dueño en `docs/informe-final.md`.
+- Hecho en la rama: spec `docs/specs/fase-9.md`; `e2e/paridad.spec.ts` (lugar → copia → borrar → importar);
+  `tools/verificar_vivo.py` + `verificar.json` contra la producción de Vercel (15/18; los 3 del Worker v1 fallan por
+  la caída; evidencia en `evidencia/2026-12-24.json`); `sw.js` sin BOM con test que lo frena; **cabecera de la v1**
+  (título, totales, cordillera, botón de tema), que faltaba en la v2; `docs/informe-final.md`.
+- Worktree viejo `ruta-2027-audit-migration-b9d983` a la Papelera + `git worktree prune` (la rama local
+  `claude/ruta-2027-audit-migration-b9d983` queda como respaldo; su PR #1 se cerró).
+- Falta: informe del `web-performance-auditor` (Sonnet), PR, merge y ordenar la carpeta original (respaldo + stash).
