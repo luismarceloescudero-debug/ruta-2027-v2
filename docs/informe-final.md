@@ -1,0 +1,78 @@
+# Informe final de la migración a la v2 (24/12/2026)
+
+## En una frase
+
+La v2 (React + Vite, en https://ruta-2027-v2.vercel.app) ya tiene todas las pantallas de la v1 con el mismo diseño,
+los mismos números y la misma seguridad, se instala en el celular y abre sin red. **Pero hoy no está «totalmente
+funcional»**, porque el servidor de la v1 (el Worker de Cloudflare que la v2 usa como backend) está caído. Sin él no
+andan la IA, la sincronización entre dispositivos ni la lectura de tickets. La v1 tampoco anda.
+
+## Lo que le toca al dueño (en orden)
+
+1. **Volver a levantar el Worker de la v1.** Desde el 16/12/2026, `https://ruta-2027.mescudero.workers.dev` responde
+   «error code: 1042» en todas las rutas, incluida la portada.
+   - Paso a paso:
+     1. Entrá a https://dash.cloudflare.com.
+     2. Andá a **Workers & Pages**, abrí **ruta-2027** y entrá a **Settings › Domains & Routes**.
+     3. Si `workers.dev` está apagado, activalo.
+     4. Si el Worker no aparece, hay que volver a publicarlo desde el repo `ruta-2027` (su CI o `wrangler deploy`).
+   - Cuando ande, corré la línea de abajo. Tienen que quedar 18 de 18 en verde:
+
+     ```powershell
+     python tools/verificar_vivo.py verificar.json
+     ```
+   - Si la v1 se mudó a otro dominio, hay que cambiar el destino de los reenvíos en `vercel.json` y en `vite.config.ts`.
+2. **Decidir el dominio.** Hoy la v1 sigue siendo la app oficial y la v2 vive en Vercel. Pasar el dominio a la v2
+   quedó fuera del plan: es una decisión tuya.
+3. **Probarla en el celular.** Abrí https://ruta-2027-v2.vercel.app en Chrome, tocá «Agregar a la pantalla de inicio»
+   y abrila una vez en modo avión.
+
+## Qué se verificó
+
+| Qué | Cómo | Resultado |
+|---|---|---|
+| Núcleo de cuentas y almacén iguales a la v1 | Vitest con los tests de la v1 como oráculo | verde (en la suite de 316 tests) |
+| Pantallas Lugares, Tips, Planear, Viajes y Cuentas | Vitest de pantallas y Playwright (celular y compu) | verde (22 e2e) |
+| Ciclo de datos entre pantallas | `e2e/paridad.spec.ts`: agregar → exportar copia → borrar → importar | verde |
+| Instalable y sin red | `e2e/pwa.spec.ts` (abre sin red) y `src/pwa/sw.test.ts` (11 casos del service worker) | verde |
+| CSP de la v1 sin `unsafe-inline` en scripts | `src/pwa/pwa.test.ts` y el vigilante de CSP de `e2e/base.ts` en todos los e2e | verde |
+| Producción de Vercel en vivo | `tools/verificar_vivo.py verificar.json` (evidencia en `evidencia/2026-12-24.json`) | 15/18: los 3 que fallan son del Worker de la v1 caído |
+| Seguridad | agente `security-auditor` (Opus), fase 8 | sin hallazgos altos; medios arreglados |
+| Rendimiento y accesibilidad | agente `web-performance-auditor` (Sonnet), fase 9 | ver «Rendimiento y accesibilidad» |
+
+## Igual que la v1
+
+- Diseño: tokens, CSS, fuentes, íconos, barra de secciones, cabecera con la cordillera, botón de tema y totales.
+- Núcleo de cuentas (`nucleo.js`) y almacén (`almacen.js`) copiados tal cual, con las mismas claves `ruta2027_*` en
+  el navegador y el mismo formato en el Worker.
+- Lugares y Tips (lista, filtros, ficha, editar, agregar a mano o con la IA, contacto); Planear (findes, presupuesto,
+  ranking, «Para tus fechas», 3 opciones con la IA); Viajes (ruta con pasos a Chile y mapa, mismos km, noches y costo,
+  reservas, gastos con lectura de tickets, GPX, .ics, itinerario); Cuentas (código, copia de seguridad, dispositivos).
+- Seguridad: un solo `safeUrl()`, nada de HTML armado con datos, claves solo en el Worker, la misma CSP, `nosniff`.
+- Service worker: portada red primero, sin red abre la última guardada, OCR en caché aparte.
+
+## Distinto de la v1 (a propósito o pendiente)
+
+**A propósito:**
+- Booking y Airbnb van directo, sin el desvío `/ir?u=` del Worker; los links salen con `rel="noopener noreferrer"`.
+- Google Calendar por el conector de Claude no se porta (solo existe dentro de Claude); queda «Descargar .ics».
+- El itinerario con la IA llega entero (la v1 lo muestra mientras se escribe) y se pide como JSON.
+- «Entrar con GitHub» (`/auth/*`) no aplica: la cookie es del dominio del Worker. Desde Vercel se usa el código.
+- El caché del service worker usa una constante `VERSION` en lugar del hash del `index.html`. El efecto es el mismo.
+- La CSP no lleva hashes de scripts porque la v2 no tiene scripts inline.
+- Más estricta que la v1: `Permissions-Policy`, el iframe de Google sin referrer, y claves como `__proto__` no
+  valen como tipo o estado.
+
+**Pendiente** (depende del Worker o de búsquedas web que hoy no se pueden probar en vivo):
+- Ajuste por inflación de `/api/ref` en Planear: hoy `recomendar` y `evaluar` corren sin `ref`.
+- Lugares destacados por zona dentro de las opciones de Planear.
+- Búsquedas web dentro de la ficha del viaje (precios publicados, reseñas, reels) y el botón de servicios en ruta en
+  las opciones. Los servicios se muestran si el viaje ya los trae.
+- «Preguntale a tus guardados»: la respuesta se borra al cambiar de pestaña.
+- Auditoría de búsquedas y «Buscar actualización» (eran de la CI de la v1).
+- Bajas de la revisión de seguridad que quedaron anotadas en `docs/continuidad.md` (fase 8): subir `VERSION` en
+  `sw.js` cuando cambien `tema.js`, `vendor/` o los íconos; `/fonts/*` inmutable; ajustar `style-src` e `img-src`.
+
+## Rendimiento y accesibilidad
+
+<!-- se completa con el informe del agente web-performance-auditor -->
