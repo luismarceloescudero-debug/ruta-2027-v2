@@ -75,4 +75,27 @@ andan la IA, la sincronización entre dispositivos ni la lectura de tickets. La 
 
 ## Rendimiento y accesibilidad
 
-<!-- se completa con el informe del agente web-performance-auditor -->
+Medido por el agente `web-performance-auditor` (Sonnet), en Chromium contra la producción de Vercel. Es la mediana de
+3 cargas en frío. No hay datos de campo y no se corrió Lighthouse. **Sin hallazgos altos.**
+
+| Dispositivo | TTFB | FCP / LCP | CLS | Transferido |
+|---|---|---|---|---|
+| Celular 390×844 | 142–170 ms | 0,30–0,54 s | 0 | 259 KB (7 pedidos) |
+| Celular con señal mala (1,6 Mbps, 150 ms, CPU 4×) | ~245 ms | 1,42–1,52 s | 0–0,05 | 259 KB |
+| Compu 1366×768 | 141–163 ms | 0,30–0,52 s | 0–0,03 | 259 KB |
+
+- **Arreglados en la fase 9:**
+  - Al cerrar una hoja, el foco vuelve a donde estaba (`useLayoutEffect`).
+  - El diálogo se llama como su título (antes no tenía nombre para el lector de pantalla).
+  - El campo «Agregar algo para reservar o llevar» tiene nombre.
+  - La fuente principal se precarga.
+  - Leaflet de `/vendor` se guarda una semana en el navegador.
+- **Quedan anotados:**
+  - El anillo de foco en tema claro tiene poco contraste (1,6:1). Es el color de la v1 (`--ruta`) y cambiarlo es
+    diseño: lo decide el dueño.
+  - Hay un salto chico (CLS 0,05) por el aviso «Modo local» con señal mala.
+  - El caché del service worker crece un juego de assets por deploy visitado, porque `VERSION` es fija.
+  - El polling de 30 s vuelve a dibujar la pantalla aunque no haya cambios.
+  - Las pestañas de presupuestos no tienen `tabpanel`.
+  - Todas las rutas tienen el mismo `<title>`.
+  - Hay toques de 43 px (el mínimo recomendado es 44).
