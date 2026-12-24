@@ -224,3 +224,7 @@
   usa el mismo filtro que la navegación, `cachePrimero` cae a la red si el almacenamiento falla y guarda dentro de
   `waitUntil`, y `e2e/base.ts` hace que **todos** los e2e fallen ante una violación de CSP (probado: con `img-src 'self'`
   la prueba de Viajes falla). Sin cambio: timeout de la navegación con señal mala (para la fase 9).
+- PR #9: CI (lint-test-build, e2e) y Vercel en verde. **Sin verificar en vivo**: el preview de Vercel pide login
+  (protección de despliegues), así que las cabeceras y el 404 de `/assets/*` en Vercel real no se miraron con curl.
+  Para la fase 9: chequearlos contra la URL de producción de Vercel (`verificar.json`).
+- Próximo paso: fase 9 `fase-9-paridad-cierre`.
