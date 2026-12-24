@@ -247,3 +247,18 @@
   `origin/main`) y volver a correr `verificar_vivo.py` contra el deploy nuevo (PR chico de docs con la evidencia).
 - Modelos: código, spec e informe por la corrida principal (Opus, esfuerzo medio); auditoría de rendimiento y
   revisión de código en Sonnet (esfuerzo medio).
+
+### 24/12/2026 — cierre después del merge de la fase 9 (PR #10)
+
+- Las 8 fases están mergeadas. Producción (`https://ruta-2027-v2.vercel.app`) ya tiene la fase 9: el verificador da
+  **15/18**; los 3 que fallan son del Worker de la v1, que sigue caído («error code: 1042»). Evidencia actualizada.
+- **Carpeta original (BASE)**, a pedido del plan:
+  - Rama `respaldo/main-local-nemotron` = el `main` local viejo (`89552731`, 2 commits que nunca estuvieron en
+    GitHub). **Queda solo en la PC, a propósito**: esos commits llevan casi 15.000 archivos de `node_modules`, y la
+    regla del repo prohíbe subir dependencias a GitHub.
+  - Los cambios sin commitear del dueño (index.html, configs de Tailwind/PostCSS, `src/pages/Cuentas.test.tsx`,
+    `src/types/domain.ts` y el borrado de `node_modules` del índice) están en el stash
+    `fase9-base-nemotron-20261224`, SHA **`16fe557942d9b09e208189a01a2497df89b57e44`**. Para verlos:
+    `git stash show -p 16fe5579`. Para recuperarlos: `git stash apply 16fe5579`.
+  - Falta: `main` local = `origin/main`. Un guardia de sesiones (`hooks/sesiones.py`) frenó el paso porque una corrida
+    anterior de la alarma seguía abierta (quieta). Se reintenta después de los 20 minutos que pide el guardia.
