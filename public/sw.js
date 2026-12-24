@@ -38,7 +38,9 @@ self.addEventListener('install', e => {
       const cache = await caches.open(CACHE_APP);
       await cache.addAll(SHELL);
       const r = await fetch('/', { cache: 'no-cache' });
-      if (r.ok) await guardarPortada(cache, r);
+      // Mismo filtro que la navegación: una redirección o algo que no es HTML no se guarda como portada.
+      if (!r.ok || r.redirected || !esHtml(r)) throw new Error('portada inválida');
+      await guardarPortada(cache, r);
       await self.skipWaiting();
     })()
   );
@@ -58,13 +60,20 @@ self.addEventListener('activate', e => {
   );
 });
 
-async function cachePrimero(nombre, req) {
-  const cache = await caches.open(nombre);
-  const guardado = await cache.match(req, { ignoreVary: true });
-  if (guardado) return guardado;
+async function cachePrimero(e, nombre) {
+  const req = e.request;
+  let cache = null;
+  try {
+    cache = await caches.open(nombre);
+    const guardado = await cache.match(req, { ignoreVary: true });
+    if (guardado) return guardado;
+  } catch {
+    /* almacenamiento roto o sin lugar: se sigue por la red */
+  }
   const r = await fetch(req);
   // Un archivo que falta puede volver como index.html con 200: eso no se guarda con nombre de archivo.
-  if (r.ok && r.type === 'basic' && !esHtml(r)) cache.put(req, r.clone()).catch(() => {});
+  if (cache && r.ok && r.type === 'basic' && !esHtml(r))
+    e.waitUntil(cache.put(req, r.clone()).catch(() => {}));
   return r;
 }
 
@@ -97,5 +106,5 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-  e.respondWith(cachePrimero(u.pathname.startsWith('/ocr/') ? CACHE_OCR : CACHE_APP, e.request));
+  e.respondWith(cachePrimero(e, u.pathname.startsWith('/ocr/') ? CACHE_OCR : CACHE_APP));
 });

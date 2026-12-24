@@ -1,4 +1,5 @@
 // Fase 8 (docs/specs/fase-8.md): manifest, service worker y cabeceras de seguridad como la v1.
+// El comportamiento del service worker se prueba en sw.test.ts.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -59,19 +60,6 @@ describe('service worker', () => {
     expect(archivos.length).toBeGreaterThan(5);
     // y no está vacío: las fuentes llegaron al repo con 0 bytes y el navegador no las podía leer
     for (const a of archivos) expect(statSync(join(raiz, 'public', a)).size, a).toBeGreaterThan(0);
-  });
-  it('/api y /datos nunca pasan por el service worker', () => {
-    expect(sw).toMatch(/SIEMPRE_RED = \/\^\\\/\(api\|datos\)\(\\\/\|\$\)\//);
-  });
-  it('solo guarda HTML como portada y nunca HTML con nombre de archivo (revisión de seguridad M1 y M2)', () => {
-    expect(sw).toContain(
-      "const esHtml = (r) => (r.headers.get('content-type') || '').includes('text/html');"
-    );
-    expect(sw).toMatch(/if \(r\.ok && r\.type === 'basic' && !esHtml\(r\)\)/);
-    expect(sw).toMatch(/!r\.redirected && esHtml\(r\)/);
-  });
-  it('navegación red primero', () => {
-    expect(sw).toContain("e.request.mode === 'navigate'");
   });
   it('se registra solo en el build', () => {
     const main = leer('src/main.tsx');

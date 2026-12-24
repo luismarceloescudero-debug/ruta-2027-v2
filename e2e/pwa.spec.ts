@@ -1,24 +1,9 @@
 // Fase 8 (docs/specs/fase-8.md): instalable, abre sin red y ninguna pantalla choca con la CSP.
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from './base';
 
 test.use({ serviceWorkers: 'allow' });
 
-// Junta las violaciones de CSP que reporta la página (evento del navegador y aviso de consola).
-async function vigilarCsp(page: Page) {
-  const violaciones: string[] = [];
-  page.on('console', m => {
-    if (/Content Security Policy/i.test(m.text())) violaciones.push(m.text());
-  });
-  await page.addInitScript(() => {
-    document.addEventListener('securitypolicyviolation', e =>
-      console.error('Content Security Policy: ' + e.violatedDirective + ' ' + e.blockedURI)
-    );
-  });
-  return violaciones;
-}
-
 test('se sirve con la CSP y ninguna pantalla la viola', async ({ page }) => {
-  const violaciones = await vigilarCsp(page);
   await page.route('**/api/**', r => r.fulfill({ status: 401, json: { code: 'sin_clave' } }));
   const r = await page.goto('/lugares');
   const csp = r?.headers()['content-security-policy'] ?? '';
@@ -34,7 +19,6 @@ test('se sirve con la CSP y ninguna pantalla la viola', async ({ page }) => {
       .click();
     await expect(page).toHaveURL(new RegExp('/' + s.toLowerCase()));
   }
-  expect(violaciones).toEqual([]);
 });
 
 test('instalable: manifest e íconos responden', async ({ request }) => {
