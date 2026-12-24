@@ -260,5 +260,16 @@
     `src/types/domain.ts` y el borrado de `node_modules` del índice) están en el stash
     `fase9-base-nemotron-20261224`, SHA **`16fe557942d9b09e208189a01a2497df89b57e44`**. Para verlos:
     `git stash show -p 16fe5579`. Para recuperarlos: `git stash apply 16fe5579`.
-  - Falta: `main` local = `origin/main`. Un guardia de sesiones (`hooks/sesiones.py`) frenó el paso porque una corrida
-    anterior de la alarma seguía abierta (quieta). Se reintenta después de los 20 minutos que pide el guardia.
+  - Hecho (después de esperar los 20 minutos que pide el guardia `hooks/sesiones.py`): `main` local = `origin/main`.
+  - **Para el dueño:** quedaron 30 sobrantes sin seguimiento del código viejo de Nemotron en la carpeta original
+    (`next.config.mjs`, `tailwind.config.*`, `postcss.config.*`, `src/app/`, `src/components/{common,places,...}`,
+    `vitest.config.ts`, etc.). Todos están en la rama `respaldo/main-local-nemotron`, comprobado archivo por
+    archivo. El modo automático no dejó mandarlos a la Papelera.
+    - Para borrarlos a mano, en la carpeta original:
+
+      ```powershell
+      git clean -n
+      ```
+
+      Ese comando solo muestra la lista. Si la lista está bien, mandá esos archivos a la Papelera desde el Explorador.
+    - Ojo: `postcss.config.*` y `tailwind.config.*` hacen que el build de los worktrees muestre un aviso de Tailwind.
