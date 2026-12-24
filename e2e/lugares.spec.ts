@@ -1,5 +1,5 @@
 // Flujos de Lugares y Tips como en la v1 (docs/specs/fase-5.md, criterio 3). Modo local: nada va al Worker.
-import { expect, test } from '@playwright/test';
+import { expect, test } from './base';
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/**', r => r.fulfill({ status: 401, json: { code: 'sin_clave' } }));

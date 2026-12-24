@@ -1,7 +1,7 @@
 // Flujo de Planear como en la v1 (docs/specs/fase-6.md, criterio 3): finde largo → presupuesto → ranking → 3 opciones.
 // El Worker y la IA están simulados: nada sale de la máquina. CAPTURAS=1 guarda capturas en test-results/capturas.
 import { readFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './base';
 
 const R = JSON.parse(readFileSync(new URL('../src/lib/planear/fixtures/recomendar-v1.json', import.meta.url), 'utf8'));
 const caso = R.casos[0];

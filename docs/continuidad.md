@@ -218,3 +218,9 @@
   `sw.js`: subirla si se cambia alguno), B2 (`/fonts/*` inmutable, de antes de esta fase), B5 (la clave en
   `localStorage`, igual que la v1; la defensa es la CSP), B6 (`style-src 'unsafe-inline'` y `img-src https:`, como la
   v1; ajustarlos es para la fase 9) y B7 (`safeUrl` es el de la v1 tal cual).
+- Revisión `code-reviewer` (Sonnet, esfuerzo medio): encontró que un test de texto de `sw.js` fallaba después de
+  Prettier (la CI iba a dar rojo). Arreglado de raíz: `src/pwa/sw.test.ts` corre el `sw.js` real en `node:vm` con
+  `caches`/`fetch` falsos y prueba el comportamiento (11 casos; con el arreglo M1/M2 quitado fallan 2). Además: `install`
+  usa el mismo filtro que la navegación, `cachePrimero` cae a la red si el almacenamiento falla y guarda dentro de
+  `waitUntil`, y `e2e/base.ts` hace que **todos** los e2e fallen ante una violación de CSP (probado: con `img-src 'self'`
+  la prueba de Viajes falla). Sin cambio: timeout de la navegación con señal mala (para la fase 9).
