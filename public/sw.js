@@ -1,4 +1,4 @@
-﻿// Service worker de Ruta 2027 v2 (docs/specs/fase-8.md). Mismo criterio que ruta-2027/sw.js:
+// Service worker de Ruta 2027 v2 (docs/specs/fase-8.md). Mismo criterio que ruta-2027/sw.js:
 // navegación red primero (siempre la última versión con red, la guardada sin red), estáticos caché primero,
 // OCR en un caché aparte que sobrevive a las versiones, y los datos del usuario (/api, /datos) nunca se guardan.
 const VERSION = 1;
