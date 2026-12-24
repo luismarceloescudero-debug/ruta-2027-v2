@@ -5,7 +5,8 @@
 > **Lugares** y **Tips** también (fase 5: lista, filtros, ficha con acciones, editar, agregar a mano o con la IA).
 > **Planear** (fase 6: findes, presupuesto, ranking, «Para tus fechas» y las 3 opciones con la IA) y **Viajes** (fase 7:
 > lista y ficha, ruta con mapa y pasos a Chile, GPX, calendario .ics, seguimiento de precio, gastos reales con lectura de tickets)
-> también. Falta la fase 8 (PWA y seguridad) y la 9 (paridad y cierre).
+> también. La fase 8 la hace instalable en el celular, la deja abrir sin red y le pone la CSP de la v1.
+> Falta la 9 (paridad y cierre).
 > La app que funciona sigue siendo `ruta-2027` (https://ruta-2027.mescudero.workers.dev).
 
 ## Qué es
@@ -20,7 +21,11 @@ Estado entre sesiones: [docs/continuidad.md](docs/continuidad.md). Specs: [docs/
 - `src/_por-migrar/` — código de Nemotron que todavía no compila; materia prima de las fases 3b a 7.
   Está fuera de TypeScript, ESLint y Vitest.
 - `vercel.json` — Vercel publica `dist/` y reenvía `/api/*`, `/datos/*` y `/ocr/*` al Worker de la v1.
-  En `npm run dev` hace lo mismo el proxy de `vite.config.ts`.
+  En `npm run dev` hace lo mismo el proxy de `vite.config.ts`. También lleva las cabeceras de seguridad (CSP de la v1,
+  `nosniff`, `referrer-policy`), que `vite preview` repite para que los e2e corran bajo la misma CSP.
+- `public/sw.js` — service worker (solo en el build): portada red primero, assets con hash y OCR desde el caché,
+  `/api` y `/datos` siempre por red. `public/manifest.webmanifest` e `icons/` son los de la v1. Ningún script inline
+  (la CSP no lo permite): el tema guardado se aplica desde `public/tema.js`.
 
 ## Scripts
 
