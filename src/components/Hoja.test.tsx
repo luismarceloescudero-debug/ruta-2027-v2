@@ -14,6 +14,19 @@ describe('Hoja', () => {
     );
     expect(screen.getByRole('dialog', { name: 'Nuevo viaje' })).toBeTruthy();
   });
+  it('si cambia el contenido (ficha → editar), cambia el nombre', () => {
+    const { rerender } = render(
+      <Hoja onCerrar={() => {}}>
+        <h2>Ficha</h2>
+      </Hoja>
+    );
+    rerender(
+      <Hoja onCerrar={() => {}}>
+        <h2>Editar lugar</h2>
+      </Hoja>
+    );
+    expect(screen.getByRole('dialog', { name: 'Editar lugar' })).toBeTruthy();
+  });
   it('sin título, se llama «Detalle»', () => {
     render(
       <Hoja onCerrar={() => {}}>
