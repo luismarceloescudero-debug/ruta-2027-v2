@@ -239,4 +239,11 @@
   (título, totales, cordillera, botón de tema), que faltaba en la v2; `docs/informe-final.md`.
 - Worktree viejo `ruta-2027-audit-migration-b9d983` a la Papelera + `git worktree prune` (la rama local
   `claude/ruta-2027-audit-migration-b9d983` queda como respaldo; su PR #1 se cerró).
-- Falta: informe del `web-performance-auditor` (Sonnet), PR, merge y ordenar la carpeta original (respaldo + stash).
+- Auditoría `web-performance-auditor` (Sonnet, esfuerzo medio): sin altos; arreglos chicos hechos (detalle en
+  `docs/informe-final.md`). Revisión `code-reviewer` (Sonnet): sin altos; arreglado el nombre del diálogo que quedaba
+  viejo, números y afirmaciones no probadas del informe, formato de la copia y foco al cerrar la ficha (e2e).
+- PR #10. Pruebas: 321 Vitest, 20 Playwright, lint y tsc en verde en la PC.
+- Después del merge: ordenar la carpeta original (rama `respaldo/main-local-nemotron`, stash con etiqueta, `main` =
+  `origin/main`) y volver a correr `verificar_vivo.py` contra el deploy nuevo (PR chico de docs con la evidencia).
+- Modelos: código, spec e informe por la corrida principal (Opus, esfuerzo medio); auditoría de rendimiento y
+  revisión de código en Sonnet (esfuerzo medio).
