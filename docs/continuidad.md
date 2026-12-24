@@ -194,3 +194,20 @@
 - Próximo paso (sin cambios): fase 8 `fase-8-pwa-seguridad`.
 - **Para el dueño:** si querés que siga antes, subí el tope semanal en la tarea `ruta2027v2-fases` (Editar) o corré la
   fase a mano. Ojo: ya hay US$ 66,59 gastados en uso extra; seguir con el semanal alto puede sumar más.
+### 24/12/2026 — fase 8 (corrida programada de las 07:58, Opus esfuerzo medio)
+
+- **Instalable**: `public/manifest.webmanifest` e `icons/` copiados de la v1 (el manifest anterior tenía BOM y no
+  parseaba; los íconos no estaban). `index.html` enlaza el ícono de Apple.
+- **Sin red**: `public/sw.js` nuevo (spec en `docs/specs/fase-8.md`): portada red primero y, si responde bien, se
+  guarda con sus `/assets/*`; assets, íconos y fuentes caché primero; `/ocr/*` en caché aparte; `/api` y `/datos`
+  nunca pasan por el SW. Se registra solo en el build (`src/main.tsx`). Se borró `src/_por-migrar/.../SWRegister.tsx`.
+- **Bug encontrado**: las 3 fuentes de `public/fonts/` estaban en el repo con 0 bytes (el navegador no las podía leer
+  y la app se veía con la letra del sistema). Copiadas de la v1. Un test frena que vuelva a pasar.
+- **CSP**: la de la v1 (`cspPara` de `worker/sitio.js`) en `vercel.json`, sin hashes porque ya no hay scripts inline
+  (el del tema pasó a `public/tema.js`). Más `nosniff`, `referrer-policy`, `sw.js` sin caché y `/assets/*` inmutable.
+  `vite preview` usa las mismas cabeceras: los 18 e2e (todas las pantallas) corren bajo la CSP y `e2e/pwa.spec.ts`
+  falla si hay una violación. Los demás e2e bloquean el SW (`serviceWorkers: 'block'`) para que `page.route` siga
+  viendo los pedidos simulados.
+- Pruebas: 298 Vitest y 18 Playwright en verde en la PC. Capturas en `docs/capturas/fase-8/` (con red y sin red).
+- Modelos: spec, código y tests los hizo la corrida principal (Opus, esfuerzo medio); revisión de seguridad con el
+  agente `security-auditor` en Opus (esfuerzo medio), como pide la tarea.
