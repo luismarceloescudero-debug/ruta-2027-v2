@@ -270,6 +270,7 @@ export function FichaViaje({
           <div className="askrow" style={{ marginTop: 8 }}>
             <input
               className="field"
+              aria-label="Agregar algo para reservar o llevar"
               placeholder="Agregar algo para reservar o llevar"
               value={nuevo}
               onChange={e => setNuevo(e.target.value)}
