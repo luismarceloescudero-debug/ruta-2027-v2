@@ -18,6 +18,7 @@ const SHELL = [
   '/fonts/atkinson-hyperlegible-700.woff2',
 ];
 const SIEMPRE_RED = /^\/(api|datos)(\/|$)/;
+const esHtml = r => (r.headers.get('content-type') || '').includes('text/html');
 
 // Los /assets/* (con hash de Vite) que nombra el index.html.
 function assetsDe(html) {
@@ -62,7 +63,8 @@ async function cachePrimero(nombre, req) {
   const guardado = await cache.match(req, { ignoreVary: true });
   if (guardado) return guardado;
   const r = await fetch(req);
-  if (r.ok && r.type === 'basic') cache.put(req, r.clone()).catch(() => {});
+  // Un archivo que falta puede volver como index.html con 200: eso no se guarda con nombre de archivo.
+  if (r.ok && r.type === 'basic' && !esHtml(r)) cache.put(req, r.clone()).catch(() => {});
   return r;
 }
 
@@ -75,8 +77,9 @@ self.addEventListener('fetch', e => {
       (async () => {
         try {
           const r = await fetch(e.request);
-          // Solo una página buena se guarda; un error o una redirección se entrega tal cual.
-          if (r.ok && r.type === 'basic' && !r.redirected) {
+          // Solo una página HTML buena se guarda como portada; un error, una redirección o un archivo abierto
+          // directo (un .js, una imagen) se entrega tal cual.
+          if (r.ok && r.type === 'basic' && !r.redirected && esHtml(r)) {
             const copia = r.clone();
             e.waitUntil(
               caches
