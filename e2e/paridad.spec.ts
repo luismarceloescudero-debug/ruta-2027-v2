@@ -24,8 +24,13 @@ test('agregar, exportar la copia, borrar todo e importarla devuelve el lugar', a
   await page.getByRole('button', { name: 'Exportar' }).click();
   const archivo = await (await bajada).path();
   const copia = JSON.parse(readFileSync(archivo, 'utf8'));
-  // mismo formato que la copia de la v1 (armarRespaldo): un objeto con la lista de documentos
-  expect(JSON.stringify(copia)).toContain('Lago Escondido');
+  // mismo formato que la copia de la v1 (armarRespaldo): { app, v, fecha, docs }
+  expect(copia).toMatchObject({
+    app: 'ruta2027',
+    v: 1,
+    docs: [{ kind: 'place', nombre: 'Lago Escondido' }],
+  });
+  expect(typeof copia.fecha).toBe('string');
   await expect(page.getByText('Exportado: 1.')).toBeVisible();
 
   await page.evaluate(() => localStorage.clear());
@@ -36,5 +41,13 @@ test('agregar, exportar la copia, borrar todo e importarla devuelve el lugar', a
   await page.getByLabel('Archivo de copia').setInputFiles(archivo);
   await expect(page.getByText('Importado: 1.')).toBeVisible();
   await page.goto('/lugares');
-  await expect(page.getByRole('button', { name: /Lago Escondido/ })).toBeVisible();
+  const fila = page.getByRole('button', { name: /Lago Escondido/ });
+  await expect(fila).toBeVisible();
+
+  // al cerrar la ficha con Esc, el foco vuelve a la fila que la abrió (auditoría de accesibilidad)
+  await fila.click();
+  await expect(page.getByRole('dialog', { name: /Lago Escondido/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#sheet')).toBeHidden();
+  await expect(fila).toBeFocused();
 });
