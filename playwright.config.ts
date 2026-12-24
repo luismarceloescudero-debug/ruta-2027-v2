@@ -6,7 +6,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure' },
+  // Sin service worker: si no, `page.route` no ve los pedidos que atiende. e2e/pwa.spec.ts lo vuelve a permitir.
+  use: { baseURL: 'http://localhost:4173', trace: 'retain-on-failure', serviceWorkers: 'block' },
   projects: [
     { name: 'celular', use: { ...devices['Pixel 5'] } },
     { name: 'compu', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } } },

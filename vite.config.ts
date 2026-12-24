@@ -2,15 +2,21 @@
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import vercel from './vercel.json' with { type: 'json' };
 
 // Backend = el Worker de la v1, sin cambiarlo (docs/plan-migracion.md). En Vercel lo reenvía vercel.json.
 const WORKER = 'https://ruta-2027.mescudero.workers.dev';
 const reenvio = { target: WORKER, changeOrigin: true, secure: true };
+// `vite preview` (e2e) con las cabeceras de seguridad de vercel.json: las pantallas se prueban bajo la misma CSP.
+const seguridad = Object.fromEntries(
+  (vercel.headers.find((h) => h.source === '/(.*)')?.headers ?? []).map((h) => [h.key, h.value])
+);
 
 export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 3000, proxy: { '/api': reenvio, '/datos': reenvio, '/ocr': reenvio } },
+  preview: { headers: seguridad },
   build: { target: 'es2020' },
   test: {
     environment: 'jsdom',
