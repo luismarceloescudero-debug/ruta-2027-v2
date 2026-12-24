@@ -109,6 +109,14 @@ describe('cabeceras de seguridad (vercel.json)', () => {
     expect(cabeceras('/sw.js')['cache-control']).toBe('no-cache');
     expect(cabeceras('/assets/(.*)')['cache-control']).toContain('immutable');
   });
+  it('Leaflet de /vendor con caché de una semana (sin hash en el nombre: no inmutable)', () => {
+    expect(cabeceras('/vendor/(.*)')['cache-control']).toBe('public, max-age=604800');
+  });
+  it('index.html precarga la fuente principal', () => {
+    expect(leer('index.html')).toContain(
+      '<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />'
+    );
+  });
   it('index.html sin scripts inline', () => {
     const html = leer('index.html');
     const inline = [...html.matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/gi)].filter(
