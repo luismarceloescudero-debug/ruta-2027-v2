@@ -1,0 +1,111 @@
+{
+  "base": "https://ruta-2027-v2.vercel.app",
+  "chequeos": [
+    {
+      "nombre": "Pagina principal",
+      "ruta": "/",
+      "tipo_contiene": "text/html",
+      "cuerpo_contiene": "Ruta 2027"
+    },
+    {
+      "nombre": "Ruta interna abre la app (reenvio a index.html)",
+      "ruta": "/viajes",
+      "tipo_contiene": "text/html",
+      "cuerpo_contiene": "<div id=\"root\">"
+    },
+    {
+      "nombre": "CSP sin unsafe-inline en scripts",
+      "ruta": "/",
+      "cabecera_contiene": {
+        "content-security-policy": "script-src 'self' 'wasm-unsafe-eval';"
+      }
+    },
+    {
+      "nombre": "CSP no deja enmarcar la app",
+      "ruta": "/",
+      "cabecera_contiene": {
+        "content-security-policy": "frame-ancestors 'self'"
+      }
+    },
+    {
+      "nombre": "Cabecera nosniff",
+      "ruta": "/",
+      "cabecera_contiene": {
+        "x-content-type-options": "nosniff"
+      }
+    },
+    {
+      "nombre": "Referrer-Policy",
+      "ruta": "/",
+      "cabecera_contiene": {
+        "referrer-policy": "strict-origin-when-cross-origin"
+      }
+    },
+    {
+      "nombre": "Permissions-Policy",
+      "ruta": "/",
+      "cabecera_contiene": {
+        "permissions-policy": "camera=()"
+      }
+    },
+    {
+      "nombre": "Service worker con su tipo y sin cache",
+      "ruta": "/sw.js",
+      "tipo_contiene": "javascript",
+      "cabecera_contiene": {
+        "cache-control": "no-cache"
+      }
+    },
+    {
+      "nombre": "Manifest con su tipo",
+      "ruta": "/manifest.webmanifest",
+      "tipo_contiene": "manifest",
+      "cuerpo_contiene": "\"standalone\""
+    },
+    {
+      "nombre": "Icono PNG",
+      "ruta": "/icons/icon-192.png",
+      "tipo_contiene": "image/png"
+    },
+    {
+      "nombre": "Icono maskable",
+      "ruta": "/icons/icon-maskable-512.png",
+      "tipo_contiene": "image/png"
+    },
+    {
+      "nombre": "Fuente woff2",
+      "ruta": "/fonts/archivo-latin.woff2",
+      "tipo_contiene": "font/woff2"
+    },
+    {
+      "nombre": "Tema antes de pintar",
+      "ruta": "/tema.js",
+      "tipo_contiene": "javascript"
+    },
+    {
+      "nombre": "Mapa Leaflet servido",
+      "ruta": "/vendor/leaflet/leaflet.js",
+      "tipo_contiene": "javascript"
+    },
+    {
+      "nombre": "Un estatico que falta da 404 (no index.html)",
+      "ruta": "/assets/no-existe.js",
+      "estado": 404
+    },
+    {
+      "nombre": "Worker v1: API estado por el reenvio",
+      "ruta": "/api/estado",
+      "cuerpo_contiene": "\"ia\""
+    },
+    {
+      "nombre": "Worker v1: API datos exige clave",
+      "ruta": "/api/datos",
+      "estado": 401
+    },
+    {
+      "nombre": "Worker v1: OCR servido por el reenvio",
+      "ruta": "/ocr/tesseract.min.js",
+      "tipo_contiene": "javascript"
+    }
+  ]
+}

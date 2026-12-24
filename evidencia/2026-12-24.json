@@ -1,0 +1,141 @@
+{
+ "base": "https://ruta-2027-v2.vercel.app",
+ "fecha": "2026-12-24T08:21:35-0300",
+ "ok": false,
+ "chequeos": [
+  {
+   "chequeo": "Pagina principal",
+   "ruta": "/",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Ruta interna abre la app (reenvio a index.html)",
+   "ruta": "/viajes",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "CSP sin unsafe-inline en scripts",
+   "ruta": "/",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "CSP no deja enmarcar la app",
+   "ruta": "/",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Cabecera nosniff",
+   "ruta": "/",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Referrer-Policy",
+   "ruta": "/",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Permissions-Policy",
+   "ruta": "/",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Service worker con su tipo y sin cache",
+   "ruta": "/sw.js",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Manifest con su tipo",
+   "ruta": "/manifest.webmanifest",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Icono PNG",
+   "ruta": "/icons/icon-192.png",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Icono maskable",
+   "ruta": "/icons/icon-maskable-512.png",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Fuente woff2",
+   "ruta": "/fonts/archivo-latin.woff2",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Tema antes de pintar",
+   "ruta": "/tema.js",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Mapa Leaflet servido",
+   "ruta": "/vendor/leaflet/leaflet.js",
+   "estado": 200,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Un estatico que falta da 404 (no index.html)",
+   "ruta": "/assets/no-existe.js",
+   "estado": 404,
+   "ok": true,
+   "fallas": []
+  },
+  {
+   "chequeo": "Worker v1: API estado por el reenvio",
+   "ruta": "/api/estado",
+   "estado": 404,
+   "ok": false,
+   "fallas": [
+    "estado 404 (esperado 200)",
+    "el cuerpo no contiene '\"ia\"'"
+   ]
+  },
+  {
+   "chequeo": "Worker v1: API datos exige clave",
+   "ruta": "/api/datos",
+   "estado": 404,
+   "ok": false,
+   "fallas": [
+    "estado 404 (esperado 401)"
+   ]
+  },
+  {
+   "chequeo": "Worker v1: OCR servido por el reenvio",
+   "ruta": "/ocr/tesseract.min.js",
+   "estado": 404,
+   "ok": false,
+   "fallas": [
+    "estado 404 (esperado 200)",
+    "content-type 'text/plain; charset=UTF-8' no contiene 'javascript'"
+   ]
+  }
+ ]
+}
